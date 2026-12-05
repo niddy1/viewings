@@ -185,3 +185,6 @@ Artwork or a colour taken from the poster runs the full length behind all of it.
 
 ## Known stray file
 `poster pull instructions.png` is in the repo root; it's served publicly and is probably safe to delete.
+
+## Tab icon (Dec 2026)
+`favicon.ico` (16/32/48), `favicon.png` (32px) and `apple-touch-icon.png` (180px, on the ticket blue): a pixel-art black VHS cassette with a yellow-and-blue label. Linked in the root `index.html` just above the `<!-- preview -->` block (inside it, make-pages.py would wipe them); the shelf folders pick them up through `make-pages.py`.
