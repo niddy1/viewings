@@ -2458,6 +2458,130 @@
       "imdbRating": 8.9,
       "imdbVotes": 50224,
       "trailer": "HvW_N5p1q44"
+    },
+    {
+      "title": "Extra Geography",
+      "year": 2026,
+      "rating": 4,
+      "rating10": 8,
+      "watched": "2026-12-01",
+      "tmdb": 1528830,
+      "tmdbKind": "movie",
+      "runtime": 94,
+      "director": "Molly Manners",
+      "genres": [
+        "Comedy",
+        "Drama",
+        "Romance"
+      ],
+      "imdb": "tt34798706",
+      "poster": "posters/extra-geography-2026.jpg"
+    },
+    {
+      "title": "The Gallerist",
+      "year": 2026,
+      "rating": 2.5,
+      "rating10": 4.5,
+      "watched": "2026-12-05",
+      "tmdb": 1379537,
+      "tmdbKind": "movie",
+      "runtime": 89,
+      "director": "Cathy Yan",
+      "genres": [
+        "Comedy",
+        "Drama"
+      ],
+      "imdb": "tt34382912",
+      "poster": "posters/the-gallerist-2026.jpg"
+    },
+    {
+      "title": "My Brother's Killer",
+      "year": 2026,
+      "rating": 3.5,
+      "rating10": 7,
+      "watched": "2026-12-09",
+      "tmdb": 1620040,
+      "tmdbKind": "movie",
+      "runtime": 95,
+      "director": "Rachel Mason",
+      "genres": [
+        "Crime",
+        "Documentary",
+        "History",
+        "Mystery"
+      ],
+      "imdb": "tt39368485",
+      "poster": "posters/my-brother-s-killer-2026.jpg"
+    },
+    {
+      "title": "Robot Dreams",
+      "year": 2023,
+      "rating": 4,
+      "rating10": 8,
+      "watched": "2026-12-10",
+      "tmdb": 838240,
+      "tmdbKind": "movie",
+      "runtime": 102,
+      "director": "Pablo Berger",
+      "genres": [
+        "Animation",
+        "Drama",
+        "Comedy",
+        "Science Fiction"
+      ],
+      "imdb": "tt13429870",
+      "poster": "posters/robot-dreams-2023.jpg"
+    },
+    {
+      "title": "Swimming Pool",
+      "year": 2003,
+      "rating": 4,
+      "rating10": 7.5,
+      "watched": "2026-12-11",
+      "tmdb": 302,
+      "tmdbKind": "movie",
+      "runtime": 102,
+      "director": "François Ozon",
+      "genres": [
+        "Crime",
+        "Thriller"
+      ],
+      "imdb": "tt0324133",
+      "poster": "posters/swimming-pool-2003.jpg"
+    },
+    {
+      "title": "The Swimming Pool",
+      "year": 1969,
+      "rating": 3.5,
+      "rating10": 6.5,
+      "watched": "2026-12-11",
+      "tmdb": 4946,
+      "tmdbKind": "movie",
+      "runtime": 123,
+      "director": "Jacques Deray",
+      "genres": [
+        "Drama",
+        "Thriller"
+      ],
+      "imdb": "tt0064816",
+      "poster": "posters/the-swimming-pool-1969.jpg"
+    },
+    {
+      "title": "Call Northside 777",
+      "year": 1948,
+      "rating": 3,
+      "rating10": 6,
+      "watched": "2026-12-13",
+      "tmdb": 26038,
+      "tmdbKind": "movie",
+      "runtime": 111,
+      "director": "Henry Hathaway",
+      "genres": [
+        "Crime",
+        "Drama"
+      ],
+      "imdb": "tt0040202",
+      "poster": "posters/call-northside-777-1948.jpg"
     }
   ]
 }
