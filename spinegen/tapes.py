@@ -5252,8 +5252,69 @@ std('you-can-see-everything-2026', ('grad', [(0, (196, 160, 136)), (.35, (120, 9
     dotst=(['NEW', 'RELEASE'], (250, 206, 40), (30, 30, 34)), ft='e', fcol=(236, 226, 216), fin=MINT)
 
 
+
+# =====================================================================================
+# 2026 arrivals of 1-13 Dec 2026
+# =====================================================================================
+
+# Extra Geography (2026): the poster's dark panelled wood, its sky-blue condensed serif cut whole and kept stacked
+# (the two lines interlock on the poster: the a of Extra runs into the g of Geography, so they can't be split into
+# one line), the two girls on the bed below the title.  Credit from IMDb (director Molly Manners).
+std('extra-geography-2026', ('grad', [(0, (52, 38, 26)), (.6, (36, 26, 18)), (1, (18, 12, 8))]), (135, 189, 233),
+    LC([(0.05, 0.255, 0.74, 0.548)], 230, cuts=[key_cut(lambda a: (a[..., 2] > .7) & (a[..., 2] - a[..., 0] > .12))]),
+    photo=ph(0.45, 0.76, 0.7, 0.75), pb=(135, 189, 233), order='TPCF', credit=['A FILM BY', 'MOLLY MANNERS'], ccol=(150, 196, 236),
+    ft='c', fcol=(190, 210, 230), fin=MINT, side=4)
+
+# The Gallerist (2026): the poster's red, its cream THE / Gallerist lifted onto one line, Portman up top.
+# No logo file and no line under the title.
+std('the-gallerist-2026', ('grad', [(0, (170, 16, 30)), (.6, (140, 10, 24)), (1, (70, 6, 14))]), (254, 235, 173),
+    L([(0.44, 0.716, 0.6, 0.763), (0.18, 0.77, 0.82, 0.858)], 92, (254, 235, 173), mode='key', key=(254, 235, 173), t=(60, 130), gapf=.3),
+    photo=ph(0.27, 0.3, 0.55, 1.3), pb=(254, 235, 173), order='PTSF', stick=RWD(), ft='a', fcol=(250, 226, 180), fin=MINT)
+
+# My Brother's Killer (2026): black, the man under the red light up top.  Credit from IMDb (director Rachel
+# Mason), worded as the poster's own "a Rachel Mason film".
+# PARKED: MY BROTHER'S is printed see-through over the rainbow-lit jacket, so a luminance lift and a colour-key
+# cut both took the jacket with the letters (KILLER alone was clean); typeset in condensed caps in the poster's
+# lavender and pink until Ian supplies the logo.
+std('my-brother-s-killer-2026', ('solid', (8, 8, 10)), (226, 44, 104),
+    TT([("MY BROTHER'S", (128, 116, 206)), ('KILLER', (226, 44, 104))], 'hcnb', 104, sp=.25),
+    photo=ph(0.66, 0.33, 0.56, 1.05), pb=(226, 44, 104), order='PTCF', credit=['A RACHEL MASON', 'FILM'], ccol=(150, 140, 214),
+    ft='e', fcol=(180, 176, 200), fin=MINT)
+
+# Robot Dreams (2023): the marquee's cream into the sky's pale blue, the red ROBOT / DREAMS lifted onto one line,
+# Dog and Robot on the sidewalk up top.  No logo file; a family dot (IMDb's genre) over the picture.
+std('robot-dreams-2023', ('grad', [(0, (250, 244, 230)), (.6, (226, 236, 240)), (1, (180, 214, 232))]), (215, 45, 15),
+    L([(0.35, 0.072, 0.645, 0.167), (0.313, 0.165, 0.678, 0.261)], 110, (215, 45, 15), mode='key', key=(215, 45, 15), t=(70, 150), gapf=.3),
+    photo=ph(0.55, 0.64, 0.7, 1.2), pb=(215, 45, 15), order='PTF', dotst=(['FAMILY'], (60, 120, 200)),
+    ft='d', fcol=(60, 70, 90), fin=MINT)
+
+# Swimming Pool (2003): white card, the blue SWIMMING / POOL lifted onto one line, Rampling up top.
+# Cast from IMDb (Charlotte Rampling, Ludivine Sagnier).
+std('swimming-pool-2003', ('grad', [(0, (250, 250, 248)), (.7, (236, 242, 246)), (1, (196, 222, 238))]), (3, 90, 155),
+    L([(0.025, 0.762, 0.475, 0.818), (0.025, 0.822, 0.475, 0.93)], 100, (3, 90, 155), mode='key', key=(3, 90, 155), t=(70, 150), gapf=.3),
+    photo=ph(0.2, 0.2, 0.45, 1.2), pb=(3, 90, 155), order='PTCF', credit=['RAMPLING', 'SAGNIER'], ccol=(3, 90, 155),
+    ft='b', fcol=(3, 90, 155), fin=SLIP, seed=2003)
+
+# The Swimming Pool (La Piscine, 1969): the poster's warm sand, its thin white title lifted off the leaves,
+# Delon and Schneider by the pool up top.  Bare: no line, no sticker.
+std('the-swimming-pool-1969', ('grad', [(0, (150, 112, 46)), (.6, (118, 82, 28)), (1, (62, 42, 14))]), WHT,
+    L((0.05, 0.195, 0.955, 0.252), 84, WHT, mode='key', key=(252, 252, 246), t=(40, 110), speck=.02),
+    photo=ph(0.6, 0.58, 0.9, 0.9), pb=WHT, order='PTF', ft='c', fcol=(240, 226, 196), fin=OLD, seed=1969)
+
+
+
 # the Vault (vault-<decade>.json): its specs live in vault.py, in this same namespace
 exec(compile(open(os.path.join(os.path.dirname(os.path.abspath(__file__)), 'vault.py'), encoding='utf8').read(), 'vault.py', 'exec'))
+
+
+# Call Northside 777 (1948, a 2026 arrival of 13 Dec 2026; here, after vault.py, because it uses plate_cut): noir-dark, the yellow panel cut whole with its red CALL NORTHSIDE 777 and levelled,
+# Stewart in his fedora up top; an ex-rental barcode.  (The whole yellow panel cut with plate_cut took Stewart's
+# legs along with it, so the red lettering is cut alone, its script Call kept over NORTHSIDE 777 as on the poster,
+# and levelled.)
+std('call-northside-777-1948', ('grad', [(0, (255, 250, 120)), (.6, (250, 238, 90)), (1, (220, 196, 60))]), (230, 30, 10),
+    LC([(0.04, 0.5, 0.95, 0.79)], 200, cuts=[comp_cut(lambda a: (a[..., 0] > .6) & (a[..., 1] < .35) & (a[..., 2] < .3), rot=-11.7)]),
+    photo=ph(0.72, 0.25, 0.5, 1.4), pb=(40, 34, 30), order='PTSF', stick=BAR('48 07770', top='CRIME'), ft='a', fcol=(40, 34, 30),
+    fin=RENTAL, seed=1948)
 
 
 if __name__ == '__main__':
