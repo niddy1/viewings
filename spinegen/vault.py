@@ -1480,11 +1480,12 @@ std('a-fistful-of-dollars-1964', ('grad', [(0, (180, 30, 24)), (.6, (110, 14, 10
     photo=ph(0.5, 0.2, 0.8, 0.6), pb=WHT, lg=WHT, lw=.55, order='LPTCSF', credit=['CLINT EASTWOOD'], ccol=WHT,
     stick=BAR('64 1105', top='WESTERN', fill=(232, 220, 196)), ft='b', fcol=(240, 210, 200), fin=RENTAL, seed=1964)
 
-# Band of Outsiders (1964): the poster's white, BAND OF OUTSIDERS typeset in light geometric capitals like the poster's, in black (typeset: the poster's black frame runs into the F and the O of OUTSIDERS; two cuts tried), Anna Karina and the boys (no logo file: Columbia Films, from IMDb's company credits; director from IMDb)
-std('band-of-outsiders-1964', ('grad', [(0, (248, 248, 248)), (.6, (230, 230, 230)), (1, (130, 130, 130))]), (20, 20, 20),
-    T('BAND OF OUTSIDERS', 'adv', 70, (20, 20, 20), track=.04),
-    photo=ph(0.5, 0.67, 0.86, 0.75), pb=(20, 20, 20), studio=['COLUMBIA FILMS'], scol=(20, 20, 20), order='lPTCF', credit=['UN FILM DE', 'JEAN-LUC GODARD'],
-    ccol=(20, 20, 20), ft='e', fcol=(20, 20, 20), fin=OLD, seed=1964)
+# Band of Outsiders (1964), on Ian's French poster (14 Dec 2026): black like the poster's band, its yellow "bande à part"
+# lifted off the band, Anna Karina's eyes up top (no logo file: Columbia Films, from IMDb's company credits; director from IMDb)
+std('band-of-outsiders-1964', ('grad', [(0, (24, 22, 20)), (.6, (14, 13, 12)), (1, (6, 6, 6))]), (250, 226, 20),
+    L((0.055, 0.778, 0.952, 0.898), 92, (250, 226, 20), mode='key', key=(250, 226, 20), t=(80, 160)),
+    photo=ph(0.5, 0.2, 0.62, 1.05), pb=(250, 226, 20), studio=['COLUMBIA FILMS'], scol=(250, 226, 20), order='lPTCF', credit=['UN FILM DE', 'JEAN-LUC GODARD'],
+    ccol=(236, 232, 222), ft='e', fcol=(250, 226, 20), fin=OLD, seed=1964)
 
 # Diary of a Chambermaid (1964): the poster's painted blues and reds, its dark script Diary of a Chambermaid lifted, Jeanne Moreau's face (no logo file: Ciné-Alliance, from IMDb's company credits)
 std('diary-of-a-chambermaid-1964', ('grad', [(0, (120, 180, 220)), (.5, (220, 100, 70)), (1, (60, 30, 20))]), (30, 40, 60),

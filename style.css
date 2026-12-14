@@ -422,7 +422,7 @@ body.designed-spine .vcr-respine { display: none; }
   aspect-ratio: 4.125 / 7.375;
   color: var(--paper);
   text-decoration: none;
-  background: #111 center / cover no-repeat;
+  background: #111 center / 100% 100% no-repeat; /* whole poster squeezed to the sleeve, so no title is ever cut (Ian, 14 Dec 2026) */
   border-radius: 3px;
   overflow: hidden;
   transform-origin: left center;

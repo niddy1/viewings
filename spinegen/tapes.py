@@ -5295,11 +5295,12 @@ std('swimming-pool-2003', ('grad', [(0, (250, 250, 248)), (.7, (236, 242, 246)),
     photo=ph(0.2, 0.2, 0.45, 1.2), pb=(3, 90, 155), order='PTCF', credit=['RAMPLING', 'SAGNIER'], ccol=(3, 90, 155),
     ft='b', fcol=(3, 90, 155), fin=SLIP, seed=2003)
 
-# The Swimming Pool (La Piscine, 1969): the poster's warm sand, its thin white title lifted off the leaves,
-# Delon and Schneider by the pool up top.  Bare: no line, no sticker.
-std('the-swimming-pool-1969', ('grad', [(0, (150, 112, 46)), (.6, (118, 82, 28)), (1, (62, 42, 14))]), WHT,
-    L((0.05, 0.195, 0.955, 0.252), 84, WHT, mode='key', key=(252, 252, 246), t=(40, 110), speck=.02),
-    photo=ph(0.6, 0.58, 0.9, 0.9), pb=WHT, order='PTF', ft='c', fcol=(240, 226, 196), fin=OLD, seed=1969)
+# The Swimming Pool (La Piscine, 1969), on Ian's French poster (14 Dec 2026): the poster's white paper, its heavy black
+# "la piscine" lifted, Delon's glare up top in a wide crop; Deray's credit as the poster prints it.
+std('the-swimming-pool-1969', ('grad', [(0, (246, 244, 238)), (.6, (236, 232, 222)), (1, (170, 164, 150))]), (18, 18, 18),
+    L((0.345, 0.89, 0.87, 0.957), 92, (18, 18, 18), mode='key', key=(15, 15, 15), t=(45, 105), speck=.016),
+    photo=ph(0.5, 0.3, 0.9, 1.0), pb=(18, 18, 18), order='PTCF', credit=['UN FILM DE', 'JACQUES DERAY'], ccol=(18, 18, 18),
+    ft='c', fcol=(18, 18, 18), fin=OLD, seed=1969)
 
 
 
