@@ -5308,6 +5308,7 @@ std('the-swimming-pool-1969', ('grad', [(0, (246, 244, 238)), (.6, (236, 232, 22
 exec(compile(open(os.path.join(os.path.dirname(os.path.abspath(__file__)), 'vault.py'), encoding='utf8').read(), 'vault.py', 'exec'))
 
 
+# (Spine cut from the first poster, kept in spinegen/covers/ since Ian's new one-sheet replaced it on 14 Dec 2026.)
 # Call Northside 777 (1948, a 2026 arrival of 13 Dec 2026; here, after vault.py, because it uses plate_cut): noir-dark, the yellow panel cut whole with its red CALL NORTHSIDE 777 and levelled,
 # Stewart in his fedora up top; an ex-rental barcode.  (The whole yellow panel cut with plate_cut took Stewart's
 # legs along with it, so the red lettering is cut alone, its script Call kept over NORTHSIDE 777 as on the poster,
@@ -5315,7 +5316,7 @@ exec(compile(open(os.path.join(os.path.dirname(os.path.abspath(__file__)), 'vaul
 std('call-northside-777-1948', ('grad', [(0, (255, 250, 120)), (.6, (250, 238, 90)), (1, (220, 196, 60))]), (230, 30, 10),
     LC([(0.04, 0.5, 0.95, 0.79)], 200, cuts=[comp_cut(lambda a: (a[..., 0] > .6) & (a[..., 1] < .35) & (a[..., 2] < .3), rot=-11.7)]),
     photo=ph(0.72, 0.25, 0.5, 1.4), pb=(40, 34, 30), order='PTSF', stick=BAR('48 07770', top='CRIME'), ft='a', fcol=(40, 34, 30),
-    fin=RENTAL, seed=1948)
+    fin=RENTAL, seed=1948, cover='../spinegen/covers/call-northside-777-1948.jpg')
 
 
 if __name__ == '__main__':
