@@ -2615,7 +2615,8 @@
       "imdb": "tt0062138",
       "poster": "posters/point-blank-1967.jpg",
       "imdbRating": 7.2,
-      "imdbVotes": 27449
+      "imdbVotes": 27449,
+      "trailer": "Z3CCNj_zMco"
     },
     {
       "title": "The Green Man",
@@ -2634,7 +2635,8 @@
       "imdb": "tt0050456",
       "poster": "posters/the-green-man-1956.jpg",
       "imdbRating": 7.1,
-      "imdbVotes": 2759
+      "imdbVotes": 2759,
+      "trailer": "bbV8Lh8UDEY"
     },
     {
       "title": "The Only Living Pickpocket in New York",
@@ -2652,7 +2654,10 @@
         "Crime"
       ],
       "imdb": "tt36482679",
-      "poster": "posters/the-only-living-pickpocket-in-new-york-2026.jpg"
+      "poster": "posters/the-only-living-pickpocket-in-new-york-2026.jpg",
+      "trailer": "iXA7BmrBBxs",
+      "imdbRating": 7.1,
+      "imdbVotes": 6122
     }
   ]
 }
