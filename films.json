@@ -2596,6 +2596,59 @@
       "poster": "posters/call-northside-777-1948.jpg",
       "imdbRating": 7.4,
       "imdbVotes": 11693
+    },
+    {
+      "title": "Point Blank",
+      "year": 1967,
+      "rating": 4,
+      "rating10": 7.5,
+      "watched": "2026-12-14",
+      "tmdb": 26039,
+      "tmdbKind": "movie",
+      "runtime": 92,
+      "director": "John Boorman",
+      "genres": [
+        "Crime",
+        "Thriller",
+        "Drama"
+      ],
+      "imdb": "tt0062138",
+      "poster": "posters/point-blank-1967.jpg"
+    },
+    {
+      "title": "The Green Man",
+      "year": 1956,
+      "rating": 4,
+      "rating10": 7.5,
+      "watched": "2026-12-17",
+      "tmdb": 58470,
+      "tmdbKind": "movie",
+      "runtime": 80,
+      "director": "Robert Day",
+      "genres": [
+        "Comedy",
+        "Crime"
+      ],
+      "imdb": "tt0050456",
+      "poster": "posters/the-green-man-1956.jpg"
+    },
+    {
+      "title": "The Only Living Pickpocket in New York",
+      "year": 2026,
+      "rating": 3.5,
+      "rating10": 6.5,
+      "watched": "2026-12-17",
+      "tmdb": 1458099,
+      "tmdbKind": "movie",
+      "runtime": 89,
+      "director": "Noah Segan",
+      "genres": [
+        "Drama",
+        "Thriller",
+        "Crime"
+      ],
+      "imdb": "tt36482679",
+      "poster": "posters/the-only-living-pickpocket-in-new-york-2026.jpg"
     }
   ]
 }
