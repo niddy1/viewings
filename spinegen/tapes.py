@@ -5319,6 +5319,28 @@ std('call-northside-777-1948', ('grad', [(0, (255, 250, 120)), (.6, (250, 238, 9
     fin=RENTAL, seed=1948, cover='../spinegen/covers/call-northside-777-1948.jpg')
 
 
+# ---- 2026 arrivals of 14-17 Dec 2026 (no logo files: director lines from the films' data) ----
+# Point Blank (1967): black like the poster's ground, the red POINT / BLANK lifted onto one line, Marvin's
+# upturned profile at the head in a tall crop.
+std('point-blank-1967', ('grad', [(0, (20, 18, 18)), (.6, (12, 11, 11)), (1, (4, 4, 4))]), (214, 58, 62),
+    L([(0.488, 0.789, 0.898, 0.859), (0.488, 0.858, 0.954, 0.927)], 110, (214, 58, 62), mode='key', key=(214, 58, 62), t=(70, 150), gapf=.3, valign='base'),
+    photo=ph(0.74, 0.19, 0.52, 1.15), pb=(214, 58, 62), order='PTCSF', credit=['A JOHN BOORMAN FILM'], ccol=(226, 220, 210),
+    stick=RWD(fill=(236, 226, 210), ink=(20, 16, 12)), ft='b', fcol=(214, 58, 62), fin=RENTAL, seed=1967)
+
+# The Green Man (1956): the poster's yellow, its hand-lettered green THE / GREEN / MAN lifted onto one line,
+# Alastair Sim's grin below the title.
+std('the-green-man-1956', ('grad', [(0, (252, 228, 30)), (.6, (246, 218, 20)), (1, (214, 182, 16))]), (40, 120, 60),
+    L([(0.028, 0.516, 0.139, 0.555), (0.028, 0.560, 0.469, 0.648), (0.214, 0.662, 0.498, 0.743)], 110, (30, 110, 56), mode='key', key=(40, 125, 60), t=(80, 160), gapf=.3, valign='base', speck=0),
+    photo=ph(0.7, 0.45, 0.4, 1.1), pb=(150, 60, 140), order='TPCF', credit=['A ROBERT DAY FILM'], ccol=(30, 40, 30),
+    ft='d', fcol=(30, 40, 30), fin=OLD, seed=1956)
+
+# The Only Living Pickpocket in New York (2026): the dusk sky's slate blue, the two white lines lifted and
+# joined, Turturro in his overcoat at the head.
+std('the-only-living-pickpocket-in-new-york-2026', ('grad', [(0, (120, 140, 160)), (.5, (70, 78, 86)), (1, (36, 30, 26))]), WHT,
+    L([(0.213, 0.088, 0.768, 0.140), (0.060, 0.142, 0.926, 0.194)], 110, WHT, mode='light', gapf=.35, valign='base', speck=.01),
+    photo=ph(0.56, 0.41, 0.5, 1.1), pb=(236, 180, 90), order='PTCF', credit=['A FILM BY NOAH SEGAN'], ccol=(236, 228, 214),
+    dotst=(['NEW', 'RELEASE'], (226, 70, 50)), ft='a', fcol=(236, 228, 214), fin=MINT)
+
 if __name__ == '__main__':
     for k in (sys.argv[1:] or list(SPECS)):
         im = build(SPECS[k])
