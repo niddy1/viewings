@@ -2613,7 +2613,9 @@
         "Drama"
       ],
       "imdb": "tt0062138",
-      "poster": "posters/point-blank-1967.jpg"
+      "poster": "posters/point-blank-1967.jpg",
+      "imdbRating": 7.2,
+      "imdbVotes": 27449
     },
     {
       "title": "The Green Man",
@@ -2630,7 +2632,9 @@
         "Crime"
       ],
       "imdb": "tt0050456",
-      "poster": "posters/the-green-man-1956.jpg"
+      "poster": "posters/the-green-man-1956.jpg",
+      "imdbRating": 7.1,
+      "imdbVotes": 2759
     },
     {
       "title": "The Only Living Pickpocket in New York",
