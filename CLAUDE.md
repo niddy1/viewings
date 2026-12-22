@@ -42,6 +42,7 @@ A film Ian saw in an earlier year but rated later carries PTP's rating date in t
 - The VCR already obeys: it syncs ratings only, never dates, and never adds a film that is on any shelf.
 - `fetch-posters.js` was made to obey the same day: for the PTP CSV it skips films on any other shelf, keeps the shelf's own `watched` for films it already has, and keeps `handDated` films the CSV dates to another year.
 - If Ian gives a full date, `watched` takes it whole, with the same flag. Seven 2026 films got their real dates from him this way on 22 Dec 2026 (PTP had them all on 22 Dec, the day he rated them): The Bad Guys, The Green River Killer, both John Mulaney specials, Oh, Hello on Broadway, 50 Seconds, The Last Boy Scout.
+- **Waiting for upload:** *Death in Apartment 603* (Ian, 22 Dec 2026: not on the site yet). He watched it on **2025-09-30**. When it arrives by CSV it will land on 2026 under its rating date: move it to `films-2025.json` with `watched` `2025-09-30` and `handDated: true`, make its spine, then delete this line.
 - 44 with only a year or the Vault so far (22 Dec 2026): six on 2020, three on 2021, one on 2022, six on 2023, eight on 2024, fourteen on 2025 (My 100,000 Lovers among them); in the Vault, A Fish Called Wanda, Christmas Every Day, Waiting..., Hot Rod, Gosford Park and Louis C.K.: Live at the Beacon Theater. (Christine and Divorce Italian Style were moved the same way earlier, before the flag existed.)
 
 ### The Vault (Ian, 17 Nov 2026)
