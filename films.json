@@ -248,6 +248,28 @@
       "trailer": "xo4rkcC7kFc"
     },
     {
+      "title": "The Bad Guys",
+      "year": 2022,
+      "rating": 3,
+      "rating10": 5.5,
+      "watched": "2026-02-02",
+      "tmdb": 629542,
+      "tmdbKind": "movie",
+      "runtime": 100,
+      "director": "Pierre Perifel",
+      "genres": [
+        "Action",
+        "Adventure",
+        "Animation",
+        "Comedy",
+        "Crime",
+        "Family"
+      ],
+      "imdb": "tt8115900",
+      "poster": "posters/the-bad-guys-2022.jpg",
+      "handDated": true
+    },
+    {
       "title": "Marty Supreme",
       "year": 2025,
       "rating": 4.5,
@@ -761,6 +783,24 @@
       "trailer": "pGxKTIegUZ4"
     },
     {
+      "title": "The Green River Killer: Mind of a Monster",
+      "year": 2020,
+      "rating": 4,
+      "rating10": 7.5,
+      "watched": "2026-05-30",
+      "tmdb": 674770,
+      "tmdbKind": "movie",
+      "runtime": 85,
+      "director": "Nick Poyntz",
+      "genres": [
+        "Documentary",
+        "Crime"
+      ],
+      "imdb": "tt12891978",
+      "poster": "posters/the-green-river-killer-mind-of-a-monster-2020.jpg",
+      "handDated": true
+    },
+    {
       "title": "Psycho Therapy: The Shallow Tale of a Writer Who Decided to Write About a Serial Killer",
       "year": 2024,
       "rating": 3,
@@ -795,6 +835,25 @@
       "imdbRating": 6.2,
       "imdbVotes": 4588,
       "trailer": "Puw_aY5km5c"
+    },
+    {
+      "title": "John Mulaney: The Comeback Kid",
+      "year": 2015,
+      "rating": 4,
+      "rating10": 8,
+      "watched": "2026-06-07",
+      "tmdb": 367735,
+      "tmdbKind": "movie",
+      "runtime": 62,
+      "director": "Rhys Thomas",
+      "genres": [
+        "Comedy",
+        "TV Movie",
+        "Documentary"
+      ],
+      "imdb": "tt5069564",
+      "poster": "posters/john-mulaney-the-comeback-kid-2015.jpg",
+      "handDated": true
     },
     {
       "title": "Maternal Instinct",
@@ -898,6 +957,23 @@
       "imdbRating": 6.3,
       "imdbVotes": 60721,
       "trailer": "nufP15iN4GE"
+    },
+    {
+      "title": "John Mulaney: New in Town",
+      "year": 2012,
+      "rating": 4,
+      "rating10": 8,
+      "watched": "2026-06-19",
+      "tmdb": 86705,
+      "tmdbKind": "movie",
+      "runtime": 58,
+      "director": "Ryan Polito",
+      "genres": [
+        "Comedy"
+      ],
+      "imdb": "tt2246779",
+      "poster": "posters/john-mulaney-new-in-town-2012.jpg",
+      "handDated": true
     },
     {
       "title": "I Love Boosters",
@@ -1691,6 +1767,24 @@
       "trailer": "JHMPxTWI4sQ"
     },
     {
+      "title": "Oh, Hello on Broadway",
+      "year": 2017,
+      "rating": 3.5,
+      "rating10": 6.5,
+      "watched": "2026-09-01",
+      "tmdb": 460822,
+      "tmdbKind": "movie",
+      "runtime": 102,
+      "director": "Michael John Warren",
+      "genres": [
+        "Comedy",
+        "TV Movie"
+      ],
+      "imdb": "tt6987652",
+      "poster": "posters/oh-hello-on-broadway-2017.jpg",
+      "handDated": true
+    },
+    {
       "title": "A Deadly American Marriage",
       "year": 2025,
       "rating": 3.5,
@@ -1731,6 +1825,22 @@
       "imdbRating": 6.6,
       "imdbVotes": 8460,
       "trailer": "0PPSFCWO_cA"
+    },
+    {
+      "title": "50 Seconds: The Fernando Báez Sosa Case",
+      "year": 2025,
+      "rating": 3.5,
+      "rating10": 6.5,
+      "watched": "2026-09-09",
+      "tmdb": 304849,
+      "tmdbKind": "tv",
+      "genres": [
+        "Documentary",
+        "Crime"
+      ],
+      "imdb": "tt38808290",
+      "poster": "posters/50-seconds-the-fernando-baez-sosa-case-2025.jpg",
+      "handDated": true
     },
     {
       "title": "Stavros Halkias: Uncle Stav",
@@ -1926,6 +2036,24 @@
       "imdbRating": 7.6,
       "imdbVotes": 300494,
       "trailer": "5IlMS-dQb2s"
+    },
+    {
+      "title": "The Last Boy Scout",
+      "year": 1991,
+      "rating": 3.5,
+      "rating10": 6.5,
+      "watched": "2026-10-04",
+      "tmdb": 9319,
+      "tmdbKind": "movie",
+      "runtime": 105,
+      "director": "Tony Scott",
+      "genres": [
+        "Action",
+        "Thriller"
+      ],
+      "imdb": "tt0102266",
+      "poster": "posters/the-last-boy-scout-1991.jpg",
+      "handDated": true
     },
     {
       "title": "Our Hero, Balthazar",
@@ -2713,89 +2841,6 @@
       "poster": "posters/how-the-grinch-stole-christmas-1966.jpg"
     },
     {
-      "title": "John Mulaney: New in Town",
-      "year": 2012,
-      "rating": 4,
-      "rating10": 8,
-      "watched": "2026-12-22",
-      "tmdb": 86705,
-      "tmdbKind": "movie",
-      "runtime": 58,
-      "director": "Ryan Polito",
-      "genres": [
-        "Comedy"
-      ],
-      "imdb": "tt2246779",
-      "poster": "posters/john-mulaney-new-in-town-2012.jpg"
-    },
-    {
-      "title": "John Mulaney: The Comeback Kid",
-      "year": 2015,
-      "rating": 4,
-      "rating10": 8,
-      "watched": "2026-12-22",
-      "tmdb": 367735,
-      "tmdbKind": "movie",
-      "runtime": 62,
-      "director": "Rhys Thomas",
-      "genres": [
-        "Comedy",
-        "TV Movie",
-        "Documentary"
-      ],
-      "imdb": "tt5069564",
-      "poster": "posters/john-mulaney-the-comeback-kid-2015.jpg"
-    },
-    {
-      "title": "The Last Boy Scout",
-      "year": 1991,
-      "rating": 3.5,
-      "rating10": 6.5,
-      "watched": "2026-12-22",
-      "tmdb": 9319,
-      "tmdbKind": "movie",
-      "runtime": 105,
-      "director": "Tony Scott",
-      "genres": [
-        "Action",
-        "Thriller"
-      ],
-      "imdb": "tt0102266",
-      "poster": "posters/the-last-boy-scout-1991.jpg"
-    },
-    {
-      "title": "Oh, Hello on Broadway",
-      "year": 2017,
-      "rating": 3.5,
-      "rating10": 6.5,
-      "watched": "2026-12-22",
-      "tmdb": 460822,
-      "tmdbKind": "movie",
-      "runtime": 102,
-      "director": "Michael John Warren",
-      "genres": [
-        "Comedy",
-        "TV Movie"
-      ],
-      "imdb": "tt6987652",
-      "poster": "posters/oh-hello-on-broadway-2017.jpg"
-    },
-    {
-      "title": "50 Seconds: The Fernando Báez Sosa Case",
-      "year": 2025,
-      "rating": 3.5,
-      "rating10": 6.5,
-      "watched": "2026-12-22",
-      "tmdb": 304849,
-      "tmdbKind": "tv",
-      "genres": [
-        "Documentary",
-        "Crime"
-      ],
-      "imdb": "tt38808290",
-      "poster": "posters/50-seconds-the-fernando-baez-sosa-case-2025.jpg"
-    },
-    {
       "title": "Cruel Gun Story",
       "year": 1964,
       "rating": 3,
@@ -2812,44 +2857,6 @@
       ],
       "imdb": "tt1446089",
       "poster": "posters/cruel-gun-story-1964.jpg"
-    },
-    {
-      "title": "The Bad Guys",
-      "year": 2022,
-      "rating": 3,
-      "rating10": 5.5,
-      "watched": "2026-12-22",
-      "tmdb": 629542,
-      "tmdbKind": "movie",
-      "runtime": 100,
-      "director": "Pierre Perifel",
-      "genres": [
-        "Action",
-        "Adventure",
-        "Animation",
-        "Comedy",
-        "Crime",
-        "Family"
-      ],
-      "imdb": "tt8115900",
-      "poster": "posters/the-bad-guys-2022.jpg"
-    },
-    {
-      "title": "The Green River Killer: Mind of a Monster",
-      "year": 2020,
-      "rating": 4,
-      "rating10": 7.5,
-      "watched": "2026-12-22",
-      "tmdb": 674770,
-      "tmdbKind": "movie",
-      "runtime": 85,
-      "director": "Nick Poyntz",
-      "genres": [
-        "Documentary",
-        "Crime"
-      ],
-      "imdb": "tt12891978",
-      "poster": "posters/the-green-river-killer-mind-of-a-monster-2020.jpg"
     }
   ]
 }
