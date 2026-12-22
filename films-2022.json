@@ -2,6 +2,25 @@
   "year": 2022,
   "films": [
     {
+      "title": "Wind River",
+      "year": 2017,
+      "rating": 3.5,
+      "rating10": 6.5,
+      "watched": "2022",
+      "tmdb": 395834,
+      "tmdbKind": "movie",
+      "runtime": 107,
+      "director": "Taylor Sheridan",
+      "genres": [
+        "Crime",
+        "Mystery",
+        "Thriller"
+      ],
+      "imdb": "tt5362988",
+      "poster": "posters/wind-river-2017.jpg",
+      "handDated": true
+    },
+    {
       "title": "Don't Look Up",
       "rating": 3.5,
       "watched": "2022-01-07",

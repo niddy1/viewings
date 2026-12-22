@@ -2,6 +2,117 @@
   "year": 2020,
   "films": [
     {
+      "title": "Anthony Jeselnik: Fire in the Maternity Ward",
+      "year": 2019,
+      "rating": 4,
+      "rating10": 8,
+      "watched": "2020",
+      "tmdb": 593489,
+      "tmdbKind": "movie",
+      "runtime": 64,
+      "director": "Marcus Raboy",
+      "genres": [
+        "Comedy",
+        "Documentary"
+      ],
+      "imdb": "tt10050780",
+      "poster": "posters/anthony-jeselnik-fire-in-the-maternity-ward-2019.jpg",
+      "handDated": true
+    },
+    {
+      "title": "The Mystery of D.B. Cooper",
+      "year": 2020,
+      "rating": 3.5,
+      "rating10": 7,
+      "watched": "2020",
+      "tmdb": 743073,
+      "tmdbKind": "movie",
+      "runtime": 87,
+      "director": "John Dower",
+      "genres": [
+        "Documentary",
+        "Crime",
+        "History"
+      ],
+      "imdb": "tt8694594",
+      "poster": "posters/the-mystery-of-d-b-cooper-2020.jpg",
+      "handDated": true
+    },
+    {
+      "title": "A Beautiful Day in the Neighborhood",
+      "year": 2019,
+      "rating": 3.5,
+      "rating10": 7,
+      "watched": "2020",
+      "tmdb": 501907,
+      "tmdbKind": "movie",
+      "runtime": 109,
+      "director": "Marielle Heller",
+      "genres": [
+        "History",
+        "Family",
+        "Drama"
+      ],
+      "imdb": "tt3224458",
+      "poster": "posters/a-beautiful-day-in-the-neighborhood-2019.jpg",
+      "handDated": true
+    },
+    {
+      "title": "John Wick: Chapter 3 - Parabellum",
+      "year": 2019,
+      "rating": 3,
+      "rating10": 6,
+      "watched": "2020",
+      "tmdb": 458156,
+      "tmdbKind": "movie",
+      "runtime": 131,
+      "director": "Chad Stahelski",
+      "genres": [
+        "Action",
+        "Thriller",
+        "Crime"
+      ],
+      "imdb": "tt6146586",
+      "poster": "posters/john-wick-chapter-3-parabellum-2019.jpg",
+      "handDated": true
+    },
+    {
+      "title": "Style Wars",
+      "year": 1984,
+      "rating": 4,
+      "rating10": 7.5,
+      "watched": "2020",
+      "tmdb": 29587,
+      "tmdbKind": "movie",
+      "runtime": 70,
+      "director": "Tony Silver",
+      "genres": [
+        "Music",
+        "Documentary",
+        "TV Movie"
+      ],
+      "imdb": "tt0177262",
+      "poster": "posters/style-wars-1984.jpg",
+      "handDated": true
+    },
+    {
+      "title": "Chris Claremont's X-Men",
+      "year": 2018,
+      "rating": 3.5,
+      "rating10": 7,
+      "watched": "2020",
+      "tmdb": 288410,
+      "tmdbKind": "movie",
+      "runtime": 70,
+      "director": "Patrick Meaney",
+      "genres": [
+        "Documentary"
+      ],
+      "imdb": "tt7929156",
+      "poster": "posters/chris-claremont-s-x-men-2018.jpg",
+      "handDated": true
+    },
+    {
       "title": "Last Year at Marienbad",
       "rating": 3.5,
       "rating10": 7,

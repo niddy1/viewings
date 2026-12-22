@@ -2,6 +2,118 @@
   "year": 2023,
   "films": [
     {
+      "title": "Black Bird",
+      "year": 2022,
+      "rating": 4,
+      "rating10": 7.5,
+      "watched": "2023",
+      "tmdb": 155537,
+      "tmdbKind": "tv",
+      "director": "Dennis Lehane",
+      "genres": [
+        "Drama",
+        "Crime"
+      ],
+      "imdb": "tt4301160",
+      "poster": "posters/black-bird-2022.jpg",
+      "handDated": true
+    },
+    {
+      "title": "South Park: Joining the Panderverse",
+      "year": 2023,
+      "rating": 3.5,
+      "rating10": 7,
+      "watched": "2023",
+      "tmdb": 1190012,
+      "tmdbKind": "movie",
+      "runtime": 49,
+      "director": "Trey Parker",
+      "genres": [
+        "Animation",
+        "Comedy",
+        "Science Fiction",
+        "TV Movie"
+      ],
+      "imdb": "tt29474455",
+      "poster": "posters/south-park-joining-the-panderverse-2023.jpg",
+      "handDated": true
+    },
+    {
+      "title": "Memory",
+      "year": 2022,
+      "rating": 2.5,
+      "rating10": 5,
+      "watched": "2023",
+      "tmdb": 818397,
+      "tmdbKind": "movie",
+      "runtime": 114,
+      "director": "Martin Campbell",
+      "genres": [
+        "Action",
+        "Thriller",
+        "Crime"
+      ],
+      "imdb": "tt11827628",
+      "poster": "posters/memory-2022.jpg",
+      "handDated": true
+    },
+    {
+      "title": "CODA",
+      "year": 2021,
+      "rating": 4,
+      "rating10": 8,
+      "watched": "2023",
+      "tmdb": 776503,
+      "tmdbKind": "movie",
+      "runtime": 112,
+      "director": "Sian Heder",
+      "genres": [
+        "Drama",
+        "Music",
+        "Romance"
+      ],
+      "imdb": "tt10366460",
+      "poster": "posters/coda-2021.jpg",
+      "handDated": true
+    },
+    {
+      "title": "The Rocky Horror Picture Show",
+      "year": 1975,
+      "rating": 3.5,
+      "rating10": 6.5,
+      "watched": "2023",
+      "tmdb": 36685,
+      "tmdbKind": "movie",
+      "runtime": 100,
+      "director": "Jim Sharman",
+      "genres": [
+        "Comedy",
+        "Science Fiction",
+        "Horror"
+      ],
+      "imdb": "tt0073629",
+      "poster": "posters/the-rocky-horror-picture-show-1975.jpg",
+      "handDated": true
+    },
+    {
+      "title": "Murdered and Missing in Montana",
+      "year": 2021,
+      "rating": 3.5,
+      "rating10": 7,
+      "watched": "2023",
+      "tmdb": 897836,
+      "tmdbKind": "movie",
+      "runtime": 65,
+      "director": "Skye Borgman",
+      "genres": [
+        "Documentary",
+        "TV Movie"
+      ],
+      "imdb": "tt15331100",
+      "poster": "posters/murdered-and-missing-in-montana-2021.jpg",
+      "handDated": true
+    },
+    {
       "title": "The Menu",
       "rating": 3.5,
       "watched": "2023-01-09",

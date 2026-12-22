@@ -87,6 +87,11 @@ async function tmdb(endpoint, params = {}) {
       const r10 = Number(r[iR]) || 0, prev = byFilm.get(imdb);
       if (!prev || watched > prev.watched) byFilm.set(imdb, { title: englishTitle(r[iT]), imdb, rating: Math.round(r10) / 2, rating10: r10, watched });
     }
+    // A film already on another shelf stays there, whatever year PTP now dates it (a late or changed rating is not a viewing).
+    for (const file of fs.readdirSync(__dirname)) {
+      if (!/^(films(-\d{4})?|vault-\d{4}s)\.json$/.test(file) || file === path.basename(OUT)) continue;
+      for (const f of JSON.parse(fs.readFileSync(path.join(__dirname, file), 'utf8')).films || []) byFilm.delete(f.imdb);
+    }
   } else {
   const iName = col('Name'), iYear = col('Year'), iRating = col('Rating'), iRewatch = col('Rewatch'), iWatched = col('Watched Date');
   if ([iName, iYear, iWatched].includes(-1)) { console.error('That CSV has neither PTP columns (Title, Rating10, WatchedDate, ImdbID) nor Letterboxd ones (Name, Year, Watched Date).'); process.exit(1); }
@@ -130,6 +135,7 @@ async function tmdb(endpoint, params = {}) {
     n++;
     let old = base.imdb ? existing.get(base.imdb) : existing.get(key(base.title, base.year));
     if (ptp && old && old.year) { base.title = old.title; base.year = old.year; } // PTP has no year and its own spellings; keep the shelf's (a seed entry without a year takes TMDB's)
+    if (ptp && old && old.watched) base.watched = old.watched; // the shelf's date stands (handDated films have only a year)
     const k = key(base.title, base.year);
     // "tmdbOverride" in films.json forces a specific TMDB movie. It is re-fetched
     // whenever it differs from the "tmdb" id the script recorded last time.
@@ -211,7 +217,9 @@ async function tmdb(endpoint, params = {}) {
     await new Promise((r) => setTimeout(r, 120)); // be polite to the API
   }
 
-  films.sort((a, b) => a.watched.localeCompare(b.watched));
+  // Tapes on this shelf that the CSV doesn't date to this year stay (hand-dated ones, rated in a later year).
+  if (ptp) { const got = new Set(films.map((f) => f.imdb)); for (const f of new Set(existing.values())) if (f.handDated && !got.has(f.imdb)) films.push(f); }
+  films.sort((a, b) => (a.watched || '').localeCompare(b.watched || ''));
   fs.writeFileSync(OUT, JSON.stringify({ year: Number(YEAR), films }, null, 2) + '\n');
   fs.writeFileSync(path.join(__dirname, 'needs_review.txt'), review.length ? review.join('\n') + '\n' : 'All matches looked confident.\n');
   console.log(`\nWrote ${path.basename(OUT)} (${films.length} films). ${review.length ? review.length + ' to double-check, see needs_review.txt' : 'No matches flagged.'}`);

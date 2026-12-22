@@ -2,6 +2,59 @@
   "year": 2021,
   "films": [
     {
+      "title": "No Sudden Move",
+      "year": 2021,
+      "rating": 3,
+      "rating10": 6,
+      "watched": "2021",
+      "tmdb": 649409,
+      "tmdbKind": "movie",
+      "runtime": 115,
+      "director": "Steven Soderbergh",
+      "genres": [
+        "Crime",
+        "Thriller"
+      ],
+      "imdb": "tt11525644",
+      "poster": "posters/no-sudden-move-2021.jpg",
+      "handDated": true
+    },
+    {
+      "title": "Caddyshack",
+      "year": 1980,
+      "rating": 3,
+      "rating10": 6,
+      "watched": "2021",
+      "tmdb": 11977,
+      "tmdbKind": "movie",
+      "runtime": 98,
+      "director": "Harold Ramis",
+      "genres": [
+        "Comedy"
+      ],
+      "imdb": "tt0080487",
+      "poster": "posters/caddyshack-1980.jpg",
+      "handDated": true
+    },
+    {
+      "title": "Venom",
+      "year": 2018,
+      "rating": 3,
+      "rating10": 6,
+      "watched": "2021",
+      "tmdb": 335983,
+      "tmdbKind": "movie",
+      "runtime": 112,
+      "director": "Ruben Fleischer",
+      "genres": [
+        "Science Fiction",
+        "Action"
+      ],
+      "imdb": "tt1270797",
+      "poster": "posters/venom-2018.jpg",
+      "handDated": true
+    },
+    {
       "title": "The Kid Detective",
       "rating": 3.5,
       "rating10": 7,

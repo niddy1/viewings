@@ -1455,6 +1455,24 @@
       "trailer": "XEIJpS26aAw"
     },
     {
+      "title": "A Fish Called Wanda",
+      "year": 1988,
+      "rating": 3.5,
+      "rating10": 7,
+      "watched": "",
+      "tmdb": 623,
+      "tmdbKind": "movie",
+      "runtime": 109,
+      "director": "Charles Crichton",
+      "genres": [
+        "Comedy",
+        "Crime"
+      ],
+      "imdb": "tt0095159",
+      "poster": "posters/a-fish-called-wanda-1988.jpg",
+      "handDated": true
+    },
+    {
       "title": "Batman",
       "rating": 3,
       "rating10": 6,

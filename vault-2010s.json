@@ -954,6 +954,24 @@
       "trailer": "I5kzcwcQA1Q"
     },
     {
+      "title": "Louis C.K.: Live at the Beacon Theater",
+      "year": 2011,
+      "rating": 4.5,
+      "rating10": 9,
+      "watched": "",
+      "tmdb": 80379,
+      "tmdbKind": "movie",
+      "runtime": 62,
+      "director": "Louis C.K.",
+      "genres": [
+        "Comedy",
+        "TV Movie"
+      ],
+      "imdb": "tt2112999",
+      "poster": "posters/louis-c-k-live-at-the-beacon-theater-2011.jpg",
+      "handDated": true
+    },
+    {
       "title": "21 Jump Street",
       "rating": 3.5,
       "rating10": 7,

@@ -5341,6 +5341,266 @@ std('the-only-living-pickpocket-in-new-york-2026', ('grad', [(0, (120, 140, 160)
     photo=ph(0.56, 0.41, 0.5, 1.1), pb=(236, 180, 90), order='PTCF', credit=['A FILM BY NOAH SEGAN'], ccol=(236, 228, 214),
     dotst=(['NEW', 'RELEASE'], (226, 70, 50)), ft='a', fcol=(236, 228, 214), fin=MINT)
 
+
+# =====================================================================================
+# Arrivals of 19-22 Dec 2026: 54 films in one CSV, most of them seen in earlier years and rated late, so their
+# tapes sit on the 2020-2025 shelves and in the Vault as well as on 2026 (here, after vault.py, for comp_cut).
+# No logo files (the VCR fetches none), so no studio marks and no typed studio labels; director lines come from
+# the films' own TMDB data.  Every title is lifted or cut off its poster unless the comment says otherwise.
+# =====================================================================================
+def rect_cut(rgb):
+    """an LC cut that keeps the whole box: a title printed on its own straight-edged plate"""
+    return rgb, np.ones(rgb.shape[:2], np.float32)
+
+
+def ccw_cut(cut):
+    """an LC cut for lettering that already reads down the poster (Style Wars): cut, then turned level"""
+    def fn(rgb):
+        c, al = cut(rgb)
+        return np.ascontiguousarray(np.rot90(c)), np.ascontiguousarray(np.rot90(al))
+    return fn
+
+
+def small_cut(cut, f):
+    """an LC cut shrunk by f, so a tall piece doesn't make its neighbours tiny when a line is scaled together"""
+    def fn(rgb):
+        c, al = cut(rgb); sz = (max(1, int(c.shape[1] * f)), max(1, int(c.shape[0] * f)))
+        return cv2.resize(c, sz, interpolation=cv2.INTER_AREA), cv2.resize(al.astype(np.float32), sz, interpolation=cv2.INTER_AREA)
+    return fn
+
+
+_wh = lambda v: (lambda a: a.min(2) > v)
+_red = lambda a: (a[..., 0] > .5) & (a[..., 1] < .36) & (a[..., 2] < .36)
+_gold = lambda a: (a[..., 0] > .42) & (a[..., 0] - a[..., 2] > .2)
+
+# My Night at Maud's (1969): the poster's cream card, its small spaced capitals set as two lines so they hold at shelf size
+std('my-night-at-maud-s-1969', ('grad', [(0, (240, 230, 208)), (.7, (228, 216, 190)), (1, (170, 158, 136))]), (40, 34, 30),
+    [L((.19, .24, .495, .3), 56, (40, 34, 30), mode='key', key=(50, 42, 36), t=(75, 150)), L((.495, .24, .86, .3), 56, (40, 34, 30), mode='key', key=(50, 42, 36), t=(75, 150), speck=0, grow=.12)],
+    photo=ph(.3, .71, .6, .8), pb=(40, 34, 30), order='PTCF', credit=['UN FILM D’ÉRIC', 'ROHMER'], ft='d', fin=OLD, seed=1969, tgap=26)
+# Sidewalls (2011): white, the black lowercase lifted, a slice of the crowd below it
+std('sidewalls-2011', ('solid', (246, 246, 244)), (16, 16, 18), L((0, .06, 1, .21), 120, (16, 16, 18), mode='key', key=(5, 5, 5), t=(80, 170)),
+    photo=ph(.5, .62, .5, 1.75), pb=(16, 16, 18), order='TPCF', credit=['UNA PELÍCULA DE', 'GUSTAVO TARETTO'], ft='b', fin=SLIP)
+# How the Grinch Stole Christmas! (1966): tree green, the white and red lettering cut line by line
+_gr = lambda a: _red(a) | (a.min(2) > .7)
+std('how-the-grinch-stole-christmas-1966', ('grad', [(0, (0, 120, 66)), (.6, (0, 92, 52)), (1, (0, 48, 30))]), WHT,
+    [LC([(0, .12, .75, .35)], 86, cuts=[comp_cut(_gr, keep=lambda x, y: .28 < y < .63, minf=.03)]), LC([(0, .12, .75, .35)], 86, cuts=[comp_cut(_gr, keep=lambda x, y: .63 < y < .9 and x < .93, minf=.03)])],
+    photo=ph(.68, .46, .46, 1.0), pb=(226, 40, 40), dotst=(['FAMILY'], (250, 190, 30), (30, 30, 30)), order='PTF', ft='c', fin=OLD, seed=1966, side=8)
+# Louis C.K.: Live at the Beacon Theater (2011): stage navy, the white lines lifted
+std('louis-c-k-live-at-the-beacon-theater-2011', ('grad', [(0, (34, 34, 74)), (.6, (18, 18, 40)), (1, (6, 6, 14))]), WHT,
+    [L((.26, .6, .99, .722), 92, WHT, mode='key', key=(255, 255, 255), t=(70, 150)), L([(.26, .752, .99, .857), (.26, .862, .99, .93)], 44, (206, 210, 226), mode='key', key=(255, 255, 255), t=(80, 160))],
+    photo=ph(.42, .26, .8, .72), pb=(206, 210, 226), order='PTF', ft='a', fin=SLIP)
+# John Mulaney: New in Town (2012): brick orange, the pink NEW IN TOWN and blue name keyed
+std('john-mulaney-new-in-town-2012', ('grad', [(0, (196, 104, 58)), (.6, (150, 70, 40)), (1, (70, 34, 24))]), (246, 208, 232),
+    [L([(.045, .045, .345, .1455), (.045, .146, .176, .245), (.045, .2455, .43, .341)], 90, (246, 208, 232), mode='key', key=(246, 208, 232), t=(60, 120), gapf=.3), L([(.177, .146, .345, .195), (.177, .1955, .472, .2455)], 48, (150, 214, 244), mode='key', key=(150, 214, 244), t=(70, 130), gapf=.3)],
+    photo=ph(.75, .2, .5, 1.2), pb=(246, 208, 232), studio=['STAND-UP', 'SPECIAL'], order='PTlF', ft='e', fin=SLIP)
+# John Mulaney: The Comeback Kid (2015): the poster's paper, blue title and the name on its mustard plate
+std('john-mulaney-the-comeback-kid-2015', ('grad', [(0, (228, 222, 210)), (.7, (216, 208, 194)), (1, (170, 160, 144))]), (16, 116, 170),
+    [L((.155, .848, .865, .935), 88, (16, 116, 170), mode='key', key=(20, 125, 175), t=(80, 150)), L((.13, .755, .87, 0.848), 38, (236, 228, 212), mode='key', key=(236, 228, 214), t=(50, 100), plate=((214, 158, 44), 12, 8))],
+    photo=ph(.48, .25, .72, 1.0), pb=(16, 116, 170), order='PTF', ft='b', fin=MINT, tgap=24)
+# Anthony Jeselnik: Fire in the Maternity Ward (2019): fire red to gold; the white line lifted, his name cut from the halftone by its smoothness
+std('anthony-jeselnik-fire-in-the-maternity-ward-2019', ('grad', [(0, (206, 120, 14)), (.35, (168, 60, 22)), (1, (84, 20, 24))]), WHT,
+    [L((.05, .287, .985, .347), 66, WHT, mode='key', key=(255, 255, 250), t=(80, 150), speck=0), LC([(.05, .138, .97, .208), (.05, .209, .97, .282)], 54, gapf=.3, margin=0, cuts=[comp_cut(lambda a: cv2.morphologyEx(a[..., 0], cv2.MORPH_OPEN, np.ones((21, 21), np.uint8)) > .84, minf=.1)] * 2)],
+    photo=ph(.5, .61, .62, 1.1), pb=(252, 196, 10), order='TPF', ft='a', fcol=(250, 226, 180), fin=MINT)
+# CODA (2021): sky blue down to the dock's gold, the thin white title lifted
+std('coda-2021', ('grad', [(0, (56, 150, 204)), (.55, (120, 178, 204)), (1, (226, 184, 112))]), WHT, L((.2, .18, .8, .31), 118, WHT, mode='key', key=(255, 255, 255), t=(60, 125), grow=.12),
+    photo=ph(.55, .67, .86, .6), pb=WHT, order='PTF', dotst=(['DRAMA'], (214, 70, 50)), ft='d', fcol=(30, 50, 70), fin=MINT)
+# Anthony Jeselnik: Bones and All (2024): black, the gold lettering cut in its own colours
+std('anthony-jeselnik-bones-and-all-2024', ('grad', [(0, (70, 8, 10)), (.5, (28, 8, 8)), (1, (8, 6, 6))]), (238, 184, 74),
+    [LC([(.19, .845, .82, .9)], 76, cuts=[key_cut(_gold)]), LC([(.19, .68, .79, .757), (.19, .76, .795, .842)], 56, cuts=[comp_cut(lambda a: _gold(a) & (a[..., 1] > .3), minf=.05)] * 2)],
+    photo=ph(.55, .27, .6, .9), pb=(238, 184, 74), order='PTCF', credit=['STAND-UP SPECIAL'], ft='c', fin=MINT)
+# Pee-wee as Himself (2025): grey suit, the white and sky-blue title lifted, the bow tie in the mirror
+std('pee-wee-as-himself-2025', ('grad', [(0, (112, 112, 122)), (.6, (82, 82, 94)), (1, (40, 40, 50))]), WHT,
+    LC([(.03, .02, .463, .095), (.467, .02, .97, .095)], 84, gapf=.3, cuts=[key_cut(_wh(.78)), key_cut(lambda a: (a[..., 2] > .8) & (a[..., 2] - a[..., 0] > .12))]),
+    photo=ph(.71, .37, .52, 1.3), pb=(206, 30, 40), order='PTF', dotst=(['DOCU'], (206, 30, 40)), ft='a', fin=MINT)
+# Style Wars (1984): black, the title already runs down the poster: cut and turned, a strip of tagged cars at the head
+std('style-wars-1984', ('solid', (10, 10, 12)), WHT, LC([(.83, .095, 1, .66)], 128, cuts=[ccw_cut(key_cut(_wh(.45)))]),
+    photo=ph(.4, .49, .76, 1.55), pb=(60, 60, 64), order='PTF', ft='e', fin=RENTAL, seed=1984)
+# Christmas Every Day (1996): white card, the red serif lifted as two lines
+std('christmas-every-day-1996', ('grad', [(0, (250, 250, 248)), (.7, (240, 238, 234)), (1, (206, 200, 194))]), (182, 28, 8),
+    [L((.02, .595, .98, .735), 72, (182, 28, 8), mode='key', key=(184, 28, 6), t=(80, 150)), L((.02, .733, .98, .905), 88, (182, 28, 8), mode='key', key=(184, 28, 6), t=(80, 150))],
+    photo=ph(.5, .17, .84, .55), pb=(182, 28, 8), order='PTSF', stick=RWD(fill=(40, 110, 60), ink=(250, 246, 236)), ft='b', fin=RENTAL, seed=1996)
+
+# The Green River Killer: Mind of a Monster (2020): the wall's pale grey, the dark lettering lifted
+std('the-green-river-killer-mind-of-a-monster-2020', ('grad', [(0, (222, 222, 216)), (.7, (200, 200, 192)), (1, (130, 134, 128))]), (24, 38, 42),
+    [L([(.53, .775, .95, .825), (.53, .825, .95, .908)], 84, (24, 38, 42), mode='key', key=(22, 36, 40), t=(80, 150)), L((.53, .927, .95, .977), 42, (24, 38, 42), mode='key', key=(22, 36, 40), t=(90, 170))],
+    photo=ph(.36, .48, .72, .62), pb=(24, 38, 42), order='PTF', ft='c', fin=MINT)
+# Black Bird (2022): cell-block black, the worn white serif lifted
+std('black-bird-2022', ('grad', [(0, (46, 52, 46)), (.5, (20, 24, 24)), (1, (6, 7, 8))]), (226, 228, 232),
+    L([(.15, .74, .87, .82), (.24, .835, .77, .915)], 86, (226, 228, 232), mode='key', key=(232, 234, 240), t=(80, 150), gapf=.7),
+    photo=ph(.55, .32, .8, .85), pb=(150, 150, 130), order='TPF', ft='d', fin=MINT)
+# A Fish Called Wanda (1988): white, the blue serif lifted from between its rules onto one line
+std('a-fish-called-wanda-1988', ('solid', (248, 248, 246)), (38, 98, 168),
+    L([(.475, .083, .545, .1265), (.2, .1325, .8, .1835), (.33, .1905, .7, .238)], 82, (38, 98, 168), mode='key', key=(50, 105, 170), t=(75, 150), gapf=.4),
+    photo=ph(.5, .46, .62, .98), pb=(38, 98, 168), order='PTF', ft='b', fcol=(30, 40, 60), fin=RENTAL, seed=1988)
+# To Live and Die in L.A. (1985): sunset orange into black, LIVE / DIE lifted white, the scrawled red LA cut whole
+std('to-live-and-die-in-l-a-1985', ('grad', [(0, (244, 150, 30)), (.5, (226, 104, 20)), (.8, (90, 34, 14)), (1, (10, 8, 8))]), WHT,
+    LC([(.185, .3135, .225, .3295), (.1, .3295, .3, .3895), (.165, .3895, .24, .4005), (.1, .402, .3, .461), (.15, .463, .205, .481), (.06, .447, .37, .588)], 118, gapf=.12, valign='mid', margin=0,
+       cuts=[key_cut(_wh(.7))] * 5 + [small_cut(comp_cut(lambda a: ((a[..., 0] > .7) & (a[..., 1] < .27)), minf=.03, close=5), .6)]),
+    photo=ph(.58, .68, .42, 1.4), pb=(20, 14, 12), order='PTCF', credit=['A WILLIAM', 'FRIEDKIN FILM'], ft='a', fcol=(250, 210, 150), fin=RENTAL, seed=1985)
+# Gosford Park (2001): butler's navy, the white serif lifted onto one line, the roses at the head
+std('gosford-park-2001', ('grad', [(0, (16, 18, 44)), (.6, (8, 10, 28)), (1, (4, 4, 14))]), WHT,
+    L([(.155, .262, .845, .342), (.33, .337, .7, .418)], 80, WHT, mode='key', key=(255, 255, 255), t=(90, 170), gapf=.35),
+    photo=ph(.5, .1, 1.0, .3), pb=(222, 180, 50), order='PTCF', credit=['A ROBERT ALTMAN', 'FILM'], ccol=(222, 180, 50), ft='c', fcol=(222, 180, 50), fin=SLIP, seed=2001)
+# Youth in Revolt (2009): cardboard, the ransom-note letters cut whole
+std('youth-in-revolt-2009', ('grad', [(0, (204, 150, 88)), (.7, (188, 130, 70)), (1, (130, 84, 44))]), (30, 24, 22),
+    LC([(.05, .858, .95, .965)], 112, cuts=[comp_cut(lambda a: np.sqrt(((a - np.array([.76, .53, .29], np.float32)) ** 2).sum(2)) > .27, close=9, fillh=True, minf=.05)]),
+    photo=ph(.42, .43, .84, .95), pb=(206, 34, 40), order='PTF', ft='e', fin=SLIP)
+# Chris Claremont's X-Men (2018): black, the halftone yellow cut whole, his name lifted beside it
+std('chris-claremont-s-x-men-2018', ('grad', [(0, (12, 12, 26)), (.6, (6, 6, 12)), (1, (2, 2, 4))]), (252, 204, 10),
+    [LC([(.12, .121, .88, .262)], 104, cuts=[comp_cut(lambda a: (a[..., 0] > .35) & (a[..., 1] > .25) & (a[..., 2] < .3), close=9, minf=.02)]), L((.12, .06, .88, .119), 44, WHT, mode='key', key=(255, 255, 255), t=(90, 170), speck=0)],
+    photo=ph(.55, .62, .9, .72), pb=(252, 204, 10), order='TPCF', credit=['A DOCUMENTARY BY', 'PATRICK MEANEY'], ccol=WHT, ft='b', fin=MINT)
+# A Beautiful Day in the Neighborhood (2019): cardigan red, the fine white capitals lifted as two lines
+std('a-beautiful-day-in-the-neighborhood-2019', ('grad', [(0, (176, 28, 44)), (.6, (140, 18, 34)), (1, (62, 8, 18))]), WHT,
+    [L([(.1, .75, .15, .77), (.045, .772, .72, .816)], 54, WHT, mode='key', key=(255, 255, 255), t=(70, 140), speck=0, grow=.1), L([(.1, .82, .23, .84), (.235, .82, .96, .864)], 54, WHT, mode='key', key=(255, 255, 255), t=(70, 140), speck=0, grow=.1)],
+    photo=ph(.5, .27, .64, 1.25), pb=WHT, order='PTF', ft='a', fin=MINT, tgap=24)
+# The Mystery of D.B. Cooper (2020): the poster's orange, its stencilled cream words lifted as two lines
+std('the-mystery-of-d-b-cooper-2020', ('grad', [(0, (244, 104, 50)), (.7, (232, 88, 38)), (1, (150, 50, 22))]), (244, 232, 212),
+    [L([(.06, .208, .42, .317), (.06, .32, .8, .43), (.06, .432, .4, .54)], 66, (244, 232, 212), mode='key', key=(244, 230, 210), t=(80, 150), gapf=.3), L([(.06, .548, .4, .655), (.06, .66, .68, .768)], 66, (244, 232, 212), mode='key', key=(244, 230, 210), t=(80, 150), gapf=.3)],
+    photo=ph(.51, .1, .5, .55), pb=(30, 26, 26), order='PTCF', credit=['A FILM BY', 'JOHN DOWER'], ccol=(40, 24, 20), ft='d', fcol=(40, 24, 20), fin=MINT)
+# Murdered and Missing in Montana (2021): cold teal, the yellow line and white slab lifted
+std('murdered-and-missing-in-montana-2021', ('grad', [(0, (92, 164, 172)), (.5, (32, 88, 112)), (1, (10, 28, 48))]), (246, 236, 50),
+    [L((.03, .49, .98, .5385), 50, (246, 236, 50), mode='key', key=(246, 236, 50), t=(80, 150)), LC([(.3, .54, .363, .565), (.365, .54, .92, .585)], 72, gapf=.2, cuts=[key_cut(lambda a: (a[..., 0] > .6) & (a[..., 2] < .5)), comp_cut(_wh(.68), minf=.01)])],
+    photo=ph(.5, .22, .7, 1.05), pb=WHT, order='PTF', ft='b', fin=MINT, tgap=18)
+# Girl in the Picture (2022): old-photo brown, the yellow capitals lifted onto one line
+std('girl-in-the-picture-2022', ('grad', [(0, (120, 96, 52)), (.5, (72, 54, 28)), (1, (26, 18, 10))]), (226, 220, 76),
+    L([(.32, .35, .665, .462), (.19, .47, .665, .582), (.04, .586, .665, .71)], 84, (226, 220, 76), mode='key', key=(226, 220, 76), t=(55, 105), gapf=.4),
+    photo=ph(.85, .5, .3, 1.6), pb=(226, 220, 76), order='PTCF', credit=['A TRUE-CRIME', 'DOCUMENTARY'], ft='e', fin=MINT)
+# South Park: Joining the Panderverse (2023): snow blue; the white block letters cut and edged in the poster's own shadow blue
+std('south-park-joining-the-panderverse-2023', ('grad', [(0, (150, 206, 232)), (.6, (104, 160, 200)), (1, (60, 84, 130))]), WHT,
+    [LC([(.1, .528, .9, .652), (.07, .655, .93, .812)], 92, gapf=.2, margin=0, outline=((58, 62, 108), 3), cuts=[comp_cut(_wh(.93), top=5), comp_cut(_wh(.93), top=4)]), LC([(.075, .814, .928, .854)], 40, margin=0, outline=((40, 44, 80), 2), cuts=[comp_cut(_wh(.8), keep=lambda x, y: y < .8, minf=.05)])],
+    photo=ph(.5, .26, .84, .7), pb=WHT, order='PTF', dotst=(['COMEDY'], (240, 110, 30)), ft='c', fcol=(20, 30, 60), fin=MINT)
+
+# The Lie: The Murder of Grace Millane (2024): mosaic slate, THE LIE on its red plate, the line below lifted white
+std('the-lie-the-murder-of-grace-millane-2024', ('grad', [(0, (92, 120, 130)), (.5, (40, 58, 66)), (1, (12, 20, 26))]), WHT,
+    [LC([(.0775, .7915, .7625, .909)], 104, cuts=[rect_cut]), L((.075, .92, .775, .957), 36, WHT, mode='key', key=(255, 255, 255), t=(90, 170), speck=0)],
+    photo=ph(.76, .4, .48, 1.3), pb=(206, 28, 36), order='TPF', ft='a', fin=MINT)
+# Hot Rod (2007): white, the red arch of the title lifted with its black shadow, Rod and his jump
+std('hot-rod-2007', ('solid', (248, 248, 246)), (218, 32, 38), LC([(.06, .075, .93, .245)], 132, cuts=[comp_cut(lambda a: (a[..., 0] > .6) & (a[..., 1] < .4) & (a[..., 2] < .4), minf=.1)], outline=((26, 22, 24), 1.2)),
+    photo=ph(.5, .43, .7, 1.0), pb=(218, 32, 38), order='PTF', ft='b', fcol=(26, 22, 24), fin=SLIP)
+# Total Recall (1990): deep space, the white capitals lifted onto one line, the blue eye
+std('total-recall-1990', ('grad', [(0, (20, 60, 110)), (.4, (8, 18, 40)), (1, (2, 2, 6))]), WHT,
+    L([(.06, .495, .46, .6), (.04, .602, .48, .69)], 92, WHT, mode='key', key=(255, 255, 255), t=(90, 170), gapf=.45),
+    photo=ph(.72, .31, .56, .7), pb=(80, 160, 210), order='PTCSF', credit=['A PAUL', 'VERHOEVEN FILM'], ccol=(150, 200, 230), stick=RWD(), ft='d', fcol=(150, 200, 230), fin=RENTAL, seed=1990)
+# The Rocky Horror Picture Show (1975): black, the dripping red cut line by line, the lips
+_rh = lambda a: (a[..., 0] > .33)
+std('the-rocky-horror-picture-show-1975', ('solid', (8, 6, 8)), (214, 16, 20),
+    LC([(.03, .055, .97, .345)], 165, cuts=[key_cut(_rh)]),
+    photo=ph(.5, .56, .94, .62), pb=(214, 16, 20), order='PTSF', stick=BAR('75 01313', top='CULT', fill=(226, 190, 60)), ft='a', fin=RENTAL, seed=1975, side=6)
+# The Last Boy Scout (1991): black under the fireball, THE LAST in its gold and the brushed red cut with its gold edge
+std('the-last-boy-scout-1991', ('grad', [(0, (232, 160, 50)), (.3, (120, 60, 20)), (.6, (24, 14, 10)), (1, (6, 5, 5))]), (232, 86, 56),
+    LC([(.37, .841, .84, .876), (.19, .886, 1, .993)], 108, gapf=.2, margin=0, cuts=[key_cut(lambda a: (a[..., 0] > .55) & (a[..., 1] > .45) & (a[..., 2] < .55)), key_cut(lambda a: (a[..., 0] > .45) & (a[..., 0] - a[..., 2] > .15))]),
+    photo=ph(.55, .28, .9, .95), pb=(20, 12, 10), order='PTSF', stick=PRC(['$2.50', 'ACTION']), ft='e', fcol=(236, 190, 90), fin=RENTAL, seed=1991)
+# True Lies (1994): black, True / grenade / Lies cut whole
+std('true-lies-1994', ('grad', [(0, (40, 40, 48)), (.4, (14, 14, 18)), (1, (4, 4, 5))]), WHT,
+    LC([(.04, .1, .95, .268)], 116, cuts=[comp_cut(lambda a: a.max(2) > .2, minf=.02, close=5)]),
+    photo=ph(.6, .5, .64, 1.1), pb=(206, 24, 30), order='PTCF', credit=['A JAMES CAMERON', 'FILM'], ft='c', fin=RENTAL, seed=1994)
+# Oh, Hello on Broadway (2017): theatre dark, the marquee bulbs cut in their own light
+std('oh-hello-on-broadway-2017', ('grad', [(0, (92, 46, 26)), (.5, (44, 20, 22)), (1, (12, 6, 10))]), (250, 226, 180),
+    [LC([(.02, .775, .98, .895)], 84, cuts=[key_cut(lambda a: a @ np.array([.3, .59, .11], np.float32) > .42)]), LC([(.02, .902, .98, .99)], 60, margin=0, cuts=[key_cut(lambda a: a @ np.array([.3, .59, .11], np.float32) > .42)])],
+    photo=ph(.5, .36, .62, 1.6), pb=(250, 200, 110), order='PTF', ft='d', fin=MINT)
+# Wind River (2017): night-snow navy, the white serif lifted onto one line
+std('wind-river-2017', ('grad', [(0, (170, 182, 200)), (.35, (52, 66, 96)), (1, (10, 18, 38))]), WHT,
+    L([(.31, .733, .69, .789), (.24, .7895, .71, .843)], 88, WHT, mode='key', key=(255, 255, 255), t=(80, 160), gapf=.3),
+    photo=ph(.5, .28, 1.0, .72), pb=WHT, order='TPCF', credit=['A TAYLOR', 'SHERIDAN FILM'], ft='a', fin=MINT)
+# The Bob's Burgers Movie (2022): mustard yellow, the three signs overlap on the poster, so they are cut whole and kept stacked
+_by = lambda a: np.sqrt(((a - np.array([.965, .875, .15], np.float32)) ** 2).sum(2)) > .3
+std('the-bob-s-burgers-movie-2022', ('solid', (246, 223, 38)), (30, 24, 22),
+    LC([(.19, .685, .82, .892)], 170, cuts=[comp_cut(_by, fillh=True, top=1, close=5)]),
+    photo=ph(.5, .38, .84, 1.0), pb=(206, 34, 40), order='PTF', ft='b', fin=MINT, side=4)
+# 50 Seconds: The Fernando Báez Sosa Case (2025): the photo's grey-green, its yellow plate and the white lines lifted
+std('50-seconds-the-fernando-baez-sosa-case-2025', ('grad', [(0, (150, 130, 104)), (.5, (92, 98, 96)), (1, (34, 38, 42))]), WHT,
+    [LC([(.0865, .8315, .449, .8825), (.455, .834, .58, .8785)], 66, gapf=.2, cuts=[rect_cut, key_cut(_wh(.8))]), L((.075, .885, .935, .95), 52, WHT, mode='key', key=(255, 255, 255), t=(70, 130), speck=0)],
+    photo=ph(.55, .3, .56, 1.15), pb=(250, 206, 40), order='PTF', ft='e', fin=MINT)
+# Caddyshack (1980): fairway green, the yellow slab lifted, the foursome
+std('caddyshack-1980', ('grad', [(0, (10, 122, 66)), (.6, (4, 92, 48)), (1, (2, 44, 26))]), (228, 226, 26),
+    L((0, .76, 1, .885), 126, (228, 226, 26), mode='key', key=(226, 224, 30), t=(90, 160)),
+    photo=ph(.5, .5, .72, .9), pb=(228, 226, 26), order='PTSF', stick=BAR('80 01972', top='COMEDY', fill=(236, 232, 214)), ft='a', fin=RENTAL, seed=1980)
+# Waiting... (2005): white plate, the ketchup script cut in its own gloss
+std('waiting-2005', ('grad', [(0, (248, 246, 242)), (.7, (240, 238, 232)), (1, (214, 210, 204))]), (190, 20, 16),
+    LC([(0, .495, 1, .7)], 150, cuts=[comp_cut(lambda a: (a[..., 0] > .3) & (a[..., 0] - a[..., 1] > .25) & (a[..., 0] - a[..., 2] > .25), minf=.008, close=9, keep=lambda x, y: not (y > .72 and .3 < x < .93))]),
+    photo=ph(.4, .27, .8, .62), pb=(190, 20, 16), order='PTF', ft='c', fcol=(60, 20, 16), fin=SLIP)
+
+# Cruel Gun Story (1964): brushed grey, the pale italic lifted onto one line
+std('cruel-gun-story-1964', ('grad', [(0, (120, 126, 118)), (.5, (78, 84, 80)), (1, (26, 28, 28))]), (232, 234, 222),
+    L([(.52, .085, 1, .16), (.52, .165, .84, .238), (.52, .242, 1, .315)], 78, (232, 234, 222), mode='key', key=(228, 232, 220), t=(45, 85), gapf=.35),
+    photo=ph(.26, .42, .5, 1.4), pb=(232, 234, 222), order='PTCF', credit=['A FILM BY', 'TAKUMI FURUKAWA'], ft='b', fin=OLD, seed=1964)
+# Twilight (1998): white, the tall black serif lifted, the gun-shaped portrait below
+std('twilight-1998', ('solid', (248, 246, 246)), (14, 14, 14), L((.39, .835, .96, .965), 118, (14, 14, 14), mode='key', key=(5, 5, 5), t=(90, 180), speck=0),
+    photo=ph(.52, .33, .5, 1.7), pb=(14, 14, 14), order='TPSF', stick=PRC(['$1.99', '2 NIGHTS']), ft='d', fin=RENTAL, seed=1998)
+# Venom (2018): black, the chrome lettering cut in its own metal
+std('venom-2018', ('grad', [(0, (52, 60, 84)), (.4, (20, 24, 36)), (1, (4, 4, 8))]), (206, 212, 222),
+    LC([(.25, .81, .74, .963)], 160, cuts=[comp_cut(lambda a: a.max(2) > .25, close=9, fillh=False, minf=.12)]),
+    photo=ph(.5, .42, .9, 1.15), pb=(150, 160, 180), order='PTF', ft='e', fin=MINT)
+# John Wick: Chapter 3 - Parabellum (2019): neon orange to magenta, JOHN 3 WICK cut, the white lines lifted
+_pu = lambda a: (a[..., 0] < .55) & (a[..., 1] < .27) & (a[..., 2] > .22)
+std('john-wick-chapter-3-parabellum-2019', ('grad', [(0, (250, 178, 40)), (.5, (244, 96, 60)), (1, (190, 10, 84))]), WHT,
+    [LC([(.165, .517, .437, .608), (.44, .485, .562, .6185), (.562, .517, .84, .608)], 122, gapf=.05, cuts=[comp_cut(_pu, minf=.2), comp_cut(_wh(.8), top=1), comp_cut(_pu, minf=.2)]),
+     L([(.34, .447, .67, .4835), (.27, .6195, .74, .656)], 34, WHT, mode='key', key=(255, 255, 255), t=(80, 140), gapf=1.2, speck=0)],
+    photo=ph(.66, .17, .5, 1.0), pb=(70, 24, 100), order='PTF', ft='a', fcol=(60, 16, 70), fin=MINT, tgap=8)
+# No Sudden Move (2021): green-black, the white italic slab lifted from its three steps onto one line
+std('no-sudden-move-2021', ('grad', [(0, (10, 62, 66)), (.5, (8, 38, 42)), (1, (3, 12, 14))]), WHT,
+    L([(.085, .655, .3, .713), (.21, .722, .81, .783), (.555, .788, .97, .848)], 84, WHT, mode='key', key=(255, 255, 255), t=(70, 140), gapf=.45, speck=0),
+    photo=ph(.5, .28, .92, .65), pb=(120, 180, 176), order='PTCF', credit=['DIRECTED BY', 'STEVEN SODERBERGH'], ccol=(170, 206, 204), ft='c', fin=MINT)
+# The Surfer (2025): sunburnt red, the yellow script and its dark shadow cut whole, kept stacked as on the poster
+std('the-surfer-2025', ('grad', [(0, (214, 74, 36)), (.6, (190, 48, 34)), (1, (110, 22, 22))]), (250, 190, 36),
+    LC([(.23, .793, .83, .967)], 160, cuts=[comp_cut(lambda a: (a[..., 1] > .48) | (a[..., 0] < .33), close=5, minf=.03)]),
+    photo=ph(.5, .43, .74, 1.2), pb=(250, 190, 36), order='PTF', ft='b', fin=MINT, side=6)
+# The Idiots (1998): grass green, the plain white capitals lifted, the three heads from behind
+std('the-idiots-1998', ('grad', [(0, (104, 130, 40)), (.5, (48, 78, 22)), (1, (14, 26, 8))]), WHT,
+    L((.05, .795, .945, .9), 96, WHT, mode='key', key=(255, 255, 255), t=(55, 110)),
+    photo=ph(.36, .2, .62, .7), pb=WHT, order='PTCF', credit=['EN FILM AF', 'LARS VON TRIER'], ft='d', fin=RENTAL, seed=1998)
+# Houseguest (1995): sky, the red title cut with its blue roof and edge
+std('houseguest-1995', ('grad', [(0, (150, 184, 222)), (.5, (206, 222, 238)), (1, (240, 240, 240))]), (222, 28, 40),
+    LC([(.05, .675, .72, .785)], 112, cuts=[comp_cut(lambda a: ((a[..., 0] > .6) & (a[..., 1] < .45)) | ((a[..., 2] - a[..., 0] > .28)), close=3, minf=.02)]),
+    photo=ph(.33, .38, .56, .8), pb=(222, 28, 40), order='TPSF', stick=RWD(fill=(250, 214, 60)), ft='a', fcol=(24, 60, 120), fin=RENTAL, seed=1995)
+# The Bad Guys (2022): white into the haze, the hand-lettered orange cut word by word
+_or = lambda a: (a[..., 0] > .75) & (a[..., 1] < .62) & (a[..., 2] < .4)
+std('the-bad-guys-2022', ('grad', [(0, (250, 248, 240)), (.6, (248, 232, 190)), (1, (226, 176, 90))]), (240, 106, 32),
+    LC([(.24, .07, .74, .33)] * 3, 108, gapf=.18, cuts=[comp_cut(_or, keep=lambda x, y: y < .55 and x < .25, minf=.01), comp_cut(_or, keep=lambda x, y: y < .52 and x >= .25), comp_cut(_or, keep=lambda x, y: y >= .52)]),
+    photo=ph(.5, .65, .72, .75), pb=(240, 106, 32), order='PTF', dotst=(['FAMILY'], (30, 110, 160)), ft='e', fcol=(70, 36, 16), fin=MINT)
+# See How They Run (2022): programme cream, the claret lettering cut and levelled as two lines
+_cl = lambda a: (a[..., 0] > .42) & (a[..., 1] < .3) & (a[..., 2] < .32)
+std('see-how-they-run-2022', ('grad', [(0, (248, 238, 222)), (.7, (240, 226, 204)), (1, (196, 176, 148))]), (166, 10, 30),
+    [LC([(.2, .48, .78, .67)], 82, cuts=[comp_cut(_cl, keep=lambda x, y: y < .53 - .12 * (x - .5), rot=-8, minf=.08)]), LC([(.2, .48, .78, .67)], 82, cuts=[comp_cut(_cl, keep=lambda x, y: y >= .53 - .12 * (x - .5), rot=-8, minf=.08)])],
+    photo=ph(.5, .29, .9, .6), pb=(166, 10, 30), order='PTF', ft='c', fcol=(60, 20, 24), fin=MINT)
+# Fight or Flight (2025): the poster's blue, the slanted yellow cut and levelled onto one line
+_ye = lambda a: (a[..., 0] > .65) & (a[..., 1] > .65) & (a[..., 2] < .45)
+std('fight-or-flight-2025', ('grad', [(0, (0, 164, 192)), (.6, (0, 134, 166)), (1, (0, 62, 92))]), (232, 226, 50),
+    LC([(.15, .05, .84, .4)] * 2, 112, gapf=.3, valign='base', cuts=[comp_cut(_ye, keep=lambda x, y: y < .5 - .45 * (x - .5) and y < .7, rot=-19, minf=.05), comp_cut(_ye, keep=lambda x, y: y >= .5 - .45 * (x - .5) and y < .9 and x > .27, rot=-19, minf=.05)]),
+    photo=ph(.28, .535, .5, 1.0), pb=(232, 226, 50), order='PTF', ft='b', fin=MINT)
+# Den of Thieves 2: Pantera (2025): concrete white, the red title lifted, PANTERA knocked out of its bar
+_dr = lambda a: (a[..., 0] > .4) & (a[..., 1] < .3) & (a[..., 2] < .32)
+std('den-of-thieves-2-pantera-2025', ('grad', [(0, (238, 236, 234)), (.7, (218, 214, 212)), (1, (150, 146, 146))]), (172, 24, 30),
+    [L((.17, .795, .82, .885), 92, (172, 24, 30), mode='key', key=(172, 26, 32), t=(70, 130)), LC([(.3, .887, .705, .917)], 40, cuts=[key_cut(_dr)])],
+    photo=ph(.5, .34, .8, 1.0), pb=(24, 22, 22), order='PTF', ft='d', fcol=(30, 26, 26), fin=MINT, tgap=20)
+
+# Memory (2022): night blue; the letters fade on the poster, so each is lifted against its own ground, the bullet hole as the O
+std('memory-2022', ('grad', [(0, (50, 66, 88)), (.5, (20, 26, 38)), (1, (4, 5, 8))]), (220, 226, 234),
+    L([(.06, .22, .15, .285), (.225, .22, .29, .285), (.36, .22, .455, .285), (.5, .205, .65, .29), (.7, .22, .785, .285), (.85, .22, .945, .285)], 104, (220, 226, 234), mode='light', gapf=.42, valign='mid', speck=.01),
+    photo=ph(.4, .51, .6, 1.0), pb=(130, 146, 168), order='PTF', ft='a', fin=MINT)
+# The Pickup (2025): white, the green title cut in its own colour.  PARKED: banknotes and a cap cross the K, U and P
+# on the poster, so the cut has bites out of those letters until Ian supplies the logo.
+_gn = lambda a: (a[..., 1] > .28) & (a[..., 1] - a[..., 0] > .15) & (a[..., 1] - a[..., 2] > .15)
+std('the-pickup-2025', ('grad', [(0, (246, 246, 244)), (.7, (232, 234, 230)), (1, (178, 184, 178))]), (10, 124, 16),
+    LC([(.12, .075, .29, .1), (.05, .112, .96, .275)], 124, gapf=.12, cuts=[key_cut(_gn), comp_cut(_gn, minf=.05)]),
+    photo=ph(.5, .52, .84, .85), pb=(10, 124, 16), order='TPF', ft='c', fcol=(20, 50, 24), fin=MINT)
+# Absolution (2024): concrete dark, the white slanted title cut and levelled
+std('absolution-2024', ('grad', [(0, (124, 114, 106)), (.45, (58, 52, 52)), (1, (16, 14, 16))]), WHT,
+    LC([(.02, .455, .97, .7)], 116, cuts=[comp_cut(_wh(.78), rot=-9, minf=.08)]),
+    photo=ph(.5, .22, .6, 1.0), pb=(196, 40, 40), order='PTF', ft='e', fin=MINT)
+# Amsterdam (2022): bottle green to black, the gold capitals lifted
+std('amsterdam-2022', ('grad', [(0, (10, 74, 48)), (.5, (8, 40, 28)), (1, (6, 10, 8))]), (244, 190, 66),
+    L((.08, .75, .93, .85), 98, (244, 190, 66), mode='key', key=(244, 190, 66), t=(90, 160)),
+    photo=ph(.5, .22, .98, .8), pb=(244, 190, 66), order='PTCF', credit=['A DAVID O.', 'RUSSELL FILM'], ft='a', fin=MINT)
+# Drop (2025): alarm red, the cream block lifted
+std('drop-2025', ('grad', [(0, (244, 8, 14)), (.6, (206, 4, 14)), (1, (60, 0, 8))]), (244, 242, 228),
+    L((.24, .735, .76, .92), 142, (244, 242, 228), mode='key', key=(242, 240, 228), t=(110, 200)),
+    photo=ph(.55, .3, .6, 1.5), pb=(40, 60, 220), order='PTF', ft='b', fin=MINT)
+# Happy Gilmore 2 (2025): black, the gold HAPPY GILMORE II cut in its own gradient
+std('happy-gilmore-2-2025', ('grad', [(0, (24, 24, 26)), (.6, (12, 12, 14)), (1, (4, 4, 5))]), (246, 180, 40),
+    LC([(.07, .795, .93, .88)], 92, cuts=[comp_cut(lambda a: a[..., 0] > .33, opn=1, minf=.02)]),
+    photo=ph(.5, .37, .78, .95), pb=(246, 180, 40), order='PTF', dotst=(['COMEDY'], (40, 130, 60)), ft='d', fin=MINT)
+
 if __name__ == '__main__':
     for k in (sys.argv[1:] or list(SPECS)):
         im = build(SPECS[k])

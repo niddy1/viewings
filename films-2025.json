@@ -2,6 +2,257 @@
   "year": 2025,
   "films": [
     {
+      "title": "The Pickup",
+      "year": 2025,
+      "rating": 2.5,
+      "rating10": 5,
+      "watched": "2025",
+      "tmdb": 1106289,
+      "tmdbKind": "movie",
+      "runtime": 94,
+      "director": "Tim Story",
+      "genres": [
+        "Action",
+        "Comedy",
+        "Crime"
+      ],
+      "imdb": "tt30445556",
+      "poster": "posters/the-pickup-2025.jpg",
+      "handDated": true
+    },
+    {
+      "title": "Happy Gilmore 2",
+      "year": 2025,
+      "rating": 2,
+      "rating10": 4,
+      "watched": "2025",
+      "tmdb": 1263256,
+      "tmdbKind": "movie",
+      "runtime": 118,
+      "director": "Kyle Newacheck",
+      "genres": [
+        "Comedy"
+      ],
+      "imdb": "tt31868189",
+      "poster": "posters/happy-gilmore-2-2025.jpg",
+      "handDated": true
+    },
+    {
+      "title": "The Idiots",
+      "year": 1998,
+      "rating": 3,
+      "rating10": 5.5,
+      "watched": "2025",
+      "tmdb": 452,
+      "tmdbKind": "movie",
+      "runtime": 110,
+      "director": "Lars von Trier",
+      "genres": [
+        "Comedy",
+        "Drama"
+      ],
+      "imdb": "tt0154421",
+      "poster": "posters/the-idiots-1998.jpg",
+      "handDated": true
+    },
+    {
+      "title": "The Surfer",
+      "year": 2025,
+      "rating": 3,
+      "rating10": 6,
+      "watched": "2025",
+      "tmdb": 1128655,
+      "tmdbKind": "movie",
+      "runtime": 100,
+      "director": "Lorcan Finnegan",
+      "genres": [
+        "Drama",
+        "Thriller"
+      ],
+      "imdb": "tt27813235",
+      "poster": "posters/the-surfer-2025.jpg",
+      "handDated": true
+    },
+    {
+      "title": "To Live and Die in L.A.",
+      "year": 1985,
+      "rating": 3.5,
+      "rating10": 7,
+      "watched": "2025",
+      "tmdb": 9846,
+      "tmdbKind": "movie",
+      "runtime": 116,
+      "director": "William Friedkin",
+      "genres": [
+        "Crime",
+        "Thriller",
+        "Action"
+      ],
+      "imdb": "tt0090180",
+      "poster": "posters/to-live-and-die-in-l-a-1985.jpg",
+      "handDated": true
+    },
+    {
+      "title": "The Green River Killer: Mind of a Monster",
+      "year": 2020,
+      "rating": 4,
+      "rating10": 7.5,
+      "watched": "2025",
+      "tmdb": 674770,
+      "tmdbKind": "movie",
+      "runtime": 85,
+      "director": "Nick Poyntz",
+      "genres": [
+        "Documentary",
+        "Crime"
+      ],
+      "imdb": "tt12891978",
+      "poster": "posters/the-green-river-killer-mind-of-a-monster-2020.jpg",
+      "handDated": true
+    },
+    {
+      "title": "Anthony Jeselnik: Bones and All",
+      "year": 2024,
+      "rating": 4,
+      "rating10": 8,
+      "watched": "2025",
+      "tmdb": 1380447,
+      "tmdbKind": "movie",
+      "runtime": 51,
+      "director": "Bill Benz",
+      "genres": [
+        "Comedy"
+      ],
+      "imdb": "tt34225422",
+      "poster": "posters/anthony-jeselnik-bones-and-all-2024.jpg",
+      "handDated": true
+    },
+    {
+      "title": "Pee-wee as Himself",
+      "year": 2025,
+      "rating": 4,
+      "rating10": 8,
+      "watched": "2025",
+      "tmdb": 277685,
+      "tmdbKind": "tv",
+      "genres": [
+        "Documentary"
+      ],
+      "imdb": "tt14419140",
+      "poster": "posters/pee-wee-as-himself-2025.jpg",
+      "handDated": true
+    },
+    {
+      "title": "Drop",
+      "year": 2025,
+      "rating": 2,
+      "rating10": 4,
+      "watched": "2025",
+      "tmdb": 1249213,
+      "tmdbKind": "movie",
+      "runtime": 95,
+      "director": "Christopher Landon",
+      "genres": [
+        "Mystery",
+        "Thriller"
+      ],
+      "imdb": "tt32149847",
+      "poster": "posters/drop-2025.jpg",
+      "handDated": true
+    },
+    {
+      "title": "Houseguest",
+      "year": 1995,
+      "rating": 3,
+      "rating10": 5.5,
+      "watched": "2025",
+      "tmdb": 17207,
+      "tmdbKind": "movie",
+      "runtime": 109,
+      "director": "Randall Miller",
+      "genres": [
+        "Comedy"
+      ],
+      "imdb": "tt0110066",
+      "poster": "posters/houseguest-1995.jpg",
+      "handDated": true
+    },
+    {
+      "title": "Fight or Flight",
+      "year": 2025,
+      "rating": 3,
+      "rating10": 5.5,
+      "watched": "2025",
+      "tmdb": 1212855,
+      "tmdbKind": "movie",
+      "runtime": 102,
+      "director": "James Madigan",
+      "genres": [
+        "Action",
+        "Comedy",
+        "Thriller"
+      ],
+      "imdb": "tt13652286",
+      "poster": "posters/fight-or-flight-2025.jpg",
+      "handDated": true
+    },
+    {
+      "title": "The Lie: The Murder of Grace Millane",
+      "year": 2024,
+      "rating": 3.5,
+      "rating10": 7,
+      "watched": "2025",
+      "tmdb": 1239127,
+      "tmdbKind": "movie",
+      "runtime": 104,
+      "director": "Helena Coan",
+      "genres": [
+        "Documentary"
+      ],
+      "imdb": "tt16732726",
+      "poster": "posters/the-lie-the-murder-of-grace-millane-2024.jpg",
+      "handDated": true
+    },
+    {
+      "title": "Den of Thieves 2: Pantera",
+      "year": 2025,
+      "rating": 3,
+      "rating10": 5.5,
+      "watched": "2025",
+      "tmdb": 604685,
+      "tmdbKind": "movie",
+      "runtime": 144,
+      "director": "Christian Gudegast",
+      "genres": [
+        "Action",
+        "Crime",
+        "Thriller"
+      ],
+      "imdb": "tt8008948",
+      "poster": "posters/den-of-thieves-2-pantera-2025.jpg",
+      "handDated": true
+    },
+    {
+      "title": "Absolution",
+      "year": 2024,
+      "rating": 2.5,
+      "rating10": 4.5,
+      "watched": "2025",
+      "tmdb": 974453,
+      "tmdbKind": "movie",
+      "runtime": 112,
+      "director": "Hans Petter Moland",
+      "genres": [
+        "Action",
+        "Crime",
+        "Thriller",
+        "Mystery"
+      ],
+      "imdb": "tt8337290",
+      "poster": "posters/absolution-2024.jpg",
+      "handDated": true
+    },
+    {
       "title": "Flow",
       "year": 2024,
       "rating": 4,

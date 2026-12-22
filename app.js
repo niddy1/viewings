@@ -994,6 +994,7 @@
   }
 
   function fmtDate(iso) {
+    if (/^\d{4}$/.test(iso)) return `in ${iso}`; // rated later: only the year is known (handDated)
     const d = new Date(iso + 'T12:00:00');
     return isNaN(d) ? iso : d.toLocaleDateString('en-US', { year: 'numeric', month: 'long', day: 'numeric' });
   }
@@ -1449,7 +1450,7 @@
   const MONTH_NAMES = ['JANUARY', 'FEBRUARY', 'MARCH', 'APRIL', 'MAY', 'JUNE', 'JULY', 'AUGUST', 'SEPTEMBER', 'OCTOBER', 'NOVEMBER', 'DECEMBER'];
   const escR = (s) => String(s ?? '').replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/"/g, '&quot;');
   const fmtR = (v) => (Number.isInteger(v) ? `${v}.0` : String(v));
-  const mmdd = (iso) => (iso ? `${iso.slice(5, 7)}/${iso.slice(8, 10)}` : '--/--');
+  const mmdd = (iso) => (iso && iso.length > 4 ? `${iso.slice(5, 7)}/${iso.slice(8, 10)}` : '--/--');
 
   function receiptHTML() {
     const year = Number(SHELF), list = films.slice().sort((a, b) => (a.watched || '').localeCompare(b.watched || ''));
@@ -1461,7 +1462,7 @@
     const tally = (key) => { const m = new Map(); list.forEach((f) => key(f).forEach((k) => k && m.set(k, (m.get(k) || 0) + 1))); return [...m].sort((a, b) => b[1] - a[1]); };
     const dirs = tally((f) => String(f.director || '').split(',').map((d) => d.trim()));
     const genres = tally((f) => f.genres || []);
-    const months = tally((f) => [f.watched ? Number(f.watched.slice(5, 7)) - 1 : null].filter((m) => m != null));
+    const months = tally((f) => [f.watched && f.watched.length > 4 ? Number(f.watched.slice(5, 7)) - 1 : null].filter((m) => m != null));
     const oldest = list.filter((f) => f.year).sort((a, b) => a.year - b.year)[0];
     const longest = list.filter((f) => f.runtime).sort((a, b) => b.runtime - a.runtime)[0];
     const gap = (f) => r10(f) - f.imdbRating;

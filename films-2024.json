@@ -2,6 +2,156 @@
   "year": 2024,
   "films": [
     {
+      "title": "See How They Run",
+      "year": 2022,
+      "rating": 3,
+      "rating10": 5.5,
+      "watched": "2024",
+      "tmdb": 766475,
+      "tmdbKind": "movie",
+      "runtime": 99,
+      "director": "Tom George",
+      "genres": [
+        "Mystery",
+        "Comedy",
+        "Crime"
+      ],
+      "imdb": "tt13640696",
+      "poster": "posters/see-how-they-run-2022.jpg",
+      "handDated": true
+    },
+    {
+      "title": "The Bob's Burgers Movie",
+      "year": 2022,
+      "rating": 3.5,
+      "rating10": 6.5,
+      "watched": "2024",
+      "tmdb": 504827,
+      "tmdbKind": "movie",
+      "runtime": 102,
+      "director": "Bernard Derriman",
+      "genres": [
+        "Animation",
+        "Comedy",
+        "Crime",
+        "Mystery"
+      ],
+      "imdb": "tt7466442",
+      "poster": "posters/the-bob-s-burgers-movie-2022.jpg",
+      "handDated": true
+    },
+    {
+      "title": "Amsterdam",
+      "year": 2022,
+      "rating": 2.5,
+      "rating10": 4.5,
+      "watched": "2024",
+      "tmdb": 664469,
+      "tmdbKind": "movie",
+      "runtime": 134,
+      "director": "David O. Russell",
+      "genres": [
+        "Mystery",
+        "Comedy",
+        "Drama"
+      ],
+      "imdb": "tt10304142",
+      "poster": "posters/amsterdam-2022.jpg",
+      "handDated": true
+    },
+    {
+      "title": "Youth in Revolt",
+      "year": 2009,
+      "rating": 3.5,
+      "rating10": 7,
+      "watched": "2024",
+      "tmdb": 22327,
+      "tmdbKind": "movie",
+      "runtime": 89,
+      "director": "Miguel Arteta",
+      "genres": [
+        "Comedy",
+        "Romance",
+        "Drama"
+      ],
+      "imdb": "tt0403702",
+      "poster": "posters/youth-in-revolt-2009.jpg",
+      "handDated": true
+    },
+    {
+      "title": "Twilight",
+      "year": 1998,
+      "rating": 3,
+      "rating10": 6,
+      "watched": "2024",
+      "tmdb": 26269,
+      "tmdbKind": "movie",
+      "runtime": 94,
+      "director": "Robert Benton",
+      "genres": [
+        "Crime",
+        "Thriller"
+      ],
+      "imdb": "tt0119594",
+      "poster": "posters/twilight-1998.jpg",
+      "handDated": true
+    },
+    {
+      "title": "Girl in the Picture",
+      "year": 2022,
+      "rating": 3.5,
+      "rating10": 7,
+      "watched": "2024",
+      "tmdb": 988046,
+      "tmdbKind": "movie",
+      "runtime": 101,
+      "director": "Skye Borgman",
+      "genres": [
+        "Crime",
+        "Documentary"
+      ],
+      "imdb": "tt21059520",
+      "poster": "posters/girl-in-the-picture-2022.jpg",
+      "handDated": true
+    },
+    {
+      "title": "Total Recall",
+      "year": 1990,
+      "rating": 3.5,
+      "rating10": 6.5,
+      "watched": "2024",
+      "tmdb": 861,
+      "tmdbKind": "movie",
+      "runtime": 113,
+      "director": "Paul Verhoeven",
+      "genres": [
+        "Action",
+        "Adventure",
+        "Science Fiction"
+      ],
+      "imdb": "tt0100802",
+      "poster": "posters/total-recall-1990.jpg",
+      "handDated": true
+    },
+    {
+      "title": "True Lies",
+      "year": 1994,
+      "rating": 3.5,
+      "rating10": 6.5,
+      "watched": "2024",
+      "tmdb": 36955,
+      "tmdbKind": "movie",
+      "runtime": 141,
+      "director": "James Cameron",
+      "genres": [
+        "Action",
+        "Thriller"
+      ],
+      "imdb": "tt0111503",
+      "poster": "posters/true-lies-1994.jpg",
+      "handDated": true
+    },
+    {
       "title": "Four Daughters",
       "rating": 4,
       "watched": "2024-01-01",

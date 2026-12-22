@@ -2207,6 +2207,25 @@
       "trailer": "uBauogNmRqY"
     },
     {
+      "title": "Christmas Every Day",
+      "year": 1996,
+      "rating": 4,
+      "rating10": 7.5,
+      "watched": "",
+      "tmdb": 61550,
+      "tmdbKind": "movie",
+      "runtime": 87,
+      "director": "Larry Peerce",
+      "genres": [
+        "Family",
+        "Fantasy",
+        "TV Movie"
+      ],
+      "imdb": "tt0115891",
+      "poster": "posters/christmas-every-day-1996.jpg",
+      "handDated": true
+    },
+    {
       "title": "As Good as It Gets",
       "rating": 3.5,
       "rating10": 7,
