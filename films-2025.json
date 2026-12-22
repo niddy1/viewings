@@ -93,24 +93,6 @@
       "handDated": true
     },
     {
-      "title": "The Green River Killer: Mind of a Monster",
-      "year": 2020,
-      "rating": 4,
-      "rating10": 7.5,
-      "watched": "2025",
-      "tmdb": 674770,
-      "tmdbKind": "movie",
-      "runtime": 85,
-      "director": "Nick Poyntz",
-      "genres": [
-        "Documentary",
-        "Crime"
-      ],
-      "imdb": "tt12891978",
-      "poster": "posters/the-green-river-killer-mind-of-a-monster-2020.jpg",
-      "handDated": true
-    },
-    {
       "title": "Anthony Jeselnik: Bones and All",
       "year": 2024,
       "rating": 4,
@@ -250,6 +232,21 @@
       ],
       "imdb": "tt8337290",
       "poster": "posters/absolution-2024.jpg",
+      "handDated": true
+    },
+    {
+      "title": "My 100,000 Lovers",
+      "year": 2005,
+      "rating": 4,
+      "rating10": 7.5,
+      "watched": "2025",
+      "runtime": 49,
+      "director": "Simon Kerslake",
+      "genres": [
+        "Documentary"
+      ],
+      "imdb": "tt28354789",
+      "poster": "",
       "handDated": true
     },
     {

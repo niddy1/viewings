@@ -2833,6 +2833,23 @@
       ],
       "imdb": "tt8115900",
       "poster": "posters/the-bad-guys-2022.jpg"
+    },
+    {
+      "title": "The Green River Killer: Mind of a Monster",
+      "year": 2020,
+      "rating": 4,
+      "rating10": 7.5,
+      "watched": "2026-12-22",
+      "tmdb": 674770,
+      "tmdbKind": "movie",
+      "runtime": 85,
+      "director": "Nick Poyntz",
+      "genres": [
+        "Documentary",
+        "Crime"
+      ],
+      "imdb": "tt12891978",
+      "poster": "posters/the-green-river-killer-mind-of-a-monster-2020.jpg"
     }
   ]
 }
