@@ -5601,6 +5601,12 @@ std('happy-gilmore-2-2025', ('grad', [(0, (24, 24, 26)), (.6, (12, 12, 14)), (1,
     LC([(.07, .795, .93, .88)], 92, cuts=[comp_cut(lambda a: a[..., 0] > .33, opn=1, minf=.02)]),
     photo=ph(.5, .37, .78, .95), pb=(246, 180, 40), order='PTF', dotst=(['COMEDY'], (40, 130, 60)), ft='d', fin=MINT)
 
+# My 100,000 Lovers (2005, added by hand with Ian's poster, 22 Dec 2026): the poster's black, its plain white capitals
+# lifted, one of the three subjects above the title and one below it.
+std('my-100-000-lovers-2005', ('grad', [(0, (18, 16, 18)), (.6, (10, 9, 10)), (1, (3, 3, 4))]), WHT,
+    L((.2, .59, .81, .66), 84, WHT, mode='key', key=(255, 255, 255), t=(90, 180), speck=0),
+    photo=ph(.61, .405, .36, .98), photo2=ph(.37, .843, .46, .74), pb=(240, 110, 160), order='PTpF', ft='c', fin=SLIP, seed=2005)
+
 if __name__ == '__main__':
     for k in (sys.argv[1:] or list(SPECS)):
         im = build(SPECS[k])
