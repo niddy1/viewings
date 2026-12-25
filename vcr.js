@@ -124,7 +124,7 @@
   // The shelf on show (?shelf=2025) has its own data file; app.js says which.
   // The Whole Store (?shelf=all) is built from every shelf file and has none of its own: never read or commit there.
   const DATA = () => {
-    if (window.viewings && window.viewings.arrivals) throw new Error('New Arrivals holds films not seen yet, so nothing is rated or re-marked here. Open a year shelf.');
+    if (window.viewings && window.viewings.arrivals) throw new Error('Recommendations holds films not seen yet, so nothing is rated or re-marked here. Open a year shelf.');
     if (window.viewings && window.viewings.all) throw new Error('The Whole Store is every shelf at once, so nothing is saved from here. Open a year shelf to add ratings, or the tape\u2019s own shelf to re-mark it.');
     return (window.viewings && window.viewings.dataFile) || 'films.json';
   };
@@ -172,7 +172,7 @@
     drop.addEventListener('dragleave', () => drop.classList.remove('over'));
     drop.addEventListener('drop', (e) => { e.preventDefault(); drop.classList.remove('over'); if (e.dataTransfer.files[0]) readFile(e.dataTransfer.files[0]); });
 
-    const arr = window.viewings && window.viewings.arrivals ? arrivalAdder() : null; // on New Arrivals: add a film to the list
+    const arr = window.viewings && window.viewings.arrivals ? arrivalAdder() : null; // on Recommendations: add a film to the list
     out = h('div', 'vcr-out');
     const foot = h('div', 'vcr-foot');
     goBtn = h('button', 'vcr-go', '● Record to shelf'); goBtn.type = 'button'; goBtn.disabled = true;
@@ -438,8 +438,17 @@
     try {
       const { shelves, openFile, adds, updates, remove } = state;
       const upd = new Map(updates.map((u) => [u.f, u]));
+      // A recommended film brings its tape along: the title, year, poster and designed spine it had on that list.
+      const list = await loadShelf(ARRIVALS()).catch(() => null);
+      const listed = new Map(((list && list.films) || []).map((f) => [f.imdb, f]));
       const added = adds.filter((e) => e.film).map((e) => {
-        const f = { ...e.film };
+        const f = { ...e.film }, was = listed.get(e.imdb);
+        if (was && was.poster && !/^https:/.test(was.poster)) {
+          Object.assign(f, { title: was.title, year: was.year, poster: was.poster });
+          if (!f.runtime && was.runtime) f.runtime = was.runtime;
+          e.posterBlob = null;
+        }
+        if (was && was.trailer) f.trailer = was.trailer;
         if (!f.titleBox || !f.titleBox.length) delete f.titleBox;
         if ((e.noteText || '').trim()) f.note = e.noteText.trim();
         return f;
@@ -457,7 +466,7 @@
         if (adding) {
           const taken = new Set(films.map((f) => f.poster));
           for (const f of added) {
-            if (f.poster && taken.has(f.poster)) f.poster = f.poster.replace(/\.jpg$/, `-${f.imdb}.jpg`);
+            if (f.poster && !listed.has(f.imdb) && taken.has(f.poster)) f.poster = f.poster.replace(/\.jpg$/, `-${f.imdb}.jpg`);
             taken.add(f.poster);
           }
           films = [...films, ...added].sort((a, b) => (a.watched || '').localeCompare(b.watched || ''));
@@ -469,9 +478,9 @@
         if (e.posterBlob && f && f.poster) files.push({ path: f.poster, blob: e.posterBlob });
       }
 
-      // a film that was waiting on New Arrivals has been seen: take it off that list in the same commit
+      // a film that was waiting on Recommendations has been seen: take it off that list in the same commit
       if (added.length) {
-        const path = ARRIVALS(), arr = await loadShelf(path).catch(() => null);
+        const path = ARRIVALS(), arr = list;
         const ids = new Set(added.map((f) => f.imdb)), left = arr && (arr.films || []).filter((f) => !ids.has(f.imdb));
         if (arr && left.length !== arr.films.length) files.push({ path, content: JSON.stringify({ ...arr, films: left }, null, 2) + '\n' });
       }
@@ -545,8 +554,8 @@
     t.focus();
   }
 
-  /* ---------- New Arrivals: add a film to the list, or take one off ---------- */
-  const ARRIVALS = () => (window.viewings && window.viewings.arrivalsFile) || 'new-arrivals.json';
+  /* ---------- Recommendations: add a film to the list, or take one off ---------- */
+  const ARRIVALS = () => (window.viewings && window.viewings.arrivalsFile) || 'recommendations.json';
   function arrivalAdder() {
     const wrap = h('div', 'vcr-arrive'), l = h('label', 'vcr-field'), q = h('input'), why = h('input'), l2 = h('label', 'vcr-field');
     q.type = 'search'; q.placeholder = 'Title (add the year to narrow it), or an IMDb link'; q.autocomplete = 'off';
@@ -594,7 +603,7 @@
           aisle, why: why.value.trim() || undefined,
         };
         data.films = [...(data.films || []), film];
-        await commitFiles(`New arrival: ${film.title}`, [{ path: file, content: JSON.stringify(data, null, 2) + '\n' }]);
+        await commitFiles(`Recommended: ${film.title}`, [{ path: file, content: JSON.stringify(data, null, 2) + '\n' }]);
         q.value = why.value = ''; say(`${film.title} is on the list. Live in about a minute.`, 'ok');
       } catch (e) { say(e.message, 'err'); }
     };
@@ -604,12 +613,12 @@
     return wrap;
   }
   async function dropArrival(film) {
-    if (!confirm(`Take ${film.title} off New Arrivals?`)) return;
+    if (!confirm(`Take ${film.title} off Recommendations?`)) return;
     dropBtn.disabled = true; dropBtn.textContent = 'Taking it off…';
     try {
       const data = await loadShelf(ARRIVALS());
       data.films = (data.films || []).filter((f) => filmKey(f) !== filmKey(film));
-      await commitFiles(`New arrivals: took off ${film.title}`, [{ path: ARRIVALS(), content: JSON.stringify(data, null, 2) + '\n' }]);
+      await commitFiles(`Recommendations: took off ${film.title}`, [{ path: ARRIVALS(), content: JSON.stringify(data, null, 2) + '\n' }]);
       window.viewings.drop(film);
     } catch (e) { alert(e.message); }
     dropBtn.disabled = false; dropBtn.textContent = 'Take it off the list';

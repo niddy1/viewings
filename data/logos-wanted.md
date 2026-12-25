@@ -10,6 +10,10 @@ Any image works: a transparent PNG is best; a logo on black is fine too (it gets
 | You Can See Everything (2026) | 2026 | `logos/you-can-see-everything-2026-title.png` | Typeset in white: the white lettering sits on near-white skin, so lifts lost letters (the T of EVERYTHING). |
 | My Brother's Killer (2026) | 2026 | `logos/my-brother-s-killer-2026-title.png` | Typeset in condensed caps, lavender and pink: MY BROTHER'S is printed see-through over the rainbow-lit jacket, so lifts and colour cuts took the jacket with the letters. |
 | The Pickup (2025) | 2025 | `logos/the-pickup-2025-title.png` | The poster's own green lettering, cut out: banknotes and a cap cross the K, U and P, so those letters have bites out of them. |
+| Lacombe, Lucien (1974) | Recommendations | `logos/lacombe-lucien-1974-title.png` | Typeset on a white strip: the poster's strip is torn, with a bite out of the C and script printed over its foot. |
+| Mother (2009) | Recommendations | `logos/mother-2009-title.png` | Typeset: the poster's hairline letters fade into the coat, so lifts lost the m. |
+| Decision to Leave (2022) | Recommendations | `logos/decision-to-leave-2022-title.png` | Typeset: hairline white letters over sky and hands, and the O of TO goes behind the rock. |
+| The Jinx (2015) | Recommendations | `logos/the-jinx-2015-title.png` | Typeset: white letters on pale skin and white hair, so lifts took skin with the T, J and X. |
 
 The full reason for each is in the comment above its spec in `spinegen/vault.py` or `spinegen/tapes.py`.
 

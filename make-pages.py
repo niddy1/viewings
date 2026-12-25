@@ -12,6 +12,7 @@ Run from the repo root after changing index.html or adding a shelf:  python3 mak
 Standard library only. Preview pictures are share/<shelf>.jpg (made with make-pages.py --cards,
 which needs Pillow and Playwright); a year without one falls back to its watched-<year>.png ticket.
 """
+import datetime
 import html
 import json
 import os
@@ -89,17 +90,18 @@ def pages():
     keys = shelves()
     counts = {k: len(read_json(f)['films']) for k, f in keys}
     total = sum(counts.values())
-    newest = keys[-1][0]
+    # a shelf added ahead of its year waits for it: until then it is not the front page (app.js does the same)
+    newest = [k for k, _ in keys if k.endswith('s') or int(k) <= datetime.date.today().year][-1]
     pages = {}
     for k, _ in keys:
         if k.endswith('s'):
             pages[k] = (f'Viewings: the Vault, {k}',
                         f'The Vault, {k}: {plural(counts[k])} I watched before 2016, shelved as VHS tapes by decade of release.')
         else:
-            pages[k] = (f'Viewings {k}', f'The {plural(counts[k])} I watched in {k}, shelved as VHS tapes.')
+            pages[k] = (f'Viewings {k}', f'The {plural(counts[k])} I watched in {k}, shelved as VHS tapes.' if counts[k] else f'The films I watch in {k}, shelved as VHS tapes.')
     pages['all'] = ('Viewings: the whole store', f'Every tape on every shelf: {plural(total)}, shelved as VHS tapes.')
-    n = len(read_json('new-arrivals.json')['films'])
-    pages['new'] = ('Viewings: new arrivals', f"{plural(n)} waiting to be watched, still in the shrink-wrap.")
+    n = len(read_json('recommendations.json')['films'])
+    pages['recommendations'] = ('Viewings: recommendations', f"{plural(n)} waiting to be watched, still in the shrink-wrap.")
     pages['search'] = ('Viewings: search the store', f'A shelf of search results from {plural(total)}, shelved as VHS tapes.')
 
     index = open(os.path.join(ROOT, 'index.html'), encoding='utf-8').read()
@@ -126,7 +128,7 @@ def cards(only=None):
     with sync_playwright() as p:
         b = p.chromium.launch(executable_path='/usr/bin/google-chrome')
         pg = b.new_page(viewport={'width': 1400, 'height': 900}, device_scale_factor=2)
-        for k, _ in shelves() + [('all', None), ('new', None), ('search', None)]:
+        for k, _ in shelves() + [('all', None), ('recommendations', None), ('search', None)]:
             if only and k not in only:
                 continue
             url = f'http://127.0.0.1:8765/{k}/' + ('?q=the%20store' if k == 'search' else '')
@@ -155,5 +157,5 @@ def cards(only=None):
 if __name__ == '__main__':
     if '--cards' in sys.argv:
         pages()  # the folders must exist to render them
-        cards([a for a in sys.argv[1:] if not a.startswith('-')])  # --cards new: just that one
+        cards([a for a in sys.argv[1:] if not a.startswith('-')])  # --cards recommendations: just that one
     pages()

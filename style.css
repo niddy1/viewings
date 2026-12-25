@@ -1111,7 +1111,9 @@ body.store-open { overflow: hidden; }
   #vcr-display.blink { animation: none; }
 }
 
-/* ---------- New Arrivals: tapes not seen yet, still in the shrink-wrap ---------- */
+/* ---------- Recommendations: tapes not seen yet, still in the shrink-wrap ---------- */
+.new-plate .v1 { font-size: clamp(25px, 5.6vw, 50px); }
+.new-plate .v2 { font-size: clamp(16px, 2.8vw, 25px); }
 .new-note { justify-content: center; text-align: center; }
 .spine .title.two { white-space: normal; text-align: center; line-height: 1.05; text-wrap: balance; }
 /* the wrap: a taut film with a hard glint down one edge, slanting creases, and a heat-sealed crimp at each end */
@@ -1139,3 +1141,5 @@ body.store-open { overflow: hidden; }
 .vcr-pick { display: flex; width: 100%; gap: 12px; align-items: center; text-align: left; background: #0a0a0b; color: inherit; border: 1px solid #262628; border-radius: 4px; padding: 8px 10px; margin-top: 8px; font: inherit; cursor: pointer; }
 .vcr-pick:hover, .vcr-pick:focus-visible { border-color: var(--gold); outline: none; }
 .vcr-pick img { width: 40px; border-radius: 2px; }
+
+.empty-shelf { flex: 1; align-self: center; margin: 0; padding: 0 16px; text-align: center; font: 400 1.3rem/1.35 'Blockletter', 'Bebas Neue', sans-serif; letter-spacing: .03em; color: #f6e7c1; text-shadow: 0 2px 4px rgba(0,0,0,.75); }

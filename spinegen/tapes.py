@@ -21,7 +21,7 @@ VRED = (200, 32, 38)
 import glob, os
 # every shelf: films.json (newest year), films-<year>.json (older ones) and vault-<decade>.json (the Vault)
 FILMS = {f['poster'].split('/')[-1][:-4]: f
-         for p in [REPO + 'films.json'] + sorted(glob.glob(REPO + 'films-*.json')) + sorted(glob.glob(REPO + 'vault-*.json'))
+         for p in [REPO + 'films.json'] + sorted(glob.glob(REPO + 'films-*.json')) + sorted(glob.glob(REPO + 'vault-*.json')) + [REPO + 'recommendations.json']
          for f in json.load(open(p, encoding='utf8'))['films'] if f.get('poster')}
 SPECS = {}
 
@@ -5606,6 +5606,9 @@ std('happy-gilmore-2-2025', ('grad', [(0, (24, 24, 26)), (.6, (12, 12, 14)), (1,
 std('my-100-000-lovers-2005', ('grad', [(0, (18, 16, 18)), (.6, (10, 9, 10)), (1, (3, 3, 4))]), WHT,
     L((.2, .59, .81, .66), 84, WHT, mode='key', key=(255, 255, 255), t=(90, 180), speck=0),
     photo=ph(.61, .405, .36, .98), photo2=ph(.37, .843, .46, .74), pb=(240, 110, 160), order='PTpF', ft='c', fin=SLIP, seed=2005)
+
+# The Recommendations shelf: its own file, run in this namespace
+exec(compile(open(os.path.join(os.path.dirname(os.path.abspath(__file__)), 'recs.py'), encoding='utf8').read(), 'recs.py', 'exec'))
 
 if __name__ == '__main__':
     for k in (sys.argv[1:] or list(SPECS)):
