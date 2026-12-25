@@ -1040,6 +1040,27 @@
     return isNaN(d) ? iso : d.toLocaleDateString('en-US', { year: 'numeric', month: 'long', day: 'numeric' });
   }
 
+  // A note's text, with anything *between asterisks* blacked out as a spoiler until it is clicked (Ian, 25 Dec 2026).
+  // A lone asterisk, or one with a space just inside it (5 * 3), stays as typed.
+  function noteText(box, text) {
+    box.textContent = '';
+    text.split(/(\*(?=[^\s*])[^*]*[^\s*]\*|\*[^\s*]\*)/).forEach((bit, n) => {
+      if (!(n % 2)) { box.append(bit); return; }
+      const s = document.createElement('span'), t = document.createElement('span');
+      s.className = 'spoiler'; s.tabIndex = 0; s.setAttribute('role', 'button');
+      t.textContent = bit.slice(1, -1); s.append(t);
+      const show = (on) => {
+        s.classList.toggle('shown', on); s.setAttribute('aria-expanded', on); t.setAttribute('aria-hidden', !on);
+        if (on) s.removeAttribute('aria-label'); else s.setAttribute('aria-label', 'Spoiler. Show it');
+        s.title = on ? 'Hide the spoiler' : 'Spoiler: click to show';
+      };
+      const flip = () => show(!s.classList.contains('shown'));
+      s.addEventListener('click', flip);
+      s.addEventListener('keydown', (e) => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); flip(); } });
+      show(false); box.append(s);
+    });
+  }
+
   function fill(i) {
     const f = films[i];
     document.body.classList.toggle('designed-spine', !!f._spine); // hides "Re-mark spine": it only changes drawn spines
@@ -1071,7 +1092,7 @@
     const note = IN_NEW ? f.why : f.note;
     $('v-note').hidden = !note;
     $('v-note-h').textContent = IN_NEW ? 'Why it\u2019s here' : 'Some things I remember';
-    $('v-note-t').textContent = note || '';
+    noteText($('v-note-t'), note || '');
     $('v-play').hidden = !f.trailer;
   }
 

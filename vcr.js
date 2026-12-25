@@ -511,7 +511,7 @@
   const NOTES_FROM = '2027';
   function noteBox(v) {
     const t = h('textarea', 'vcr-note'); t.value = v; t.maxLength = 1000; t.rows = 3;
-    t.placeholder = 'Some things I remember: a scene, a line, an actor…'; t.setAttribute('aria-label', 'Some things I remember');
+    t.placeholder = 'Some things I remember: a scene, a line, an actor… (*asterisks* hide a spoiler)'; t.setAttribute('aria-label', 'Some things I remember');
     return t;
   }
   let noteBtn, dropBtn;
@@ -550,7 +550,7 @@
         window.viewings.note(film); shut();
       } catch (e) { msg.className = 'vcr-status err'; msg.textContent = e.message; save.disabled = false; }
     });
-    box.append(top, t, msg, foot); ed.append(backdrop, box); document.body.append(ed);
+    box.append(top, t, h('p', 'vcr-hint', 'Put *asterisks* round a spoiler and it stays hidden until a reader clicks it.'), msg, foot); ed.append(backdrop, box); document.body.append(ed);
     t.focus();
   }
 

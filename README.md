@@ -54,7 +54,7 @@ Any film in `films.json` accepts these optional fields:
 |---------|---------------------------------------------------------|
 | `font`  | Google Font for the spine title (add it to `index.html`'s font link if it's new) |
 | `color` | Any CSS colour for the spine body (default: derived from the poster) |
-| `note`  | "Some things I remember", shown in the cover view (the VCR asks for it from 2027 on; the pencil under a tape edits it) |
+| `note`  | "Some things I remember", shown in the cover view (the VCR asks for it from 2027 on; the pencil under a tape edits it). Put `*asterisks*` round a spoiler to hide it until it's clicked |
 | `tmdbOverride` | (Or use `overrides.json`, keyed `"Title|Year"`, with `"type": "tv"` for TV titles.) Fixes a wrong match: the number from the film's TMDB URL (`themoviedb.org/movie/`**`603`**`-the-matrix`). Re-run `fetch-posters.js` and that film's poster, IMDb link and details are re-fetched from the right movie. |
 
 Spine thickness follows runtime. Spine fonts are picked by genre unless you set `font`.

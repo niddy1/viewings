@@ -1133,6 +1133,14 @@ body.store-open { overflow: hidden; }
     repeating-linear-gradient(90deg, rgba(255,255,255,.26) 0 1px, transparent 1px 5px) bottom / 100% 7px no-repeat;
 }
 
+/* a spoiler in a note: a strip of black tape marked SPOILER, peeled off with a click */
+.spoiler { cursor: pointer; border-radius: 2px; padding: 1px 4px; -webkit-box-decoration-break: clone; box-decoration-break: clone; transition: background .2s, color .2s; }
+.spoiler:not(.shown) { background: #000; color: transparent; box-shadow: 0 0 0 1px rgba(242,189,10,.45); user-select: none; -webkit-user-select: none; }
+.spoiler:not(.shown)::before { content: "Spoiler"; margin-right: 6px; color: var(--gold); font: 600 .74em/1 'Barlow Condensed', sans-serif; letter-spacing: .14em; text-transform: uppercase; }
+.spoiler.shown { background: rgba(242,189,10,.13); }
+.spoiler:hover:not(.shown) { background: #1c1a14; }
+.spoiler:focus-visible { outline: 2px solid var(--gold); outline-offset: 2px; }
+
 /* the note and arrivals editors (vcr.js; only where the GitHub token is saved) */
 .vcr-note { width: 100%; box-sizing: border-box; min-height: 74px; resize: vertical; background: #0a0a0b; color: var(--paper); border: 1px solid #333; border-radius: 3px; padding: 8px 10px; font: inherit; line-height: 1.4; }
 .vcr-note:focus { outline: 1px solid var(--gold); border-color: var(--gold); }
