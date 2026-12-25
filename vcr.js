@@ -69,8 +69,10 @@
   async function gh(path, opts = {}) {
     const token = store.get(KEYS.gh);
     if (!token) throw new Error('Add a GitHub token first.');
+    // no-store: GitHub lets browsers reuse an answer for a minute, so a second save within that minute used to be built on
+    // the commit before last and refused.
     const res = await fetch(`https://api.github.com/repos/${REPO}${path}`, {
-      ...opts,
+      cache: 'no-store', ...opts,
       headers: { Authorization: `Bearer ${token}`, Accept: 'application/vnd.github+json', 'X-GitHub-Api-Version': '2022-11-28', ...(opts.headers || {}) },
     });
     if (!res.ok) {
@@ -94,18 +96,18 @@
   }
 
   // A shelf file straight from GitHub (so a stale Pages deploy can't undo an earlier update).
-  async function loadShelf(path = DATA()) {
+  // at: the branch, or one commit, so a save edits exactly the version it is built on.
+  async function loadShelf(path = DATA(), at = BRANCH) {
     if (store.get(KEYS.gh)) {
-      return (await gh(`/contents/${path}?ref=${BRANCH}`, { headers: { Accept: 'application/vnd.github.raw+json' }, cache: 'no-store' })).json();
+      return (await gh(`/contents/${path}?ref=${at}`, { headers: { Accept: 'application/vnd.github.raw+json' } })).json();
     }
     return (await fetch(path, { cache: 'no-cache' })).json();
   }
   const shelfName = (d) => (d.vault ? `Vault ${d.vault}` : String(d.year));
 
   // One commit on BRANCH. files: [{ path, content }] for text, [{ path, blob }] for binary.
-  async function commitFiles(message, files, progress = () => {}) {
-    const ref = await (await gh(`/git/ref/heads/${BRANCH}`)).json();
-    const head = await (await gh(`/git/commits/${ref.object.sha}`)).json();
+  async function commitFiles(message, files, base, progress = () => {}) {
+    const head = await (await gh(`/git/commits/${base}`)).json();
     const tree = [];
     for (let i = 0; i < files.length; i++) {
       const f = files[i];
@@ -116,10 +118,24 @@
       } else tree.push({ path: f.path, mode: '100644', type: 'blob', content: f.content });
     }
     const newTree = await ghJSON('/git/trees', { base_tree: head.tree.sha, tree });
-    const commit = await ghJSON('/git/commits', { message, tree: newTree.sha, parents: [ref.object.sha] });
+    const commit = await ghJSON('/git/commits', { message, tree: newTree.sha, parents: [base] });
     try { await ghJSON(`/git/refs/heads/${BRANCH}`, { sha: commit.sha }, 'PATCH'); }
-    catch (e) { throw new Error(/fast forward/i.test(e.message) ? 'The shelf changed on GitHub while this was open. Try again.' : e.message); }
+    catch (e) {
+      const moved = /fast.?forward/i.test(e.message);
+      throw Object.assign(new Error(moved ? 'GitHub is busy with another save. Wait a moment and try again.' : e.message), { moved });
+    }
     return commit;
+  }
+  // Every save goes through here. edit(read) reads the files it needs with read(path), at the newest commit, and returns
+  // { message, files, progress }. If something else is committed in between (another note, the pages robot), it all runs
+  // again on top of that, so nothing is refused and nobody's change is undone.
+  async function save(edit) {
+    for (let n = 0; ; n++) {
+      const base = (await (await gh(`/git/ref/heads/${BRANCH}`)).json()).object.sha;
+      const { message, files, progress } = await edit((path) => loadShelf(path, base));
+      try { return await commitFiles(message, files, base, progress); }
+      catch (e) { if (!e.moved || n >= 5) throw e; await new Promise((r) => setTimeout(r, 400 * 2 ** n)); }
+    }
   }
   // The shelf on show (?shelf=2025) has its own data file; app.js says which.
   // The Whole Store (?shelf=all) is built from every shelf file and has none of its own: never read or commit there.
@@ -437,11 +453,15 @@
     const busy = status('Recording…');
     try {
       const { shelves, openFile, adds, updates, remove } = state;
-      const upd = new Map(updates.map((u) => [u.f, u]));
+      const commit = await save(async (read) => {
+      // the shelves as they are now, not as they were when the CSV went in: notes may have been saved since
+      const fresh = new Map(await Promise.all([...shelves.keys()].map(async (p) => [p, await read(p)])));
+      const upd = new Map(updates.map((u) => [filmKey(u.f), u])), gone = new Set([...remove].map(filmKey));
+      const here = new Set([...fresh.values()].flatMap((d) => (d.films || []).map(filmKey)));
       // A recommended film brings its tape along: the title, year, poster and designed spine it had on that list.
-      const list = await loadShelf(ARRIVALS()).catch(() => null);
+      const list = await read(ARRIVALS()).catch(() => null);
       const listed = new Map(((list && list.films) || []).map((f) => [f.imdb, f]));
-      const added = adds.filter((e) => e.film).map((e) => {
+      const added = adds.filter((e) => e.film && !here.has(e.imdb)).map((e) => {
         const f = { ...e.film }, was = listed.get(e.imdb);
         if (was && was.poster && !/^https:/.test(was.poster)) {
           Object.assign(f, { title: was.title, year: was.year, poster: was.poster });
@@ -454,11 +474,11 @@
         return f;
       });
       const files = [];
-      for (const [path, data] of shelves) {
+      for (const [path, data] of fresh) {
         const old = data.films || [];
         // rating only: the watched date (so the tape's shelf and its place on it) never changes here
-        let films = old.filter((f) => !remove.has(f)).map((f) => {
-          const u = upd.get(f);
+        let films = old.filter((f) => !gone.has(filmKey(f))).map((f) => {
+          const u = upd.get(filmKey(f));
           return u ? { ...f, rating: starsOf(u.r10), rating10: u.r10 } : f;
         });
         const adding = path === openFile && added.length;
@@ -490,8 +510,8 @@
       if (updates.length) parts.push(`${updates.length} rating${updates.length > 1 ? 's' : ''} synced`);
       if (remove.size) parts.push(`-${remove.size}`);
       const posters = files.filter((f) => f.blob).length; let sent = 0;
-      const commit = await commitFiles(`Shelf: ${parts.join(', ')} from PTP ratings`, files,
-        () => { busy.textContent = `Recording… poster ${++sent} of ${posters}`; });
+      return { message: `Shelf: ${parts.join(', ')} from PTP ratings`, files, progress: () => { busy.textContent = `Recording… poster ${++sent} of ${posters}`; } };
+      });
 
       busy.remove();
       const done = status('Recorded. GitHub Pages redeploys in about a minute, then reload. ', 'ok');
@@ -508,7 +528,7 @@
   /* ---------- notes: "Some things I remember" (a scene, a line, an actor...) ---------- */
   // Asked for as new films come in from 2027 on (Ian, 25 Dec 2026). The pencil under a tape works on any shelf,
   // so an old film watched again can have one too. Saved straight away, one commit per note.
-  const NOTES_FROM = '2027';
+  const NOTES_FROM = '2027', NOTE_LABEL = '✎ Some things I remember';
   function noteBox(v) {
     const t = h('textarea', 'vcr-note'); t.value = v; t.maxLength = 1000; t.rows = 3;
     t.placeholder = 'Some things I remember: a scene, a line, an actor… (*asterisks* hide a spoiler)'; t.setAttribute('aria-label', 'Some things I remember');
@@ -519,7 +539,7 @@
     const info = document.querySelector('.info'), V = window.viewings || {};
     if (!info) return;
     if (!noteBtn) {
-      noteBtn = h('button', 'vcr-respine vcr-keep', '✎ Some things I remember'); noteBtn.type = 'button';
+      noteBtn = h('button', 'vcr-respine vcr-keep', NOTE_LABEL); noteBtn.type = 'button';
       noteBtn.addEventListener('click', () => { if (V.current) openNote(V.current); });
       dropBtn = h('button', 'vcr-respine vcr-keep', 'Take it off the list'); dropBtn.type = 'button';
       dropBtn.addEventListener('click', () => { if (V.current) dropArrival(V.current); });
@@ -536,19 +556,24 @@
     const x = h('button', 'vcr-x', '×'); x.type = 'button'; x.setAttribute('aria-label', 'Close');
     top.append(h('span', 'vcr-led'), h('h2', null, 'Note'), h('span', 'vcr-mode', film.title.toUpperCase().slice(0, 24)), x);
     const t = noteBox(film.note || ''), msg = h('p', 'vcr-status'), foot = h('div', 'vcr-foot');
-    const save = h('button', 'vcr-go', '● Save note'); save.type = 'button'; foot.append(save);
+    const go = h('button', 'vcr-go', '● Save note'); go.type = 'button'; foot.append(go);
     const shut = () => { if (ed) { ed.remove(); ed = null; } };
     x.addEventListener('click', shut); backdrop.addEventListener('click', () => { if (t.value === (film.note || '')) shut(); }); // a stray tap can't lose what was typed
-    save.addEventListener('click', async () => {
-      save.disabled = true; msg.className = 'vcr-status'; msg.textContent = 'Saving…';
+    go.addEventListener('click', async () => {
+      go.disabled = true; msg.className = 'vcr-status'; msg.textContent = 'Saving…';
       try {
-        const v = t.value.trim(), data = await loadShelf(), f = (data.films || []).find((g) => filmKey(g) === filmKey(film));
-        if (!f) throw new Error(`Couldn’t find this tape in ${DATA()} on GitHub.`);
-        if (v) f.note = v; else delete f.note;
-        await commitFiles(`Note: ${film.title}`, [{ path: DATA(), content: JSON.stringify(data, null, 2) + '\n' }]);
+        const v = t.value.trim();
+        await save(async (read) => {
+          const data = await read(DATA()), f = (data.films || []).find((g) => filmKey(g) === filmKey(film));
+          if (!f) throw new Error(`Couldn’t find this tape in ${DATA()} on GitHub.`);
+          if (v) f.note = v; else delete f.note;
+          return { message: `Note: ${film.title}`, files: [{ path: DATA(), content: JSON.stringify(data, null, 2) + '\n' }] };
+        });
         if (v) film.note = v; else delete film.note;
-        window.viewings.note(film); shut();
-      } catch (e) { msg.className = 'vcr-status err'; msg.textContent = e.message; save.disabled = false; }
+        window.viewings.note(film, true); shut();
+        noteBtn.textContent = '✓ Saved. Everyone sees it in a minute or two';
+        clearTimeout(noteBtn._t); noteBtn._t = setTimeout(() => { noteBtn.textContent = NOTE_LABEL; }, 5000);
+      } catch (e) { msg.className = 'vcr-status err'; msg.textContent = e.message; go.disabled = false; }
     });
     box.append(top, t, h('p', 'vcr-hint', 'Put *asterisks* round a spoiler and it stays hidden until a reader clicks it.'), msg, foot); ed.append(backdrop, box); document.body.append(ed);
     t.focus();
@@ -593,17 +618,20 @@
         if ((data.films || []).some((f) => f.tmdb === d.id && f.tmdbKind === kind)) return say('It’s already on this list.', 'err');
         const dir = kind === 'tv' ? (d.created_by || [])[0] : ((d.credits || {}).crew || []).find((c) => c.job === 'Director');
         const tr = ((d.videos || {}).results || []).find((v) => v.site === 'YouTube' && v.type === 'Trailer');
-        data.aisles = data.aisles || [];
-        let aisle = data.aisles.indexOf('My own picks'); if (aisle < 0) aisle = data.aisles.push('My own picks') - 1;
         const film = {
           title: d.title || d.name, year: Number((d.release_date || d.first_air_date || '').slice(0, 4)) || undefined,
           runtime: (kind === 'tv' ? (d.episode_run_time || [])[0] : d.runtime) || undefined, director: dir ? dir.name : undefined,
           genres: (d.genres || []).map((g) => g.name), imdb, tmdb: d.id, tmdbKind: kind,
           poster: d.poster_path ? `https://image.tmdb.org/t/p/w780${d.poster_path}` : '', trailer: tr ? tr.key : undefined,
-          aisle, why: why.value.trim() || undefined,
+          aisle: 0, why: why.value.trim() || undefined,
         };
-        data.films = [...(data.films || []), film];
-        await commitFiles(`Rec list: +${film.title}`, [{ path: file, content: JSON.stringify(data, null, 2) + '\n' }]);
+        await save(async (read) => {
+          const now = await read(file);
+          now.aisles = now.aisles || [];
+          film.aisle = now.aisles.indexOf('My own picks'); if (film.aisle < 0) film.aisle = now.aisles.push('My own picks') - 1;
+          now.films = [...(now.films || []), film];
+          return { message: `Rec list: +${film.title}`, files: [{ path: file, content: JSON.stringify(now, null, 2) + '\n' }] };
+        });
         q.value = why.value = ''; say(`${film.title} is on the list. Live in about a minute.`, 'ok');
       } catch (e) { say(e.message, 'err'); }
     };
@@ -616,9 +644,11 @@
     if (!confirm(`Take ${film.title} off the rec list?`)) return;
     dropBtn.disabled = true; dropBtn.textContent = 'Taking it off…';
     try {
-      const data = await loadShelf(ARRIVALS());
-      data.films = (data.films || []).filter((f) => filmKey(f) !== filmKey(film));
-      await commitFiles(`Rec list: took off ${film.title}`, [{ path: ARRIVALS(), content: JSON.stringify(data, null, 2) + '\n' }]);
+      await save(async (read) => {
+        const data = await read(ARRIVALS());
+        data.films = (data.films || []).filter((f) => filmKey(f) !== filmKey(film));
+        return { message: `Rec list: took off ${film.title}`, files: [{ path: ARRIVALS(), content: JSON.stringify(data, null, 2) + '\n' }] };
+      });
       window.viewings.drop(film);
     } catch (e) { alert(e.message); }
     dropBtn.disabled = false; dropBtn.textContent = 'Take it off the list';
@@ -828,7 +858,8 @@
   async function saveSpines() {
     saveBtn.disabled = true; saveBtn.textContent = 'Saving…';
     try {
-      const data = await loadShelf(); // latest from GitHub, so nothing else gets undone
+      await save(async (read) => {
+      const data = await read(DATA()); // latest from GitHub, so nothing else gets undone
       const byKey = new Map((data.films || []).map((f) => [filmKey(f), f]));
       const names = [], files = [];
       for (const [k, p] of pending) {
@@ -840,7 +871,8 @@
       }
       if (!names.length) throw new Error(`Couldn’t find those tapes in ${DATA()} on GitHub.`);
       files.unshift({ path: DATA(), content: JSON.stringify(data, null, 2) + '\n' });
-      await commitFiles(`Spines: re-marked ${names.slice(0, 3).join(', ')}${names.length > 3 ? ` +${names.length - 3}` : ''}`, files);
+      return { message: `Spines: re-marked ${names.slice(0, 3).join(', ')}${names.length > 3 ? ` +${names.length - 3}` : ''}`, files };
+      });
       pending.clear();
       saveBtn.hidden = false; saveBtn.textContent = '✓ Saved. Live in about a minute';
       setTimeout(syncSave, 4000);

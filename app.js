@@ -1630,9 +1630,31 @@
     get current() { return current >= 0 ? films[current] : null; },
     async preview(f) { await prepare(f, true); return spineEl(f, -1); },
     drop(f) { const i = films.indexOf(f); if (i < 0) return; closeViewer(); films.splice(i, 1); applyView(); }, // Recommendations: one taken off the list
-    note(f) { if (current >= 0 && films[current] === f) fill(current); }, // redraw the open tape after its note changes
+    note(f, saved) { // redraw the open tape after its note changes
+      if (saved) keepNote(f);
+      if (current >= 0 && films[current] === f) fill(current);
+    },
     async refresh(f) { await prepare(f); computeOrder(); updateTally(); renderControls(); layout(); },
   };
+
+  // A note just saved takes a minute or two to reach the published site. Until it does, this browser remembers it, so a
+  // reload doesn't make it look lost. (Only ever in the browser that saved it.)
+  const NOTES_KEPT = 'viewings.savedNotes', KEEP_FOR = 15 * 60000;
+  const keptNotes = () => { try { return JSON.parse(localStorage.getItem(NOTES_KEPT)) || {}; } catch { return {}; } };
+  const putNotes = (o) => { try { Object.keys(o).length ? localStorage.setItem(NOTES_KEPT, JSON.stringify(o)) : localStorage.removeItem(NOTES_KEPT); } catch { /* no storage: it shows once the site updates */ } };
+  function keepNote(f) { putNotes({ ...keptNotes(), [tapeId(f)]: { note: f.note || '', t: Date.now() } }); }
+  function showKeptNotes() {
+    const kept = keptNotes();
+    if (!Object.keys(kept).length) return;
+    films.forEach((f) => {
+      const k = kept[tapeId(f)];
+      if (!k) return;
+      if ((f.note || '') === k.note) delete kept[tapeId(f)]; // the site has caught up
+      else if (Date.now() - k.t < KEEP_FOR) { if (k.note) f.note = k.note; else delete f.note; }
+    });
+    Object.keys(kept).forEach((id) => { if (Date.now() - kept[id].t >= KEEP_FOR) delete kept[id]; });
+    putNotes(kept);
+  }
 
   /* ---------- boot ---------- */
   async function boot() {
@@ -1662,6 +1684,7 @@
       catch { shelves.innerHTML = `<p style="text-align:center;opacity:.6">Couldn't load ${DATA_FILE}. Serve this folder over http (see README).</p>`; return; }
       films = (data.films || []).slice().sort((a, b) => (a.watched || '').localeCompare(b.watched || ''));
     }
+    if (!IN_NEW) showKeptNotes();
     loadView();
     computeOrder();
     renderControls();
