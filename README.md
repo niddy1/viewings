@@ -54,7 +54,7 @@ Any film in `films.json` accepts these optional fields:
 |---------|---------------------------------------------------------|
 | `font`  | Google Font for the spine title (add it to `index.html`'s font link if it's new) |
 | `color` | Any CSS colour for the spine body (default: derived from the poster) |
-| `note`  | A line shown under the genres in the cover view         |
+| `note`  | "Some things I remember", shown in the cover view (the VCR asks for it from 2027 on; the pencil under a tape edits it) |
 | `tmdbOverride` | (Or use `overrides.json`, keyed `"Title|Year"`, with `"type": "tv"` for TV titles.) Fixes a wrong match: the number from the film's TMDB URL (`themoviedb.org/movie/`**`603`**`-the-matrix`). Re-run `fetch-posters.js` and that film's poster, IMDb link and details are re-fetched from the right movie. |
 
 Spine thickness follows runtime. Spine fonts are picked by genre unless you set `font`.
@@ -72,6 +72,10 @@ The site uses only relative paths, so it works from any subfolder. Options:
 Click the ticket (or the Vault plate), **Find a tape**, or press `/` to open the **store directory**: every shelf as a tile with its tape count, and a search box that looks through all of them by title, director or year. Picking a result opens that shelf with the tape pulled out. **Surprise me** pulls out a random tape from any shelf.
 
 Every shelf has its own address: `/viewings/2025/`, `/viewings/1990s/`, `/viewings/all/`, and `/viewings/search/?q=disney` for a search shelf (the bare `/viewings/` is the newest year). Every tape has its own link too: the address bar shows `?tape=<IMDb id>` while a tape is out (e.g. `/viewings/2000s/?tape=tt0181875`), so you can share one film. Old `?shelf=` links still work and are rewritten.
+
+## New Arrivals
+
+`/viewings/new/` is a shelf of films waiting to be watched, in shrink-wrap, from `new-arrivals.json`. Type `vcr` there to add one by title or IMDb link. Rate a film and record it from its year shelf, and it leaves this one.
 
 ## Link previews
 

@@ -98,6 +98,8 @@ def pages():
         else:
             pages[k] = (f'Viewings {k}', f'The {plural(counts[k])} I watched in {k}, shelved as VHS tapes.')
     pages['all'] = ('Viewings: the whole store', f'Every tape on every shelf: {plural(total)}, shelved as VHS tapes.')
+    n = len(read_json('new-arrivals.json')['films'])
+    pages['new'] = ('Viewings: new arrivals', f"{plural(n)} waiting to be watched, still in the shrink-wrap.")
     pages['search'] = ('Viewings: search the store', f'A shelf of search results from {plural(total)}, shelved as VHS tapes.')
 
     index = open(os.path.join(ROOT, 'index.html'), encoding='utf-8').read()
@@ -112,7 +114,7 @@ def pages():
         write(f'{k}/index.html', page)
 
 
-def cards():
+def cards(only=None):
     """share/<shelf>.jpg, 1200x630: the shelf's ticket or plate on the site's wall colour, as rendered by the site."""
     import subprocess, time, threading, http.server, functools
     from PIL import Image
@@ -124,7 +126,9 @@ def cards():
     with sync_playwright() as p:
         b = p.chromium.launch(executable_path='/usr/bin/google-chrome')
         pg = b.new_page(viewport={'width': 1400, 'height': 900}, device_scale_factor=2)
-        for k, _ in shelves() + [('all', None), ('search', None)]:
+        for k, _ in shelves() + [('all', None), ('new', None), ('search', None)]:
+            if only and k not in only:
+                continue
             url = f'http://127.0.0.1:8765/{k}/' + ('?q=the%20store' if k == 'search' else '')
             pg.goto(url)
             pg.wait_for_selector('h1.ticket img, h1.ticket .vault-plate')
@@ -151,5 +155,5 @@ def cards():
 if __name__ == '__main__':
     if '--cards' in sys.argv:
         pages()  # the folders must exist to render them
-        cards()
+        cards([a for a in sys.argv[1:] if not a.startswith('-')])  # --cards new: just that one
     pages()

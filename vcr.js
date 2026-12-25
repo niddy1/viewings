@@ -124,6 +124,7 @@
   // The shelf on show (?shelf=2025) has its own data file; app.js says which.
   // The Whole Store (?shelf=all) is built from every shelf file and has none of its own: never read or commit there.
   const DATA = () => {
+    if (window.viewings && window.viewings.arrivals) throw new Error('New Arrivals holds films not seen yet, so nothing is rated or re-marked here. Open a year shelf.');
     if (window.viewings && window.viewings.all) throw new Error('The Whole Store is every shelf at once, so nothing is saved from here. Open a year shelf to add ratings, or the tape\u2019s own shelf to re-mark it.');
     return (window.viewings && window.viewings.dataFile) || 'films.json';
   };
@@ -171,13 +172,14 @@
     drop.addEventListener('dragleave', () => drop.classList.remove('over'));
     drop.addEventListener('drop', (e) => { e.preventDefault(); drop.classList.remove('over'); if (e.dataTransfer.files[0]) readFile(e.dataTransfer.files[0]); });
 
+    const arr = window.viewings && window.viewings.arrivals ? arrivalAdder() : null; // on New Arrivals: add a film to the list
     out = h('div', 'vcr-out');
     const foot = h('div', 'vcr-foot');
     goBtn = h('button', 'vcr-go', '● Record to shelf'); goBtn.type = 'button'; goBtn.disabled = true;
     goBtn.addEventListener('click', record);
     foot.append(goBtn);
 
-    box.append(top, keys, drop, out, foot);
+    box.append(top, keys, ...(arr ? [arr] : []), drop, out, foot);
     root.append(backdrop, box);
     document.body.append(root);
     document.addEventListener('keydown', (e) => { if (e.key === 'Escape' && root.classList.contains('open')) { e.stopPropagation(); close(); } }, true);
@@ -192,7 +194,7 @@
     const field = (label, k, help) => {
       const l = h('label', 'vcr-field');
       const i = h('input'); i.type = 'password'; i.autocomplete = 'off'; i.spellcheck = false; i.value = store.get(k); i.placeholder = help;
-      i.addEventListener('change', () => { store.set(k, i.value.trim()); syncSpineButton(); });
+      i.addEventListener('change', () => { store.set(k, i.value.trim()); syncSpineButton(); syncNoteButtons(); });
       l.append(h('span', null, label), i);
       return l;
     };
@@ -201,7 +203,7 @@
       field('TMDB key', KEYS.tmdb, 'v3 API key or v4 read token'),
     );
     const forget = h('button', 'vcr-link', 'Forget both'); forget.type = 'button';
-    forget.addEventListener('click', () => { store.set(KEYS.gh, ''); store.set(KEYS.tmdb, ''); renderKeys(); syncSpineButton(); });
+    forget.addEventListener('click', () => { store.set(KEYS.gh, ''); store.set(KEYS.tmdb, ''); renderKeys(); syncSpineButton(); syncNoteButtons(); });
     det.append(forget);
     keys.append(det);
   }
@@ -224,7 +226,7 @@
       // Every shelf is read: a re-rating can be for a film on any of them (the Vault included).
       // New films are only added to the year shelf that's open.
       const V = window.viewings || {};
-      const openFile = V.all ? null : DATA();
+      const openFile = V.all || V.arrivals ? null : DATA();
       const paths = [...new Set([...(V.shelfFiles || []), ...(openFile ? [openFile] : [])])];
       const loading = status('Reading every shelf…');
       const shelves = new Map(await Promise.all(paths.map(async (p) => [p, await loadShelf(p)])));
@@ -359,6 +361,10 @@
         info.querySelector('span').textContent = `${e.r10} / 10 · ${fmt(e.watched)}`;
         info.append(h('span', 'vcr-warn', `${err.message}. It’ll go on the shelf without a poster.`));
       }
+      if (e.watched >= NOTES_FROM) { // "Some things I remember", while it's fresh; blank is fine, and it can be added later from the tape
+        const t = noteBox(''); t.addEventListener('input', () => { e.noteText = t.value; });
+        info.append(t);
+      }
     }
   }
 
@@ -435,6 +441,7 @@
       const added = adds.filter((e) => e.film).map((e) => {
         const f = { ...e.film };
         if (!f.titleBox || !f.titleBox.length) delete f.titleBox;
+        if ((e.noteText || '').trim()) f.note = e.noteText.trim();
         return f;
       });
       const files = [];
@@ -462,12 +469,20 @@
         if (e.posterBlob && f && f.poster) files.push({ path: f.poster, blob: e.posterBlob });
       }
 
+      // a film that was waiting on New Arrivals has been seen: take it off that list in the same commit
+      if (added.length) {
+        const path = ARRIVALS(), arr = await loadShelf(path).catch(() => null);
+        const ids = new Set(added.map((f) => f.imdb)), left = arr && (arr.films || []).filter((f) => !ids.has(f.imdb));
+        if (arr && left.length !== arr.films.length) files.push({ path, content: JSON.stringify({ ...arr, films: left }, null, 2) + '\n' });
+      }
+
       const parts = [];
       if (added.length) parts.push(`+${added.length} (${added.slice(0, 3).map((f) => f.title).join(', ')}${added.length > 3 ? '…' : ''})`);
       if (updates.length) parts.push(`${updates.length} rating${updates.length > 1 ? 's' : ''} synced`);
       if (remove.size) parts.push(`-${remove.size}`);
+      const posters = files.filter((f) => f.blob).length; let sent = 0;
       const commit = await commitFiles(`Shelf: ${parts.join(', ')} from PTP ratings`, files,
-        (i, n) => { busy.textContent = `Recording… poster ${i} of ${n - 1}`; });
+        () => { busy.textContent = `Recording… poster ${++sent} of ${posters}`; });
 
       busy.remove();
       const done = status('Recorded. GitHub Pages redeploys in about a minute, then reload. ', 'ok');
@@ -479,6 +494,125 @@
       status(e.message, 'err');
       goBtn.disabled = false;
     }
+  }
+
+  /* ---------- notes: "Some things I remember" (a scene, a line, an actor...) ---------- */
+  // Asked for as new films come in from 2027 on (Ian, 25 Dec 2026). The pencil under a tape works on any shelf,
+  // so an old film watched again can have one too. Saved straight away, one commit per note.
+  const NOTES_FROM = '2027';
+  function noteBox(v) {
+    const t = h('textarea', 'vcr-note'); t.value = v; t.maxLength = 1000; t.rows = 3;
+    t.placeholder = 'Some things I remember: a scene, a line, an actor…'; t.setAttribute('aria-label', 'Some things I remember');
+    return t;
+  }
+  let noteBtn, dropBtn;
+  function syncNoteButtons() {
+    const info = document.querySelector('.info'), V = window.viewings || {};
+    if (!info) return;
+    if (!noteBtn) {
+      noteBtn = h('button', 'vcr-respine vcr-keep', '✎ Some things I remember'); noteBtn.type = 'button';
+      noteBtn.addEventListener('click', () => { if (V.current) openNote(V.current); });
+      dropBtn = h('button', 'vcr-respine vcr-keep', 'Take it off the list'); dropBtn.type = 'button';
+      dropBtn.addEventListener('click', () => { if (V.current) dropArrival(V.current); });
+      info.append(noteBtn, dropBtn);
+    }
+    noteBtn.hidden = !store.get(KEYS.gh) || !!(V.all || V.arrivals);
+    dropBtn.hidden = !store.get(KEYS.gh) || !V.arrivals;
+  }
+  function openNote(film) {
+    ed = h('div', 'vcr open'); ed.setAttribute('aria-hidden', 'false');
+    const backdrop = h('div', 'vcr-backdrop'), box = h('div', 'vcr-box');
+    box.setAttribute('role', 'dialog'); box.setAttribute('aria-modal', 'true'); box.setAttribute('aria-label', `Some things I remember: ${film.title}`);
+    const top = h('div', 'vcr-top');
+    const x = h('button', 'vcr-x', '×'); x.type = 'button'; x.setAttribute('aria-label', 'Close');
+    top.append(h('span', 'vcr-led'), h('h2', null, 'Note'), h('span', 'vcr-mode', film.title.toUpperCase().slice(0, 24)), x);
+    const t = noteBox(film.note || ''), msg = h('p', 'vcr-status'), foot = h('div', 'vcr-foot');
+    const save = h('button', 'vcr-go', '● Save note'); save.type = 'button'; foot.append(save);
+    const shut = () => { if (ed) { ed.remove(); ed = null; } };
+    x.addEventListener('click', shut); backdrop.addEventListener('click', () => { if (t.value === (film.note || '')) shut(); }); // a stray tap can't lose what was typed
+    save.addEventListener('click', async () => {
+      save.disabled = true; msg.className = 'vcr-status'; msg.textContent = 'Saving…';
+      try {
+        const v = t.value.trim(), data = await loadShelf(), f = (data.films || []).find((g) => filmKey(g) === filmKey(film));
+        if (!f) throw new Error(`Couldn’t find this tape in ${DATA()} on GitHub.`);
+        if (v) f.note = v; else delete f.note;
+        await commitFiles(`Note: ${film.title}`, [{ path: DATA(), content: JSON.stringify(data, null, 2) + '\n' }]);
+        if (v) film.note = v; else delete film.note;
+        window.viewings.note(film); shut();
+      } catch (e) { msg.className = 'vcr-status err'; msg.textContent = e.message; save.disabled = false; }
+    });
+    box.append(top, t, msg, foot); ed.append(backdrop, box); document.body.append(ed);
+    t.focus();
+  }
+
+  /* ---------- New Arrivals: add a film to the list, or take one off ---------- */
+  const ARRIVALS = () => (window.viewings && window.viewings.arrivalsFile) || 'new-arrivals.json';
+  function arrivalAdder() {
+    const wrap = h('div', 'vcr-arrive'), l = h('label', 'vcr-field'), q = h('input'), why = h('input'), l2 = h('label', 'vcr-field');
+    q.type = 'search'; q.placeholder = 'Title (add the year to narrow it), or an IMDb link'; q.autocomplete = 'off';
+    why.type = 'text'; why.placeholder = 'Who told you about it, what caught your eye… (optional)'; why.maxLength = 300;
+    l.append(h('span', null, 'Add a film I want to see'), q); l2.append(h('span', null, 'Why'), why);
+    const go = h('button', 'vcr-link', 'Look it up'), hits = h('div'); go.type = 'button';
+    const say = (m, c = '') => { hits.textContent = ''; hits.append(h('p', 'vcr-status ' + c, m)); };
+    const find = async () => {
+      const v = q.value.trim(); if (!v) return;
+      say('Looking…');
+      try {
+        const tt = (v.match(/tt\d{6,}/) || [])[0], y = !tt && (v.match(/^(.+?)\s*\(?((?:19|20)\d\d)\)?$/) || []);
+        const r = tt ? await tmdb(`/find/${tt}`, { external_source: 'imdb_id' })
+          : await tmdb('/search/movie', { query: y[1] || v, year: y[2] });
+        const list = tt ? [...(r.movie_results || []), ...(r.tv_results || []).map((m) => ({ ...m, tv: true }))] : (r.results || []).slice(0, 5);
+        if (!list.length) return say('Nothing found on TMDB.', 'err');
+        hits.textContent = '';
+        list.forEach((m) => {
+          const b = h('button', 'vcr-pick'); b.type = 'button';
+          if (m.poster_path) { const im = h('img'); im.src = `https://image.tmdb.org/t/p/w92${m.poster_path}`; im.alt = ''; b.append(im); }
+          b.append(h('span', null, `${m.title || m.name} (${(m.release_date || m.first_air_date || '').slice(0, 4) || '?'})`));
+          b.addEventListener('click', () => add(m, tt)); hits.append(b);
+        });
+      } catch (e) { say(e.message, 'err'); }
+    };
+    const add = async (m, tt) => {
+      say('Adding…');
+      try {
+        const kind = m.tv ? 'tv' : 'movie';
+        const d = await tmdb(`/${kind}/${m.id}`, { append_to_response: 'credits,external_ids,videos' });
+        const imdb = tt || d.imdb_id || (d.external_ids || {}).imdb_id || undefined;
+        const file = ARRIVALS(), V = window.viewings || {};
+        const [data, ...rest] = await Promise.all([file, ...(V.shelfFiles || [])].map((p) => loadShelf(p)));
+        if (imdb && rest.some((s) => (s.films || []).some((f) => f.imdb === imdb))) return say('You’ve already rated that one. It has a tape on a shelf.', 'err');
+        if ((data.films || []).some((f) => f.tmdb === d.id && f.tmdbKind === kind)) return say('It’s already on this list.', 'err');
+        const dir = kind === 'tv' ? (d.created_by || [])[0] : ((d.credits || {}).crew || []).find((c) => c.job === 'Director');
+        const tr = ((d.videos || {}).results || []).find((v) => v.site === 'YouTube' && v.type === 'Trailer');
+        data.aisles = data.aisles || [];
+        let aisle = data.aisles.indexOf('My own picks'); if (aisle < 0) aisle = data.aisles.push('My own picks') - 1;
+        const film = {
+          title: d.title || d.name, year: Number((d.release_date || d.first_air_date || '').slice(0, 4)) || undefined,
+          runtime: (kind === 'tv' ? (d.episode_run_time || [])[0] : d.runtime) || undefined, director: dir ? dir.name : undefined,
+          genres: (d.genres || []).map((g) => g.name), imdb, tmdb: d.id, tmdbKind: kind,
+          poster: d.poster_path ? `https://image.tmdb.org/t/p/w780${d.poster_path}` : '', trailer: tr ? tr.key : undefined,
+          aisle, why: why.value.trim() || undefined,
+        };
+        data.films = [...(data.films || []), film];
+        await commitFiles(`New arrival: ${film.title}`, [{ path: file, content: JSON.stringify(data, null, 2) + '\n' }]);
+        q.value = why.value = ''; say(`${film.title} is on the list. Live in about a minute.`, 'ok');
+      } catch (e) { say(e.message, 'err'); }
+    };
+    go.addEventListener('click', find);
+    q.addEventListener('keydown', (e) => { if (e.key === 'Enter') { e.preventDefault(); find(); } });
+    wrap.append(l, l2, go, hits);
+    return wrap;
+  }
+  async function dropArrival(film) {
+    if (!confirm(`Take ${film.title} off New Arrivals?`)) return;
+    dropBtn.disabled = true; dropBtn.textContent = 'Taking it off…';
+    try {
+      const data = await loadShelf(ARRIVALS());
+      data.films = (data.films || []).filter((f) => filmKey(f) !== filmKey(film));
+      await commitFiles(`New arrivals: took off ${film.title}`, [{ path: ARRIVALS(), content: JSON.stringify(data, null, 2) + '\n' }]);
+      window.viewings.drop(film);
+    } catch (e) { alert(e.message); }
+    dropBtn.disabled = false; dropBtn.textContent = 'Take it off the list';
   }
 
   /* ---------- re-mark a spine (only where the GitHub token is saved) ---------- */
@@ -496,9 +630,9 @@
       spineBtn.addEventListener('click', () => { const f = window.viewings && window.viewings.current; if (f) openSpineEditor(f); });
       info.append(spineBtn);
     }
-    spineBtn.hidden = !store.get(KEYS.gh) || !!(window.viewings && window.viewings.all); // nothing to commit to on the Whole Store
+    spineBtn.hidden = !store.get(KEYS.gh) || !!(window.viewings && (window.viewings.all || window.viewings.arrivals)); // nothing to commit to on the Whole Store
   }
-  syncSpineButton();
+  syncSpineButton(); syncNoteButtons();
 
   const copy = (v) => (v === undefined ? undefined : JSON.parse(JSON.stringify(v)));
   const same = (a, b) => JSON.stringify(a === undefined || (Array.isArray(a) && !a.length) ? null : a) === JSON.stringify(b === undefined || (Array.isArray(b) && !b.length) ? null : b);

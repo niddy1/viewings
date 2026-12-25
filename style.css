@@ -281,7 +281,7 @@ h1.ticket img { display: block; margin: 0 auto; width: min(380px, 78vw); height:
 .spine.designed.clam::after { border-radius: inherit; background:
   linear-gradient(90deg, rgba(0,0,0,.30) 0, rgba(0,0,0,.06) 9%, rgba(255,255,255,.10) 30%, transparent 55%, rgba(0,0,0,.10) 86%, rgba(0,0,0,.42) 100%),
   linear-gradient(180deg, rgba(0,0,0,.08) 0, transparent 3px, transparent calc(100% - 3px), rgba(0,0,0,.12)); }
-body.designed-spine .vcr-respine { display: none; }
+body.designed-spine .vcr-respine:not(.vcr-keep) { display: none; }
 .spine:hover, .spine:focus-visible { transform: translateY(-9px); filter: brightness(1.15); outline: none; }
 .spine:focus-visible { box-shadow: 0 0 0 2px var(--gold); }
 
@@ -476,8 +476,10 @@ body.designed-spine .vcr-respine { display: none; }
 .watched { margin: 12px 0 10px; font-size: .9rem; }
 .genres { display: flex; gap: 8px; justify-content: center; flex-wrap: wrap; }
 .genres span { border: 1px solid rgba(239,230,210,.3); border-radius: 99px; padding: 2px 12px; font-size: .75rem; letter-spacing: .06em; }
-.note { margin: 16px 0 0; font-style: italic; opacity: .8; }
-.note:empty { display: none; }
+.note { margin: 18px 0 0; }
+.note[hidden] { display: none; }
+.note h3 { margin: 0 0 5px; font: 600 .74rem/1.2 'Barlow Condensed', sans-serif; letter-spacing: .16em; text-transform: uppercase; color: var(--gold); }
+.note p { margin: 0; font-style: italic; line-height: 1.45; opacity: .9; white-space: pre-line; overflow-wrap: anywhere; }
 .close {
   appearance: none; margin-top: 22px; background: none; color: var(--paper);
   border: 1px solid rgba(239,230,210,.4); border-radius: 2px;
@@ -550,6 +552,7 @@ body.designed-spine .vcr-respine { display: none; }
 .vcr-field input {
   font: inherit; color: var(--paper); background: #0a0a0b; border: 1px solid #333; border-radius: 3px; padding: 7px 9px;
 }
+.vcr-arrive { margin-bottom: 18px; padding-bottom: 14px; border-bottom: 1px solid #2a2a2c; }
 .vcr-field input:focus { outline: 1px solid var(--gold); border-color: var(--gold); }
 
 .vcr-drop {
@@ -572,7 +575,7 @@ body.designed-spine .vcr-respine { display: none; }
 .vcr-hint { margin: 16px 0 10px; opacity: .7; font-size: .8rem; }
 .vcr-cards { display: grid; gap: 14px; }
 .vcr-card { display: flex; gap: 14px; align-items: flex-start; padding: 10px; background: #0a0a0b; border: 1px solid #262628; border-radius: 4px; }
-.vcr-info { display: grid; gap: 2px; min-width: 0; }
+.vcr-info { display: grid; gap: 2px; min-width: 0; flex: 1; align-content: start; }
 .vcr-info strong { font: 400 1.25rem/1.1 'Bebas Neue', sans-serif; letter-spacing: .06em; }
 .vcr-dim { opacity: .5; font-size: .76rem; }
 .vcr-warn { color: #ffb36b; font-size: .78rem; }
@@ -1107,3 +1110,32 @@ body.store-open { overflow: hidden; }
   .tv-wrap.on .tv-static { opacity: 0; }
   #vcr-display.blink { animation: none; }
 }
+
+/* ---------- New Arrivals: tapes not seen yet, still in the shrink-wrap ---------- */
+.new-note { justify-content: center; text-align: center; }
+.spine .title.two { white-space: normal; text-align: center; line-height: 1.05; text-wrap: balance; }
+/* the wrap: a taut film with a hard glint down one edge, slanting creases, and a heat-sealed crimp at each end */
+.spine.wrapped::before {
+  content: ""; position: absolute; inset: 0; z-index: 6; pointer-events: none;
+  background:
+    linear-gradient(90deg, transparent 8%, rgba(255,255,255,.5) 13%, rgba(255,255,255,.12) 19%, transparent 26%, transparent 84%, rgba(255,255,255,.22) 90%, transparent 95%),
+    linear-gradient(114deg, transparent calc(var(--cy) - 9%), rgba(255,255,255,.2) var(--cy), rgba(255,255,255,.04) calc(var(--cy) + 3%), transparent calc(var(--cy) + 13%)),
+    repeating-linear-gradient(90deg, rgba(255,255,255,.28) 0 1px, transparent 1px 4px) top / 100% 5px no-repeat,
+    repeating-linear-gradient(90deg, rgba(255,255,255,.22) 0 1px, transparent 1px 4px) bottom / 100% 5px no-repeat;
+}
+.cover.wrapped .hint { z-index: 3; }
+.cover.wrapped::after {
+  background:
+    linear-gradient(112deg, transparent 12%, rgba(255,255,255,.26) 17%, rgba(255,255,255,.05) 23%, transparent 31%, transparent 58%, rgba(255,255,255,.16) 63%, transparent 72%),
+    linear-gradient(68deg, transparent 76%, rgba(255,255,255,.2) 79%, transparent 84%),
+    repeating-linear-gradient(90deg, rgba(255,255,255,.3) 0 1px, transparent 1px 5px) top / 100% 7px no-repeat,
+    repeating-linear-gradient(90deg, rgba(255,255,255,.26) 0 1px, transparent 1px 5px) bottom / 100% 7px no-repeat;
+}
+
+/* the note and arrivals editors (vcr.js; only where the GitHub token is saved) */
+.vcr-note { width: 100%; box-sizing: border-box; min-height: 74px; resize: vertical; background: #0a0a0b; color: var(--paper); border: 1px solid #333; border-radius: 3px; padding: 8px 10px; font: inherit; line-height: 1.4; }
+.vcr-note:focus { outline: 1px solid var(--gold); border-color: var(--gold); }
+.vcr-card .vcr-note { margin-top: 8px; }
+.vcr-pick { display: flex; width: 100%; gap: 12px; align-items: center; text-align: left; background: #0a0a0b; color: inherit; border: 1px solid #262628; border-radius: 4px; padding: 8px 10px; margin-top: 8px; font: inherit; cursor: pointer; }
+.vcr-pick:hover, .vcr-pick:focus-visible { border-color: var(--gold); outline: none; }
+.vcr-pick img { width: 40px; border-radius: 2px; }

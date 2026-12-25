@@ -35,7 +35,10 @@
   // The Whole Store (/viewings/all/): every tape from every shelf on one giant case, with divider cards between groups.
   // It has no data file of its own: it is built from all of them (so the VCR and Re-mark spine stay off there).
   const ALL = 'all';
-  const NAV = [...YEARS, ALL]; // the arrows' order: 1930s ... 2010s, 2016 ... 2026, then the Whole Store
+  // New Arrivals (/viewings/new/): films waiting to be watched (some seen long ago but never rated), still in the shrink-wrap. Not in SHELVES or YEARS, so its tapes are
+  // never counted, searched or picked by Surprise me elsewhere. A film leaves it by itself once it is on any other shelf.
+  const NEW = 'new', NEW_FILE = 'new-arrivals.json';
+  const NAV = [...YEARS, ALL, NEW]; // the arrows' order: 1930s ... 2010s, 2016 ... 2026, the Whole Store, then New Arrivals
   // Each shelf has its own address, a folder with a copy of index.html carrying that shelf's link preview
   // (made by make-pages.py): /viewings/2025/, /viewings/1990s/, /viewings/all/, /viewings/search/?q=disney.
   // The newest year is the bare /viewings/. Old ?shelf= links still work and are rewritten to the folder form.
@@ -44,10 +47,11 @@
   const SEARCH = 'search';
   const PARAMS = new URLSearchParams(location.search);
   const SEG = decodeURIComponent((location.pathname.startsWith(ROOT) ? location.pathname.slice(ROOT.length) : '').split('/')[0]);
-  const shelfKey = (p) => { if (p === ALL || p === SEARCH) return ALL; const k = VAULT.includes(p) ? p : Number(p); return SHELVES[k] ? k : null; };
+  const shelfKey = (p) => { if (p === ALL || p === SEARCH) return ALL; if (p === NEW) return NEW; const k = VAULT.includes(p) ? p : Number(p); return SHELVES[k] ? k : null; };
   const SHELF = shelfKey(SEG) ?? shelfKey(PARAMS.get('shelf') || '') ?? NEWEST;
   const IN_VAULT = VAULT.includes(SHELF);
   const IN_ALL = SHELF === ALL;
+  const IN_NEW = SHELF === NEW;
   // A search shelf (/search/?q=disney): the Whole Store cut down to one search's results, titled with the search.
   const SEARCH_Q = IN_ALL ? (PARAMS.get('q') || '').trim() : '';
   const IN_SEARCH = !!SEARCH_Q;
@@ -64,8 +68,8 @@
     const qs = q.toString();
     history.replaceState(null, '', want + (qs ? '?' + qs : '') + location.hash);
   })();
-  const DATA_FILE = IN_ALL ? null : SHELVES[SHELF];
-  const shelfName = (k) => (k === ALL ? 'All' : VAULT.includes(k) ? `Vault ${k}` : String(k));
+  const DATA_FILE = IN_ALL || IN_NEW ? null : SHELVES[SHELF];
+  const shelfName = (k) => (k === ALL ? 'All' : k === NEW ? 'New' : VAULT.includes(k) ? `Vault ${k}` : String(k));
   // The address of another shelf (keeping the sort where it means the same there), optionally with a tape pulled out.
   function shelfLink(y, tape) {
     const q = new URLSearchParams(location.search);
@@ -77,7 +81,7 @@
     // The Whole Store takes every sort; leaving it keeps the sort unless the Vault has no such sort.
     const sort = q.get('sort') || '';
     const keep = y === ALL || (IN_ALL ? !(VAULT.includes(y) && sort.startsWith('watched')) : VAULT.includes(y) === IN_VAULT);
-    if (!keep) q.delete('sort');
+    if (!keep || IN_NEW || y === NEW) q.delete('sort'); // New Arrivals has sorts of its own
     if (tape) q.set('tape', tape);
     const qs = q.toString();
     return shelfPath(y) + (qs ? '?' + qs : '');
@@ -95,6 +99,14 @@
         plate.append(v2, v1);
       } else plate.innerHTML = '<span class="v2">The Whole</span><span class="v1">Store</span>';
       h1.prepend(plate); h1.classList.add('vault');
+    } else if (img && IN_NEW) {
+      img.remove();
+      const plate = document.createElement('span'); plate.className = 'vault-plate all-plate new-plate'; plate.setAttribute('aria-hidden', 'true');
+      plate.innerHTML = '<span class="v2">New</span><span class="v1">Arrivals</span>';
+      h1.prepend(plate); h1.classList.add('vault');
+      const note = document.createElement('p'); note.className = 'vault-note new-note';
+      note.textContent = 'Films waiting to be watched, still in the shrink-wrap. Once I rate one, it moves to that year\u2019s shelf.';
+      h1.closest('.ticket-row').after(note);
     } else if (img && IN_VAULT) { // no ticket for the Vault: a plate in the shelf's lettering instead
       img.remove();
       const plate = document.createElement('span'); plate.className = 'vault-plate'; plate.setAttribute('aria-hidden', 'true');
@@ -109,8 +121,8 @@
         + 'The dates are lost to time, so these tapes are shelved by the decade they came out.</span>';
       h1.closest('.ticket-row').after(note);
     } else if (img && SHELF !== NEWEST) { img.src = `watched-${SHELF}.png`; img.alt = `Watched ${SHELF}`; }
-    $('year').textContent = IN_SEARCH ? `search: ${SEARCH_Q}` : IN_ALL ? 'the whole store' : IN_VAULT ? `the Vault, ${SHELF}` : SHELF;
-    if (SHELF !== NEWEST) document.title = IN_SEARCH ? `Viewings: “${SEARCH_Q}”` : IN_ALL ? 'Viewings: the whole store' : IN_VAULT ? `Viewings: the Vault, ${SHELF}` : `Viewings ${SHELF}`;
+    $('year').textContent = IN_NEW ? 'new arrivals' : IN_SEARCH ? `search: ${SEARCH_Q}` : IN_ALL ? 'the whole store' : IN_VAULT ? `the Vault, ${SHELF}` : SHELF;
+    if (SHELF !== NEWEST) document.title = IN_NEW ? 'Viewings: new arrivals' : IN_SEARCH ? `Viewings: “${SEARCH_Q}”` : IN_ALL ? 'Viewings: the whole store' : IN_VAULT ? `Viewings: the Vault, ${SHELF}` : `Viewings ${SHELF}`;
     // arrows either side of the ticket: older shelf on the left, newer on the right
     const link = shelfLink;
     const i = NAV.indexOf(SHELF);
@@ -120,7 +132,7 @@
       if (y == null) { a.hidden = true; return; }
       a.href = link(y);
       a.querySelector('.yr').textContent = shelfName(y);
-      a.setAttribute('aria-label', y === ALL ? 'The whole store: every tape' : `${shelfName(y)} shelf`);
+      a.setAttribute('aria-label', y === ALL ? 'The whole store: every tape' : y === NEW ? 'New arrivals: films waiting to be watched' : `${shelfName(y)} shelf`);
       a.hidden = false;
     });
   })();
@@ -129,7 +141,7 @@
   let current = -1;
   let order = [];      // indices into films, in shelf order, after sorting and the genre filter
   // The Vault and the Whole Store open by release year, oldest first (a walk from the 1930s to now).
-  const VIEW_DEFAULT = IN_VAULT || IN_ALL ? { sort: 'year', dir: 1 } : { sort: 'watched', dir: 1 };
+  const VIEW_DEFAULT = IN_NEW ? { sort: 'aisle', dir: 1 } : IN_VAULT || IN_ALL ? { sort: 'year', dir: 1 } : { sort: 'watched', dir: 1 };
   const view = { ...VIEW_DEFAULT, genres: new Set() };
 
   const hash = (s) => { let h = 2166136261; for (const c of s) { h ^= c.charCodeAt(0); h = Math.imul(h, 16777619); } return h >>> 0; };
@@ -173,8 +185,10 @@
     const img = new Image();
     img.onload = () => resolve(img);
     img.onerror = () => resolve(null);
+    if (/^https:/.test(src)) img.crossOrigin = 'anonymous'; // so its colours can be read
     img.src = src;
   });
+  const tmdbSize = (src, size) => String(src || '').replace(/(image\.tmdb\.org\/t\/p\/)\w+/, `$1${size}`);
 
   const clamp = (v, a, b) => Math.max(a, Math.min(b, v));
   const smooth = (a, b, v) => { const t = clamp((v - a) / (b - a), 0, 1); return t * t * (3 - 2 * t); };
@@ -340,6 +354,7 @@
     return { cv, rgb, lighter };
   }
 
+  let measure = null;
   async function prepare(f, drawn) {
     // A designed spine picture (posters/<name>-spine-b.jpg, made by spinegen/) is used when there is one;
     // films without one (new arrivals) keep the drawn spine below. A designed tape needs only its spine
@@ -347,7 +362,7 @@
     // drawn=true (the Re-mark spine preview) always builds the drawn spine.
     f._spine = null;
     let si = null;
-    if (f.poster) {
+    if (f.poster && !IN_NEW) {
       const sp = f.poster.replace(/\.[a-z]+$/i, '-spine-b.jpg');
       // posters/spines.json (written by spinegen) gives every designed picture's size, so the tape can be
       // sized and shelved without downloading it; the picture itself loads when it scrolls near (lazySpine).
@@ -369,9 +384,15 @@
       f._c = '#222'; f._t = '#efe6d2';
       return;
     }
-    const img = await loadImg(f.poster);
+    // New arrivals use TMDB's own copy of the poster until they are watched: a thumbnail is plenty for picking colours.
+    const img = await loadImg(IN_NEW ? tmdbSize(f.poster, 'w154') : f.poster);
     const pal = posterPalette(img);
     f._font = pickFont(f);
+    if (IN_NEW) { // measure the title in its own font, so it fits between the director's credit and the VHS mark
+      try { await document.fonts.load(`100px '${f._font}'`); } catch { /* measured in the fallback */ }
+      const c = measure || (measure = document.createElement('canvas').getContext('2d'));
+      c.font = `100px '${f._font}', serif`; f._em = c.measureText(f.title.toUpperCase()).width / 100 + f.title.length * .03;
+    }
     const rt = f.runtime || (90 + hash(f.title) % 60);
     f._w = Math.round(Math.min(52, Math.max(42, 40 + (rt - 90) * 0.12)));
     // Wear: nearly every tape has some (about 1 in 25 is pristine), from a light scuff to badly battered.
@@ -381,7 +402,8 @@
     f._dmg = [];
     if ((r >> 11) % 6 === 0) f._dmg.push('sticker');
     if ((r >> 14) % 5 === 0) f._dmg.push('fade');
-    f._sev = r % 25 === 0 ? 0 : 0.12 + 0.88 * Math.pow(((r >> 9) % 1000) / 1000, 1.6);
+    if (IN_NEW) f._dmg = []; // never rented: no wear, stickers or fading
+    f._sev = IN_NEW || r % 25 === 0 ? 0 : 0.12 + 0.88 * Math.pow(((r >> 9) % 1000) / 1000, 1.6);
     const tbs = Array.isArray(f.titleBox) ? f.titleBox : [];
     f._top = f.logo && (r >>> 10) % 2 === 0 ? 'logo' // about half the tapes show their studio, as on a real shelf
       : img && tbs.length && f.title.length <= 14 && (r >>> 3) % 3 === 0 ? 'panel'
@@ -404,7 +426,7 @@
       if (li) f._logoCrop = f._logoCrop || logoCrop(li, [0, 0, 1, 1]);
     }
     if (f._top !== 'sticker') f._dmg = f._dmg.filter((d) => d !== 'sticker');
-    f._lab = (r >>> 17) % 13 === 0 ? 'lib' : (r >>> 20) % 17 === 0 ? 'rewind' : '';
+    f._lab = IN_NEW ? '' : (r >>> 17) % 13 === 0 ? 'lib' : (r >>> 20) % 17 === 0 ? 'rewind' : '';
     f._photo = f._top === 'panel' ? photoCrop(f, img) : null;
     f._art = null;
     let rgb = null;
@@ -707,11 +729,12 @@
 
   function spineEl(f, i) {
     const b = document.createElement('button');
-    b.className = 'spine ' + f._dmg.map((d) => 'dmg-' + d).join(' ');
+    b.className = 'spine ' + (IN_NEW ? 'wrapped ' : '') + f._dmg.map((d) => 'dmg-' + d).join(' ');
     b.type = 'button';
     b.setAttribute('aria-label', `${f.title} (${f.year})`);
     const top = logoZone(f);
-    const fs = Math.max(11, Math.min(f._w * 0.55, (f._h - top - BOTTOM_ZONE - 8) / (f.title.length * 0.6)));
+    const long = IN_NEW && f.title.length > 22; // a long title runs on two lines
+    const fs = Math.max(long ? 9 : 11, Math.min(f._w * (long ? 0.36 : 0.55), (f._h - top - BOTTOM_ZONE - 8) / (f._em ? f._em * (long ? .62 : 1.03) : f.title.length * 0.6)));
     const r = f._r;
     b.style.cssText = `--w:${f._w}px;--h:${f._h}px;--c:${f._c};--t:${f._t};--f:'${f._font}';--fs:${fs.toFixed(1)}px;--top:${top}px;--bot:${BOTTOM_ZONE}px;`
       + `--cy:${15 + r % 70}%;--cx:${20 + (r >> 4) % 60}%;--flip:${(r >> 9) % 2 ? 1 : -1};--cut:${5 + r % 6}px`;
@@ -739,7 +762,7 @@
       b.append(f._art.cv.cloneNode(false));
       b.lastChild.getContext('2d').drawImage(f._art.cv, 0, 0);
     } else {
-      const title = document.createElement('span'); title.className = 'title'; title.textContent = f.title;
+      const title = document.createElement('span'); title.className = 'title' + (long ? ' two' : ''); title.textContent = f.title;
       b.append(title);
     }
     if (f._photo) {
@@ -805,7 +828,7 @@
     const avail = shelves.clientWidth - parseFloat(cs.paddingLeft) - parseFloat(cs.paddingRight) - 2 * gap;
     // On the Whole Store a divider card goes in front of each group (decade, star rating, year watched...).
     // Items are film indices, or divider objects. A card never ends a row on its own: it moves down with its first tape.
-    const items = [], groups = IN_ALL ? groupsOf(order) : null;
+    const items = [], groups = IN_ALL || IN_NEW ? groupsOf(order) : null;
     order.forEach((i, n) => { if (groups && groups.starts.has(n)) items.push(groups.starts.get(n)); items.push(i); });
     const wOf = (it) => (typeof it === 'number' ? films[it]._w : DIVIDER_W);
     let row = [], used = 0, rows = [];
@@ -832,6 +855,12 @@
   const DIVIDER_W = 40;
   function groupKey(f) {
     switch (view.sort) {
+      case 'aisle': return { k: f.aisle, big: AISLES[f.aisle] || 'More', small: '' };
+      case 'length': {
+        const m = f.runtime || 0;
+        return !m ? { k: 9, big: 'Unknown', small: 'Running time' } : m < 100 ? { k: 0, big: 'Under 1h40', small: 'Running time' }
+          : m < 120 ? { k: 1, big: 'Under 2h', small: 'Running time' } : m < 150 ? { k: 2, big: 'Over 2h', small: 'Running time' } : { k: 3, big: 'Over 2h30', small: 'Running time' };
+      }
       case 'year': { const d = Math.floor((f.year || 0) / 10) * 10; return { k: d, big: `${d}s`, small: 'Released in the' }; }
       case 'rating': {
         const r = Math.floor(r10(f));
@@ -872,7 +901,7 @@
   }
 
   /* ---------- sorting and the genre filter ---------- */
-  const SORT_DEFAULT_DIR = { watched: 1, rating: -1, imdb: -1, year: -1, gap: -1 }; // oldest viewing first; best and newest first
+  const SORT_DEFAULT_DIR = { watched: 1, rating: -1, imdb: -1, year: -1, gap: -1, aisle: 1, length: 1 }; // oldest viewing first; best and newest first
   const r10 = (f) => (f.rating10 != null ? f.rating10 : (f.rating || 0) * 2);
   const gapOf = (f) => r10(f) - f.imdbRating; // you vs IMDb: above 0, you liked it more than IMDb's voters did
   // On the Whole Store, Vault tapes (no real viewing date) come before everything watched since 2016.
@@ -880,6 +909,8 @@
   const byWatched = (a, b) => wkey(a).localeCompare(wkey(b));
   const SORTS = {
     watched: byWatched,
+    aisle: (a, b) => (a.aisle ?? 99) - (b.aisle ?? 99), // New Arrivals: its sections, each in its own order
+    length: (a, b) => (a.runtime || 9999) - (b.runtime || 9999),
     rating: (a, b) => r10(a) - r10(b),
     // films without an IMDb score (new arrivals until it's filled in) go to the end either way
     imdb: (a, b) => (a.imdbRating == null) - (b.imdbRating == null) || view.dir * ((a.imdbRating || 0) - (b.imdbRating || 0)),
@@ -913,7 +944,7 @@
 
   function loadView() {
     const q = new URLSearchParams(location.search);
-    const m = /^(watched|rating|imdb|year|gap)(-rev)?$/.exec(q.get('sort') || '');
+    const m = (IN_NEW ? /^(aisle|length|year)(-rev)?$/ : /^(watched|rating|imdb|year|gap)(-rev)?$/).exec(q.get('sort') || '');
     if (m && !(IN_VAULT && m[1] === 'watched')) { view.sort = m[1]; view.dir = SORT_DEFAULT_DIR[m[1]] * (m[2] ? -1 : 1); }
     (q.get('genre') || '').split(',').filter(Boolean).forEach((g) => view.genres.add(g));
   }
@@ -930,13 +961,20 @@
   const controls = $('controls'), genreBtn = $('genre-btn'), genreList = $('genre-list');
   // Vault tapes have no viewing date (their dates are when they were rated in bulk), so no "Date watched" sort there
   if (IN_VAULT) controls.querySelector('[data-sort="watched"]').remove();
+  if (IN_NEW) { // nothing here has a rating or a viewing date
+    controls.querySelectorAll('[data-sort]').forEach((b) => { if (b.dataset.sort !== 'year') b.remove(); });
+    const yr = controls.querySelector('[data-sort="year"]');
+    [['aisle', 'Aisle', 'before'], ['length', 'Length', 'after']].forEach(([k, t, where]) => {
+      const b = document.createElement('button'); b.type = 'button'; b.dataset.sort = k; b.textContent = t; yr[where](b);
+    });
+  }
 
   function renderControls() {
     controls.querySelectorAll('[data-sort]').forEach((b) => {
       const on = b.dataset.sort === view.sort;
       b.classList.toggle('on', on);
       b.setAttribute('aria-pressed', on);
-      const arrow = view.sort === 'watched' ? (view.dir > 0 ? '\u2191' : '\u2193') : (view.dir < 0 ? '\u2193' : '\u2191');
+      const arrow = ['watched', 'aisle', 'length'].includes(view.sort) ? (view.dir > 0 ? '\u2191' : '\u2193') : (view.dir < 0 ? '\u2193' : '\u2191');
       b.dataset.arrow = on ? arrow : '';
       b.title = on ? 'Click again to reverse' : '';
     });
@@ -1019,13 +1057,18 @@
     t.textContent = f.title; t.style.setProperty('--f', `'${f._font}'`);
     const facts = [f.year, f.runtime ? `${f.runtime} min` : null, f.director ? `dir. ${f.director}` : null].filter(Boolean);
     $('v-facts').textContent = facts.join(' · ');
-    $('v-rating').innerHTML = stars(f);
+    $('v-rating').innerHTML = IN_NEW ? '' : stars(f);
+    cover.classList.toggle('wrapped', IN_NEW);
     const g = f.imdbRating != null ? Math.round(gapOf(f) * 10) / 10 : null;
     $('v-imdb').textContent = f.imdbRating != null ? `IMDb ${f.imdbRating.toFixed(1)}${g ? ` \u00b7 you ${g > 0 ? '+' : ''}${g.toFixed(1)}` : ' \u00b7 you agree'}` : '';
     // Vault dates are when the film was rated in bulk, not watched (see the Vault note in the header)
-    $('v-watched').textContent = IN_VAULT || f._vault ? 'Watched before 2016' : `Watched ${fmtDate(f.watched)}${f.rewatch ? ' (rewatch)' : ''}`;
+    $('v-watched').textContent = IN_NEW ? 'Waiting to be watched' : IN_VAULT || f._vault ? 'Watched before 2016' : `Watched ${fmtDate(f.watched)}${f.rewatch ? ' (rewatch)' : ''}`;
     $('v-genres').innerHTML = (f.genres || []).map((g) => `<span>${g}</span>`).join('');
-    $('v-note').textContent = f.note || '';
+    // The note: "Some things I remember" (a scene, a line, an actor...), or on a new arrival why it was recommended.
+    const note = IN_NEW ? f.why : f.note;
+    $('v-note').hidden = !note;
+    $('v-note-h').textContent = IN_NEW ? 'Why it\u2019s here' : 'Some things I remember';
+    $('v-note-t').textContent = note || '';
     $('v-play').hidden = !f.trailer;
   }
 
@@ -1236,7 +1279,7 @@
   // Every tape in the store, loaded the first time the directory opens (all the shelf files: about 1MB, cached after).
   const norm = (s) => String(s || '').normalize('NFD').replace(/[̀-ͯ]/g, '').toLowerCase()
     .replace(/&/g, ' and ').replace(/['’.]/g, '').replace(/[^a-z0-9]+/g, ' ').trim();
-  let storeP = null, stock = null;
+  let storeP = null, stock = null, AISLES = [];
   // The studio is searchable too, so "disney" finds every Disney film. Pixar counts as Disney, and so do
   // Disney releases whose TMDB studio is someone else's (James and the Giant Peach: Allied Filmmakers).
   const DISNEY_TOO = new Set(['tt0116683']);
@@ -1331,6 +1374,9 @@
       + '<span class="nm">You vs IMDb</span>'
       + '<span class="n">Every tape by how far my rating is from IMDb\u2019s: my soft spots first</span>'
       + (vsHere ? '<span class="you">You are here</span>' : '') + '</a>';
+    $('aisle-all').innerHTML += `<a class="bay all vs${IN_NEW ? ' here' : ''}" href="${shelfPath(NEW)}"${IN_NEW ? ' aria-current="page"' : ''}>`
+      + '<span class="nm">New Arrivals</span><span class="n">Films waiting to be watched, still in the shrink-wrap</span>'
+      + (IN_NEW ? '<span class="you">You are here</span>' : '') + '</a>';
     $('aisle-vault').innerHTML = VAULT.map(tile).join('');
     $('aisle-years').innerHTML = YEARS.filter((k) => !VAULT.includes(k)).slice().reverse().map(tile).join('');
     $('store-total').textContent = stock ? `${stock.flat().length.toLocaleString('en-US')} tapes on ${YEARS.length} shelves` : '';
@@ -1387,6 +1433,11 @@
   }
 
   async function surprise() {
+    if (IN_NEW) { // something to watch tonight: one of the tapes on show (the genre filter counts)
+      const pick = order.filter((i) => i !== current), i = pick[Math.floor(Math.random() * pick.length)];
+      if (i != null) { closeStore(); pullOut(tapeId(films[i])); }
+      return;
+    }
     const all = (await loadStore()).flat().filter((e) => !(isHere(e.k, e.f) && current >= 0 && tapeId(e.f) === tapeId(films[current])));
     const e = all[Math.floor(Math.random() * all.length)];
     if (e) goTo(e.k, e.f);
@@ -1547,11 +1598,15 @@
     shelf: SHELF,        // the year on show, or the Vault's decade ('1990s')
     vault: IN_VAULT,
     all: IN_ALL,         // the Whole Store: built from every shelf file, so vcr.js changes nothing here
+    arrivals: IN_NEW,    // New Arrivals: films not seen yet (new-arrivals.json); vcr.js adds and removes them
+    arrivalsFile: NEW_FILE,
     shelfFiles: YEARS.map((k) => SHELVES[k]), // every shelf's data file (vcr.js syncs ratings across all of them)
     dataFile: DATA_FILE, // films.json for the newest year, films-<year>.json for older ones (vcr.js reads and commits this)
     get films() { return films; },
     get current() { return current >= 0 ? films[current] : null; },
     async preview(f) { await prepare(f, true); return spineEl(f, -1); },
+    drop(f) { const i = films.indexOf(f); if (i < 0) return; closeViewer(); films.splice(i, 1); applyView(); }, // New Arrivals: one taken off the list
+    note(f) { if (current >= 0 && films[current] === f) fill(current); }, // redraw the open tape after its note changes
     async refresh(f) { await prepare(f); computeOrder(); updateTally(); renderControls(); layout(); },
   };
 
@@ -1572,6 +1627,12 @@
         if (!films.length) { shelves.innerHTML = `<p style="text-align:center;opacity:.7">Nothing on the shelves for “${SEARCH_Q.replace(/[<&]/g, '')}”.</p>`; return; }
       }
       if (!films.length) { shelves.innerHTML = '<p style="text-align:center;opacity:.6">Couldn\'t load the shelves. Serve this folder over http (see README).</p>'; return; }
+    } else if (IN_NEW) {
+      try { data = await (await fetch(NEW_FILE, { cache: 'no-cache' })).json(); }
+      catch { shelves.innerHTML = '<p style="text-align:center;opacity:.6">Couldn\'t load the new arrivals.</p>'; return; }
+      AISLES = data.aisles || [];
+      const seen = new Set((await loadStore()).flat().map((e) => e.f.imdb)); // rated since: it has a shelf of its own now
+      films = (data.films || []).filter((f) => !f.imdb || !seen.has(f.imdb));
     } else {
       try { data = await (await fetch(DATA_FILE, { cache: 'no-cache' })).json(); }
       catch { shelves.innerHTML = `<p style="text-align:center;opacity:.6">Couldn't load ${DATA_FILE}. Serve this folder over http (see README).</p>`; return; }
@@ -1587,7 +1648,8 @@
     layout();
     controls.hidden = false;
     $('finder').hidden = false;
-    if (!IN_VAULT && !IN_ALL) {
+    if (IN_NEW) $('lucky-btn').title = 'Pick one for tonight';
+    if (!IN_VAULT && !IN_ALL && !IN_NEW) {
       $('receipt-btn').hidden = false;
       if (new URLSearchParams(location.search).has('receipt')) openReceipt();
     }
