@@ -38,9 +38,9 @@
   // The Whole Store (/viewings/all/): every tape from every shelf on one giant case, with divider cards between groups.
   // It has no data file of its own: it is built from all of them (so the VCR and Re-mark spine stay off there).
   const ALL = 'all';
-  // Recommendations (/viewings/recommendations/): films waiting to be watched (some seen long ago but never rated), still in the shrink-wrap. Not in SHELVES or YEARS, so its tapes are
+  // The Rec List (/viewings/rec-list/): films waiting to be watched (some seen long ago but never rated), still in the shrink-wrap. Not in SHELVES or YEARS, so its tapes are
   // never counted, searched or picked by Surprise me elsewhere. A film leaves it by itself once it is on any other shelf.
-  const NEW = 'recommendations', NEW_FILE = 'recommendations.json';
+  const NEW = 'rec-list', NEW_FILE = 'recommendations.json';
   const NAV = [...YEARS, ALL, NEW]; // the arrows' order: 1930s ... 2010s, 2016 ... 2026, the Whole Store, then the Recommendations
   // Each shelf has its own address, a folder with a copy of index.html carrying that shelf's link preview
   // (made by make-pages.py): /viewings/2025/, /viewings/1990s/, /viewings/all/, /viewings/search/?q=disney.
@@ -72,7 +72,7 @@
     history.replaceState(null, '', want + (qs ? '?' + qs : '') + location.hash);
   })();
   const DATA_FILE = IN_ALL || IN_NEW ? null : SHELVES[SHELF];
-  const shelfName = (k) => (k === ALL ? 'All' : k === NEW ? 'Picks' : VAULT.includes(k) ? `Vault ${k}` : String(k));
+  const shelfName = (k) => (k === ALL ? 'All' : k === NEW ? 'Recs' : VAULT.includes(k) ? `Vault ${k}` : String(k));
   // The address of another shelf (keeping the sort where it means the same there), optionally with a tape pulled out.
   function shelfLink(y, tape) {
     const q = new URLSearchParams(location.search);
@@ -105,7 +105,7 @@
     } else if (img && IN_NEW) {
       img.remove();
       const plate = document.createElement('span'); plate.className = 'vault-plate all-plate new-plate'; plate.setAttribute('aria-hidden', 'true');
-      plate.innerHTML = '<span class="v2">Films I should see</span><span class="v1">Recommendations</span>';
+      plate.innerHTML = '<span class="v1">The Rec List</span>';
       h1.prepend(plate); h1.classList.add('vault');
       const note = document.createElement('p'); note.className = 'vault-note new-note';
       note.textContent = 'Films waiting to be watched, still in the shrink-wrap. Once I rate one, it moves to that year\u2019s shelf.';
@@ -124,8 +124,8 @@
         + 'The dates are lost to time, so these tapes are shelved by the decade they came out.</span>';
       h1.closest('.ticket-row').after(note);
     } else if (img && !img.src.endsWith(`watched-${SHELF}.png`)) { img.src = `watched-${SHELF}.png`; img.alt = `Watched ${SHELF}`; }
-    $('year').textContent = IN_NEW ? 'recommendations' : IN_SEARCH ? `search: ${SEARCH_Q}` : IN_ALL ? 'the whole store' : IN_VAULT ? `the Vault, ${SHELF}` : SHELF;
-    if (SHELF !== NEWEST) document.title = IN_NEW ? 'Viewings: recommendations' : IN_SEARCH ? `Viewings: “${SEARCH_Q}”` : IN_ALL ? 'Viewings: the whole store' : IN_VAULT ? `Viewings: the Vault, ${SHELF}` : `Viewings ${SHELF}`;
+    $('year').textContent = IN_NEW ? 'the rec list' : IN_SEARCH ? `search: ${SEARCH_Q}` : IN_ALL ? 'the whole store' : IN_VAULT ? `the Vault, ${SHELF}` : SHELF;
+    if (SHELF !== NEWEST) document.title = IN_NEW ? 'Viewings: the rec list' : IN_SEARCH ? `Viewings: “${SEARCH_Q}”` : IN_ALL ? 'Viewings: the whole store' : IN_VAULT ? `Viewings: the Vault, ${SHELF}` : `Viewings ${SHELF}`;
     // arrows either side of the ticket: older shelf on the left, newer on the right
     const link = shelfLink;
     const i = NAV.indexOf(SHELF);
@@ -135,7 +135,7 @@
       if (y == null) { a.hidden = true; return; }
       a.href = link(y);
       a.querySelector('.yr').textContent = shelfName(y);
-      a.setAttribute('aria-label', y === ALL ? 'The whole store: every tape' : y === NEW ? 'Recommendations: films waiting to be watched' : `${shelfName(y)} shelf`);
+      a.setAttribute('aria-label', y === ALL ? 'The whole store: every tape' : y === NEW ? 'The rec list: films waiting to be watched' : `${shelfName(y)} shelf`);
       a.hidden = false;
     });
   })();
@@ -1378,7 +1378,7 @@
       + '<span class="n">Every tape by how far my rating is from IMDb\u2019s: my soft spots first</span>'
       + (vsHere ? '<span class="you">You are here</span>' : '') + '</a>';
     $('aisle-all').innerHTML += `<a class="bay all vs${IN_NEW ? ' here' : ''}" href="${shelfPath(NEW)}"${IN_NEW ? ' aria-current="page"' : ''}>`
-      + '<span class="nm">Recommendations</span><span class="n">Films waiting to be watched, still in the shrink-wrap</span>'
+      + '<span class="nm">The Rec List</span><span class="n">Films waiting to be watched, still in the shrink-wrap</span>'
       + (IN_NEW ? '<span class="you">You are here</span>' : '') + '</a>';
     $('aisle-vault').innerHTML = VAULT.map(tile).join('');
     $('aisle-years').innerHTML = YEARS.filter((k) => !VAULT.includes(k)).slice().reverse().map(tile).join('');
@@ -1632,7 +1632,7 @@
       if (!films.length) { shelves.innerHTML = '<p style="text-align:center;opacity:.6">Couldn\'t load the shelves. Serve this folder over http (see README).</p>'; return; }
     } else if (IN_NEW) {
       try { data = await (await fetch(NEW_FILE, { cache: 'no-cache' })).json(); }
-      catch { shelves.innerHTML = '<p style="text-align:center;opacity:.6">Couldn\'t load the recommendations.</p>'; return; }
+      catch { shelves.innerHTML = '<p style="text-align:center;opacity:.6">Couldn\'t load the rec list.</p>'; return; }
       AISLES = data.aisles || [];
       const seen = new Set((await loadStore()).flat().map((e) => e.f.imdb)); // rated since: it has a shelf of its own now
       films = (data.films || []).filter((f) => !f.imdb || !seen.has(f.imdb));

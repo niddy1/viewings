@@ -101,7 +101,7 @@ def pages():
             pages[k] = (f'Viewings {k}', f'The {plural(counts[k])} I watched in {k}, shelved as VHS tapes.' if counts[k] else f'The films I watch in {k}, shelved as VHS tapes.')
     pages['all'] = ('Viewings: the whole store', f'Every tape on every shelf: {plural(total)}, shelved as VHS tapes.')
     n = len(read_json('recommendations.json')['films'])
-    pages['recommendations'] = ('Viewings: recommendations', f"{plural(n)} waiting to be watched, still in the shrink-wrap.")
+    pages['rec-list'] = ('Viewings: the rec list', f"{plural(n)} waiting to be watched, still in the shrink-wrap.")
     pages['search'] = ('Viewings: search the store', f'A shelf of search results from {plural(total)}, shelved as VHS tapes.')
 
     index = open(os.path.join(ROOT, 'index.html'), encoding='utf-8').read()
@@ -128,7 +128,7 @@ def cards(only=None):
     with sync_playwright() as p:
         b = p.chromium.launch(executable_path='/usr/bin/google-chrome')
         pg = b.new_page(viewport={'width': 1400, 'height': 900}, device_scale_factor=2)
-        for k, _ in shelves() + [('all', None), ('recommendations', None), ('search', None)]:
+        for k, _ in shelves() + [('all', None), ('rec-list', None), ('search', None)]:
             if only and k not in only:
                 continue
             url = f'http://127.0.0.1:8765/{k}/' + ('?q=the%20store' if k == 'search' else '')
@@ -157,5 +157,5 @@ def cards(only=None):
 if __name__ == '__main__':
     if '--cards' in sys.argv:
         pages()  # the folders must exist to render them
-        cards([a for a in sys.argv[1:] if not a.startswith('-')])  # --cards recommendations: just that one
+        cards([a for a in sys.argv[1:] if not a.startswith('-')])  # --cards rec-list: just that one
     pages()

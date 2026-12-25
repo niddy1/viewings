@@ -124,7 +124,7 @@
   // The shelf on show (?shelf=2025) has its own data file; app.js says which.
   // The Whole Store (?shelf=all) is built from every shelf file and has none of its own: never read or commit there.
   const DATA = () => {
-    if (window.viewings && window.viewings.arrivals) throw new Error('Recommendations holds films not seen yet, so nothing is rated or re-marked here. Open a year shelf.');
+    if (window.viewings && window.viewings.arrivals) throw new Error('The rec list holds films not seen yet, so nothing is rated or re-marked here. Open a year shelf.');
     if (window.viewings && window.viewings.all) throw new Error('The Whole Store is every shelf at once, so nothing is saved from here. Open a year shelf to add ratings, or the tape\u2019s own shelf to re-mark it.');
     return (window.viewings && window.viewings.dataFile) || 'films.json';
   };
@@ -603,7 +603,7 @@
           aisle, why: why.value.trim() || undefined,
         };
         data.films = [...(data.films || []), film];
-        await commitFiles(`Recommended: ${film.title}`, [{ path: file, content: JSON.stringify(data, null, 2) + '\n' }]);
+        await commitFiles(`Rec list: +${film.title}`, [{ path: file, content: JSON.stringify(data, null, 2) + '\n' }]);
         q.value = why.value = ''; say(`${film.title} is on the list. Live in about a minute.`, 'ok');
       } catch (e) { say(e.message, 'err'); }
     };
@@ -613,12 +613,12 @@
     return wrap;
   }
   async function dropArrival(film) {
-    if (!confirm(`Take ${film.title} off Recommendations?`)) return;
+    if (!confirm(`Take ${film.title} off the rec list?`)) return;
     dropBtn.disabled = true; dropBtn.textContent = 'Taking it off…';
     try {
       const data = await loadShelf(ARRIVALS());
       data.films = (data.films || []).filter((f) => filmKey(f) !== filmKey(film));
-      await commitFiles(`Recommendations: took off ${film.title}`, [{ path: ARRIVALS(), content: JSON.stringify(data, null, 2) + '\n' }]);
+      await commitFiles(`Rec list: took off ${film.title}`, [{ path: ARRIVALS(), content: JSON.stringify(data, null, 2) + '\n' }]);
       window.viewings.drop(film);
     } catch (e) { alert(e.message); }
     dropBtn.disabled = false; dropBtn.textContent = 'Take it off the list';

@@ -73,9 +73,9 @@ Click the ticket (or the Vault plate), **Find a tape**, or press `/` to open the
 
 Every shelf has its own address: `/viewings/2025/`, `/viewings/1990s/`, `/viewings/all/`, and `/viewings/search/?q=disney` for a search shelf (the bare `/viewings/` is the newest year). Every tape has its own link too: the address bar shows `?tape=<IMDb id>` while a tape is out (e.g. `/viewings/2000s/?tape=tt0181875`), so you can share one film. Old `?shelf=` links still work and are rewritten.
 
-## Recommendations
+## The Rec List
 
-`/viewings/recommendations/` is a shelf of films waiting to be watched, in shrink-wrap, from `recommendations.json`. Type `vcr` there to add one by title or IMDb link. Rate a film and record it from its year shelf, and it leaves this one.
+`/viewings/rec-list/` is a shelf of films waiting to be watched, in shrink-wrap, from `recommendations.json`. Type `vcr` there to add one by title or IMDb link. Rate a film and record it from its year shelf, and it leaves this one.
 
 ## Link previews
 
