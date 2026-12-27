@@ -762,7 +762,7 @@
      source: the director's other films, TMDB's suggestions for the director's tapes he liked best, and well-regarded films of the same kind, language and period are thrown in, everything
      already on a shelf or on the Rec List is taken out, and the rest is ranked by kinship with the tape, by how well it's
      thought of, and by how Ian has rated its director before. */
-  const DULL = /^(based on|woman director|black and white|aftercreditsstinger|duringcreditsstinger|sequel|remake|independent film)/i;
+  const DULL = /^(based on|woman director|black and white|aftercreditsstinger|duringcreditsstinger|sequel|remake|independent film|(romance|love|friendship|family|murder|death|comedy|drama|crime|thriller|suspense|amused|hilarious|intense|dramatic|romantic|playful|anxious|admiring)$|.*, (england|france|italy|japan|california|usa|united kingdom)$|new york city$)/i;
   const likeCache = new Map();
   async function filmsLike(f, all, recs) {
     const kind = f.tmdbKind || 'movie', tv = kind === 'tv', key = kind + f.tmdb;
@@ -781,11 +781,14 @@
     // The same director's other tapes, best liked first: TMDB's suggestions for those count too.
     const names = new Set(myDirs.values()), kinTapes = [...new Map(all.filter((x) => x.tmdb && x.tmdb !== f.tmdb && (x.tmdbKind || 'movie') === kind
       && String(x.director || '').split(/,\s*/).some((d) => names.has(d))).map((x) => [x.tmdb, x])).values()].sort((a, b) => r10Of(b) - r10Of(a)).slice(0, 4);
-    const [more, same, themed, kinLists, ...lives] = await Promise.all([
+    const near = { [`${by}.gte`]: `${year - 20}-01-01`, [`${by}.lte`]: `${year + 20}-12-31` };
+    const [more, same, themed, kinLists, acting, ...lives] = await Promise.all([
       quiet(tmdb(`/${kind}/${f.tmdb}/recommendations`, { page: 2 })),
       main ? quiet(tmdb(`/discover/${kind}`, { ...kin, with_genres: main })) : {},
-      strong.length ? quiet(tmdb(`/discover/${kind}`, { with_keywords: strong.join('|'), with_genres: main || null, 'vote_count.gte': 150, sort_by: 'vote_average.desc' })) : {},
+      strong.length ? quiet(tmdb(`/discover/${kind}`, { ...near, with_keywords: strong.join('|'), with_genres: main || null, 'vote_count.gte': 150, sort_by: 'vote_average.desc' })) : {},
       Promise.all(kinTapes.map((x) => quiet(tmdb(`/${kind}/${x.tmdb}/recommendations`)))),
+      // The two leads' other films from the same years.
+      Promise.all((tv || genres.has(99) || genres.has(16) ? [] : [...myCast.keys()].slice(0, 2)).map((id) => quiet(tmdb(`/person/${id}/movie_credits`)))),
       ...(tv ? [] : [...myDirs.keys()].slice(0, 2)).map((id) => quiet(tmdb(`/person/${id}/movie_credits`))),
     ]);
     const pool = new Map();
@@ -793,15 +796,18 @@
       if (have.has(kind + m.id) || !date(m) || date(m) > today || m.adult) return;
       const g = new Set(m.genre_ids || []);
       if (genres.has(99) !== g.has(99) || genres.has(16) !== g.has(16)) return; // documentaries go with documentaries, animation with animation
-      const n = m.vote_count || 0, good = (m.vote_average * n + 6.3 * 200) / (n + 200); // a high mark from few voters counts for less
+      const n = m.vote_count || 0, apart = Math.abs(Number(date(m).slice(0, 4)) - year);
+      // A high mark from few voters counts for less, and TMDB is generous to recent films, so those need more voters behind them.
+      const doubt = date(m) >= '2000' ? 1200 : 200, good = (m.vote_average * n + 6.3 * doubt) / (n + doubt);
       if (n < 25) return;
       const was = pool.get(m.id);
       if (was) { was.s += pts(i) * again; was.hits++; return; }
       const shared = [...g].filter((x) => genres.has(x)).length / (new Set([...g, ...genres]).size || 1);
-      pool.set(m.id, { m, good, hits: 1, s: pts(i) + (good - 6.5) * 2 + shared * 2 + (foreign && m.original_language === lang ? 1 : 0) + Math.max(0, 1 - Math.abs(Number(date(m).slice(0, 4)) - year) / 25) });
+      pool.set(m.id, { m, good, hits: 1, s: pts(i) + (good - 6.5) * 2 + shared * 2 + (foreign && m.original_language === lang ? 1 : 0) + Math.max(-3, 1 - apart / 20) });
     });
     const theirs = lives.flatMap((l) => (l.crew || []).filter((c) => c.job === 'Director'));
     put(theirs, () => 3);
+    acting.forEach((l) => put((l.cast || []).filter((m) => (m.order == null || m.order < 5) && Math.abs(Number(date(m).slice(0, 4)) - year) <= 12), () => 1, 1));
     put([...((me.recommendations || {}).results || []), ...(more.results || [])], (i) => 2 * (1 - i / 40));
     kinLists.forEach((l) => put(l.results, (i) => 1.8 * (1 - i / 40), 1));
     put(same.results, () => .5); put(themed.results, () => .5);
@@ -817,17 +823,18 @@
       const imdb = d.imdb_id || (d.external_ids || {}).imdb_id;
       if (!imdb || have.has(imdb) || (!tv && (d.runtime || 0) < 45 && (f.runtime || 90) > 45)) return null;
       const w = words(d), common = [...w].filter((k) => myWords.has(k)).length;
-      const dirs = directing(d), own = dirs.find((p) => myDirs.has(p.id)), star = cast(d).find((p) => myCast.has(p.id));
+      const dirs = directing(d), own = dirs.find((p) => myDirs.has(p.id)), stars = cast(d).filter((p) => myCast.has(p.id)), star = stars[0];
       const known = dirs.map((p) => ({ name: p.name, t: taste.get(p.name) })).filter((x) => x.t).sort((a, b) => b.t[0] - a.t[0])[0];
       const avg = known ? known.t[1] / known.t[0] : 0;
-      let s = c.s + Math.min(3, common ? 8 * common / Math.sqrt(w.size * myWords.size) : 0) + (star ? .7 : 0);
+      let s = c.s + (common > 1 ? Math.min(3, 8 * common / Math.sqrt(Math.max(8, w.size) * Math.max(8, myWords.size))) : common * .6) // one word in common proves little
+        + Math.min(3, stars.length * 1.2);
       if (known) s += (avg - 7.2) * 1.2 * known.t[0] / (known.t[0] + 1.5);
-      if (!own && !star && !common && c.hits < 2) s -= 2.5; // no visible kinship
+      if (!own && !star && common < 2 && c.hits < 2) s -= 2.5; // no visible kinship
       if (c.good < 6.3 && !own) s -= 2;
       const tally = known && (known.t[0] > 1 ? `${known.t[0]} on your shelves, averaging ${Math.round(avg * 10) / 10}` : `the one on your shelves got ${avg}`);
       const why = own ? `Also by ${own.name}${tally ? `: ${tally}` : ''}.`
         : known && avg >= 7.5 ? `From ${known.name}: ${tally}.`
-        : star ? `${star.name} again.`
+        : star ? `${stars.slice(0, 2).map((p) => p.name).join(' and ')} again.`
         : `${(d.genres || []).slice(0, 2).map((g) => g.name).join(' and ') || 'Close kin'}. ${d.vote_average.toFixed(1)} on TMDB.`;
       const title = d.title || d.name, y = Number(date(d).slice(0, 4));
       return {
