@@ -808,7 +808,8 @@
     const theirs = lives.flatMap((l) => (l.crew || []).filter((c) => c.job === 'Director'));
     put(theirs, () => 3);
     acting.forEach((l) => put((l.cast || []).filter((m) => (m.order == null || m.order < 5) && Math.abs(Number(date(m).slice(0, 4)) - year) <= 12), () => 1, 1));
-    put([...((me.recommendations || {}).results || []), ...(more.results || [])], (i) => 2 * (1 - i / 40));
+    // Each film once: being named twice counts as kinship, and TMDB repeating itself is not a second opinion.
+    put([...new Map([...((me.recommendations || {}).results || []), ...(more.results || [])].map((m) => [m.id, m])).values()], (i) => 2 * (1 - i / 40));
     kinLists.forEach((l) => put(l.results, (i) => 1.8 * (1 - i / 40), 1));
     put(same.results, () => .5); put(themed.results, () => .5);
     // The likeliest get a closer look: who made them, who's in them, and what they're about.
