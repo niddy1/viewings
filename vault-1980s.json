@@ -770,7 +770,9 @@
       "imdb": "tt0088847",
       "poster": "posters/the-breakfast-club-1985.jpg",
       "trailer": "c7VUZ29Ezcc",
-      "handDated": true
+      "handDated": true,
+      "imdbRating": 7.8,
+      "imdbVotes": 480682
     },
     {
       "title": "Aliens",

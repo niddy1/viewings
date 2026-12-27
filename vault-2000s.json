@@ -7356,7 +7356,9 @@
       "imdb": "tt1111422",
       "poster": "posters/the-taking-of-pelham-1-2-3-2009.jpg",
       "trailer": "6-8DF96kLtQ",
-      "handDated": true
+      "handDated": true,
+      "imdbRating": 6.4,
+      "imdbVotes": 220230
     }
   ]
 }
