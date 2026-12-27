@@ -1,0 +1,35 @@
+# After an upload from the VCR (or a new title logo), wakes Claude to draw the spines. See spinegen/AUTO.md.
+# It asks only when this push brought something new, so notes and rating changes cost nothing. If a run ever fails,
+# press "Run workflow" on this page: that asks for everything still outstanding.
+# Needs two repository secrets, CLAUDE_FIRE_URL and CLAUDE_FIRE_TOKEN; without them it does nothing.
+name: Draw new spines
+on:
+  push:
+    branches: [main]
+    paths: ['films*.json', 'vault-*.json', 'recommendations.json', 'logos/**']
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  ask:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - env:
+          BEFORE: ${{ github.event.before }}
+          URL: ${{ secrets.CLAUDE_FIRE_URL }}
+          TOKEN: ${{ secrets.CLAUDE_FIRE_TOKEN }}
+        run: |
+          if [ -n "$BEFORE" ] && git fetch -q --depth=1 origin "$BEFORE"; then
+            WANT=$(python3 spinegen/needs.py --since "$BEFORE")
+          else
+            WANT=$(python3 spinegen/needs.py)
+          fi
+          if [ -z "$WANT" ]; then echo "Nothing new to draw."; exit 0; fi
+          echo "$WANT"
+          if [ -z "$URL" ] || [ -z "$TOKEN" ]; then echo "::notice::Spines are wanted, but the Claude secrets are not set up yet."; exit 0; fi
+          python3 -c 'import json,sys; print(json.dumps({"text": sys.argv[1]}))' "$WANT" |
+            curl -sS --fail-with-body -X POST "$URL" \
+              -H "Authorization: Bearer $TOKEN" \
+              -H "anthropic-version: 2023-06-01" \
+              -H "Content-Type: application/json" -d @-
