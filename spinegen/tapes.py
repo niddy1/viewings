@@ -5669,6 +5669,22 @@ std('fast-times-at-ridgemont-high-1982', ('grad', [(0, (255, 226, 70)), (.7, (25
      L((.2, .2, .785, .252), 44, WHT, mode='key', key=(255, 255, 255), t=(60, 130), speck=0, outline=((84, 62, 150), 4))],
     photo=ph(.5, .5, .62, 1.15), pb=(84, 62, 150), order='PTSF', stick=RWD(), ft='e', fin=RENTAL, seed=1982, tgap=5)
 
+# =====================================================================================
+# Arrivals of 27 Dec 2026: two for the Vault. No logo files, so no studio mark.
+# =====================================================================================
+# The Breakfast Club (1985): the poster's lavender backdrop, its wide-spaced thick-and-thin maroon capitals lifted; split
+# over two lines, since all on one they come out too small to read. The whole Saturday detention at the head
+_bc = dict(mode='key', key=(128, 22, 36), t=(60, 185), speck=0, k=1)
+std('the-breakfast-club-1985', ('grad', [(0, (200, 182, 198)), (.45, (222, 212, 222)), (1, (204, 200, 200))]), (118, 16, 32),
+    [L([(.05, .845, .2, .872), (.238, .845, .695, .872)], 44, (118, 16, 32), gapf=1.1, **_bc), L((.737, .845, .94, .872), 62, (118, 16, 32), **_bc)],
+    photo=ph(.51, .505, .9, 1.02), pb=(118, 16, 32), order='PTCF', credit=['A JOHN', 'HUGHES FILM'], ft='d', fin=RENTAL, seed=1985, tgap=16)
+# The Taking of Pelham 1 2 3 (2009): the poster's black band, its scratched white capitals cut with their wear; Washington
+# above the title and Travolta below it, as on the poster
+_pw = lambda a: a.max(2) > .42
+std('the-taking-of-pelham-1-2-3-2009', ('grad', [(0, (16, 16, 20)), (.6, (6, 6, 8)), (1, (2, 2, 3))]), WHT,
+    [LC([(.19, .412, .838, .4455)], 42, cuts=[key_cut(_pw)], margin=3), LC([(.085, .4505, .845, .511), (.516, .5155, .914, .586)], 84, gapf=.5, cuts=[key_cut(_pw)] * 2, margin=2)],
+    photo=ph(.25, .19, .5, 1.1), photo2=ph(.745, .765, .5, .8), pb=(240, 130, 30), order='PTpF', ft='b', fin=SLIP, seed=2009, tgap=12)
+
 # The Recommendations shelf: its own file, run in this namespace
 exec(compile(open(os.path.join(os.path.dirname(os.path.abspath(__file__)), 'recs.py'), encoding='utf8').read(), 'recs.py', 'exec'))
 
