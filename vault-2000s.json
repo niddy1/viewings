@@ -7337,6 +7337,26 @@
       "studio": "Columbia Pictures",
       "logo": "logos/5.png",
       "trailer": "4H_Eepvg3aU"
+    },
+    {
+      "title": "The Taking of Pelham 1 2 3",
+      "year": 2009,
+      "rating": 3,
+      "rating10": 6,
+      "watched": "",
+      "tmdb": 18487,
+      "tmdbKind": "movie",
+      "runtime": 106,
+      "director": "Tony Scott",
+      "genres": [
+        "Crime",
+        "Thriller",
+        "Action"
+      ],
+      "imdb": "tt1111422",
+      "poster": "posters/the-taking-of-pelham-1-2-3-2009.jpg",
+      "trailer": "6-8DF96kLtQ",
+      "handDated": true
     }
   ]
 }

@@ -754,6 +754,25 @@
       "trailer": "isAtOHLiMH8"
     },
     {
+      "title": "The Breakfast Club",
+      "year": 1985,
+      "rating": 3.5,
+      "rating10": 7,
+      "watched": "",
+      "tmdb": 2108,
+      "tmdbKind": "movie",
+      "runtime": 98,
+      "director": "John Hughes",
+      "genres": [
+        "Comedy",
+        "Drama"
+      ],
+      "imdb": "tt0088847",
+      "poster": "posters/the-breakfast-club-1985.jpg",
+      "trailer": "c7VUZ29Ezcc",
+      "handDated": true
+    },
+    {
       "title": "Aliens",
       "rating": 4.5,
       "rating10": 9,
