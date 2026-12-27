@@ -17,7 +17,10 @@
       ],
       "imdb": "tt11525644",
       "poster": "posters/no-sudden-move-2021.jpg",
-      "handDated": true
+      "handDated": true,
+      "imdbRating": 6.4,
+      "imdbVotes": 47030,
+      "trailer": "w0WY1uL55t0"
     },
     {
       "title": "Caddyshack",
@@ -34,7 +37,10 @@
       ],
       "imdb": "tt0080487",
       "poster": "posters/caddyshack-1980.jpg",
-      "handDated": true
+      "handDated": true,
+      "imdbRating": 7.2,
+      "imdbVotes": 135440,
+      "trailer": "vKlecXacidE"
     },
     {
       "title": "Venom",
@@ -52,7 +58,10 @@
       ],
       "imdb": "tt1270797",
       "poster": "posters/venom-2018.jpg",
-      "handDated": true
+      "handDated": true,
+      "imdbRating": 6.6,
+      "imdbVotes": 624027,
+      "trailer": "27ykcO79F-Y"
     },
     {
       "title": "The Kid Detective",

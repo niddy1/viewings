@@ -17,7 +17,10 @@
       ],
       "imdb": "tt10050780",
       "poster": "posters/anthony-jeselnik-fire-in-the-maternity-ward-2019.jpg",
-      "handDated": true
+      "handDated": true,
+      "imdbRating": 7.2,
+      "imdbVotes": 4789,
+      "trailer": "G-QRXw_WzmM"
     },
     {
       "title": "The Mystery of D.B. Cooper",
@@ -36,7 +39,10 @@
       ],
       "imdb": "tt8694594",
       "poster": "posters/the-mystery-of-d-b-cooper-2020.jpg",
-      "handDated": true
+      "handDated": true,
+      "imdbRating": 6.5,
+      "imdbVotes": 2423,
+      "trailer": "diuo8_VfpRw"
     },
     {
       "title": "A Beautiful Day in the Neighborhood",
@@ -55,7 +61,10 @@
       ],
       "imdb": "tt3224458",
       "poster": "posters/a-beautiful-day-in-the-neighborhood-2019.jpg",
-      "handDated": true
+      "handDated": true,
+      "imdbRating": 7.2,
+      "imdbVotes": 96837,
+      "trailer": "-VLEPhfEN2M"
     },
     {
       "title": "John Wick: Chapter 3 - Parabellum",
@@ -74,7 +83,10 @@
       ],
       "imdb": "tt6146586",
       "poster": "posters/john-wick-chapter-3-parabellum-2019.jpg",
-      "handDated": true
+      "handDated": true,
+      "imdbRating": 7.4,
+      "imdbVotes": 494040,
+      "trailer": "M7XM597XO94"
     },
     {
       "title": "Style Wars",
@@ -93,7 +105,10 @@
       ],
       "imdb": "tt0177262",
       "poster": "posters/style-wars-1984.jpg",
-      "handDated": true
+      "handDated": true,
+      "imdbRating": 8,
+      "imdbVotes": 3669,
+      "trailer": "K5DBB1PNew0"
     },
     {
       "title": "Chris Claremont's X-Men",
@@ -110,7 +125,10 @@
       ],
       "imdb": "tt7929156",
       "poster": "posters/chris-claremont-s-x-men-2018.jpg",
-      "handDated": true
+      "handDated": true,
+      "imdbRating": 6.7,
+      "imdbVotes": 517,
+      "trailer": "g2gRvYfO1pk"
     },
     {
       "title": "Last Year at Marienbad",

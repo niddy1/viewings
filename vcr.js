@@ -276,12 +276,22 @@
         }
       }
       adds.sort((a, b) => a.watched.localeCompare(b.watched));
+      // In January the front page is still last year's shelf: say so when the CSV has films for a newer one.
+      const later = new Map();
+      if (year) for (const e of latest.values()) {
+        const y = e.watched.slice(0, 4);
+        if (y > year && !everywhere.has(e.imdb) && (V.shelfFiles || []).includes(`films-${y}.json`)) later.set(y, (later.get(y) || 0) + 1);
+      }
 
       state = { shelves, openFile, data, year, adds, updates, missing, remove: new Set() };
       renderPlan();
       if (adds.length) await lookUpNew();
       goBtn.disabled = !(adds.length || updates.length);
       if (!adds.length && !updates.length) status(`Nothing to record. Every shelf already matches your ratings${year ? `, and every ${year} film is on this one` : ''}.`, 'ok');
+      for (const [y, n] of later) {
+        const p = status(`${n} new film${n > 1 ? 's' : ''} from ${y} in this CSV. `, 'ok'), a = h('a', null, `Open the ${y} shelf to record ${n > 1 ? 'them' : 'it'}`);
+        a.href = `${y}/#vcr`; p.append(a);
+      }
     } catch (e) {
       status(e.message, 'err');
     }
@@ -327,6 +337,22 @@
   }
 
   /* ---------- 2. look up new films on TMDB ---------- */
+  // The first YouTube trailer on TMDB's list (official ones first) that still exists. YouTube's
+  // thumbnail answers for "exists" (a removed video's is 120px wide), as its oEmbed can't be read from another site.
+  async function trailerOf(d) {
+    const list = ((d.videos || {}).results || []).filter((v) => v.site === 'YouTube' && v.type === 'Trailer')
+      .sort((a, b) => !!b.official - !!a.official);
+    for (const v of list) {
+      const there = await new Promise((done) => {
+        const im = new Image(), t = setTimeout(() => done(true), 4000); // no answer: take TMDB's word for it
+        im.onload = () => { clearTimeout(t); done(im.naturalWidth > 120); };
+        im.onerror = () => { clearTimeout(t); done(false); };
+        im.src = `https://i.ytimg.com/vi/${v.key}/mqdefault.jpg`;
+      });
+      if (there) return v.key;
+    }
+    return undefined;
+  }
   async function lookUpNew() {
     for (const e of state.adds) {
       const card = h('div', 'vcr-card');
@@ -339,7 +365,7 @@
         let kind = 'movie', hit = (found.movie_results || [])[0];
         if (!hit) { hit = (found.tv_results || [])[0]; kind = 'tv'; }
         if (!hit) throw new Error('not on TMDB');
-        const d = await tmdb(`/${kind}/${hit.id}`, { append_to_response: 'credits' });
+        const d = await tmdb(`/${kind}/${hit.id}`, { append_to_response: 'credits,videos' });
         const title = d.title || d.name || englishTitle(e.csvTitle);
         const year = Number((d.release_date || d.first_air_date || '').slice(0, 4)) || undefined;
         const director = kind === 'tv' ? (d.created_by || [])[0] : (d.credits?.crew || []).find((c) => c.job === 'Director');
@@ -352,6 +378,7 @@
           genres: (d.genres || []).map((g) => g.name),
           imdb: e.imdb,
           poster: '',
+          trailer: await trailerOf(d),
         };
         if (d.poster_path) {
           try {
@@ -592,12 +619,12 @@
     const listed = (l) => (l || []).some((f) => f.tmdb === d.id && f.tmdbKind === kind);
     if (listed(data.films)) throw new Error('It’s already on this list.');
     const dir = kind === 'tv' ? (d.created_by || [])[0] : ((d.credits || {}).crew || []).find((c) => c.job === 'Director');
-    const tr = ((d.videos || {}).results || []).find((v) => v.site === 'YouTube' && v.type === 'Trailer');
+    const trailer = await trailerOf(d);
     const film = {
       title: d.title || d.name, year: Number((d.release_date || d.first_air_date || '').slice(0, 4)) || undefined,
       runtime: (kind === 'tv' ? (d.episode_run_time || [])[0] : d.runtime) || undefined, director: dir ? dir.name : undefined,
       genres: (d.genres || []).map((g) => g.name), imdb, tmdb: d.id, tmdbKind: kind,
-      poster: d.poster_path ? `https://image.tmdb.org/t/p/w780${d.poster_path}` : '', trailer: tr ? tr.key : undefined,
+      poster: d.poster_path ? `https://image.tmdb.org/t/p/w780${d.poster_path}` : '', trailer,
       aisle: 0, why: why || undefined, like: like ? [like] : undefined,
     };
     await save(async (read) => {

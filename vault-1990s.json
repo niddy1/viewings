@@ -2223,7 +2223,9 @@
       ],
       "imdb": "tt0115891",
       "poster": "posters/christmas-every-day-1996.jpg",
-      "handDated": true
+      "handDated": true,
+      "imdbRating": 6.3,
+      "imdbVotes": 1282
     },
     {
       "title": "As Good as It Gets",

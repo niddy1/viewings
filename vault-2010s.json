@@ -969,7 +969,9 @@
       ],
       "imdb": "tt2112999",
       "poster": "posters/louis-c-k-live-at-the-beacon-theater-2011.jpg",
-      "handDated": true
+      "handDated": true,
+      "imdbRating": 8.3,
+      "imdbVotes": 10633
     },
     {
       "title": "21 Jump Street",

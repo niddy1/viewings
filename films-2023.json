@@ -16,7 +16,10 @@
       ],
       "imdb": "tt4301160",
       "poster": "posters/black-bird-2022.jpg",
-      "handDated": true
+      "handDated": true,
+      "imdbRating": 8.1,
+      "imdbVotes": 152144,
+      "trailer": "aH1FOkJys3Y"
     },
     {
       "title": "South Park: Joining the Panderverse",
@@ -36,7 +39,9 @@
       ],
       "imdb": "tt29474455",
       "poster": "posters/south-park-joining-the-panderverse-2023.jpg",
-      "handDated": true
+      "handDated": true,
+      "imdbRating": 7.7,
+      "imdbVotes": 14229
     },
     {
       "title": "Memory",
@@ -55,7 +60,9 @@
       ],
       "imdb": "tt11827628",
       "poster": "posters/memory-2022.jpg",
-      "handDated": true
+      "handDated": true,
+      "imdbRating": 5.8,
+      "imdbVotes": 43385
     },
     {
       "title": "CODA",
@@ -74,7 +81,10 @@
       ],
       "imdb": "tt10366460",
       "poster": "posters/coda-2021.jpg",
-      "handDated": true
+      "handDated": true,
+      "imdbRating": 8,
+      "imdbVotes": 236310,
+      "trailer": "0pmfrE1YL4I"
     },
     {
       "title": "The Rocky Horror Picture Show",
@@ -93,7 +103,10 @@
       ],
       "imdb": "tt0073629",
       "poster": "posters/the-rocky-horror-picture-show-1975.jpg",
-      "handDated": true
+      "handDated": true,
+      "imdbRating": 7.4,
+      "imdbVotes": 191195,
+      "trailer": "4plqh6obZW4"
     },
     {
       "title": "Murdered and Missing in Montana",
@@ -111,7 +124,10 @@
       ],
       "imdb": "tt15331100",
       "poster": "posters/murdered-and-missing-in-montana-2021.jpg",
-      "handDated": true
+      "handDated": true,
+      "imdbRating": 6.5,
+      "imdbVotes": 86,
+      "trailer": "vko--CmIMU4"
     },
     {
       "title": "The Menu",

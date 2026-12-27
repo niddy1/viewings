@@ -44,7 +44,7 @@ def picture(key):
     return 'share/all.jpg'
 
 
-def block(title, desc, pic, url):
+def block(title, desc, pic, url, front):
     e = lambda s: html.escape(s, quote=True)
     return '\n'.join([
         START,
@@ -60,6 +60,7 @@ def block(title, desc, pic, url):
         '  <meta property="og:image:height" content="630">',
         '  <meta name="twitter:card" content="summary_large_image">',
         f'  <link rel="canonical" href="{e(SITE + url)}">',
+        f'  <meta name="front-shelf" content="{front}">',  # app.js opens this year at the bare /viewings/
         '  ' + END,
     ])
 
@@ -90,8 +91,8 @@ def pages():
     keys = shelves()
     counts = {k: len(read_json(f)['films']) for k, f in keys}
     total = sum(counts.values())
-    # a shelf added ahead of its year waits for it: until then it is not the front page (app.js does the same)
-    newest = [k for k, _ in keys if k.endswith('s') or int(k) <= datetime.date.today().year][-1]
+    # the front page is the newest year that has begun and has a tape on it, so 1 January never opens on an empty case
+    newest = [k for k, _ in keys if k.endswith('s') or (int(k) <= datetime.date.today().year and counts[k])][-1]
     pages = {}
     for k, _ in keys:
         if k.endswith('s'):
@@ -107,9 +108,9 @@ def pages():
     index = open(os.path.join(ROOT, 'index.html'), encoding='utf-8').read()
     index = re.sub(r'\s*<base href="[^"]*">', '', index)  # the root page has none
     title, desc = pages[newest]
-    write('index.html', with_block(index, block('Viewings', desc, picture(newest), '')))
+    write('index.html', with_block(index, block('Viewings', desc, picture(newest), '', newest)))
     for k, (title, desc) in pages.items():
-        page = with_block(index, block(title, desc, picture(k), f'{k}/'))
+        page = with_block(index, block(title, desc, picture(k), f'{k}/', newest))
         # the copy sits one folder down: resolve every relative path from the root
         page = page.replace('<meta charset="utf-8">', '<meta charset="utf-8">\n  <base href="../">', 1)
         page = page.replace('<!doctype html>', '<!doctype html>\n<!-- made by make-pages.py from index.html; edit index.html, not this -->', 1)

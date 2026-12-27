@@ -1470,7 +1470,10 @@
       ],
       "imdb": "tt0095159",
       "poster": "posters/a-fish-called-wanda-1988.jpg",
-      "handDated": true
+      "handDated": true,
+      "imdbRating": 7.5,
+      "imdbVotes": 168393,
+      "trailer": "eRCQs-nqoYo"
     },
     {
       "title": "Batman",

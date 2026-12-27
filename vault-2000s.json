@@ -1383,7 +1383,10 @@
       ],
       "imdb": "tt0280707",
       "poster": "posters/gosford-park-2001.jpg",
-      "handDated": true
+      "handDated": true,
+      "imdbRating": 7.2,
+      "imdbVotes": 104388,
+      "trailer": "o0m00hg1PKY"
     },
     {
       "title": "25th Hour",
@@ -4399,7 +4402,10 @@
       ],
       "imdb": "tt0348333",
       "poster": "posters/waiting-2005.jpg",
-      "handDated": true
+      "handDated": true,
+      "imdbRating": 6.7,
+      "imdbVotes": 114996,
+      "trailer": "HJEsNjH3JT8"
     },
     {
       "title": "A Scanner Darkly",
@@ -5997,7 +6003,10 @@
       ],
       "imdb": "tt0787475",
       "poster": "posters/hot-rod-2007.jpg",
-      "handDated": true
+      "handDated": true,
+      "imdbRating": 6.7,
+      "imdbVotes": 101001,
+      "trailer": "DhdrA9qz79o"
     },
     {
       "title": "21",

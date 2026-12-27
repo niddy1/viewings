@@ -83,7 +83,7 @@ A pulled-out tape can offer films not yet watched. Everyone gets the Rec List pi
 
 ## Link previews
 
-Message apps don't run JavaScript, so each shelf folder holds a copy of `index.html` with that shelf's title, description and preview card (`share/<shelf>.jpg`). `make-pages.py` writes them; a GitHub Action (`.github/workflows/pages.yml`) runs it on every push to `main`, so edit `index.html` only. A new year gets its folder automatically and previews with its `watched-<year>.png` until you run `python3 make-pages.py --cards` (needs Pillow and Playwright) for a proper card. Search links preview as a generic "Search the store" card: per-search previews would need something like a Cloudflare Worker in front of the site.
+Message apps don't run JavaScript, so each shelf folder holds a copy of `index.html` with that shelf's title, description and preview card (`share/<shelf>.jpg`). `make-pages.py` writes them; a GitHub Action (`.github/workflows/pages.yml`) runs it on every push to `main`, so edit `index.html` only. The same Action gives new films their IMDb score (`fill-scores.py`, from IMDb's daily ratings file). The front page is the newest year with a tape on it. A new year gets its folder automatically and previews with its `watched-<year>.png` until you run `python3 make-pages.py --cards` (needs Pillow and Playwright) for a proper card. Search links preview as a generic "Search the store" card: per-search previews would need something like a Cloudflare Worker in front of the site.
 
 ## Keyboard
 

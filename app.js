@@ -31,10 +31,12 @@
   const VAULT = ['1930s', '1940s', '1950s', '1960s', '1970s', '1980s', '1990s', '2000s', '2010s'];
   VAULT.forEach((d) => { SHELVES[d] = `vault-${d}.json`; });
   // A year's shelf goes up on the 1st of January by itself: until then a year added early is left out (its own address,
-  // /viewings/2027/, shows it all the same), and the newest year that has begun is the front page.
+  // /viewings/2027/, shows it all the same). It becomes the front page once it has a tape: make-pages.py writes the newest
+  // year with one into index.html (<meta name="front-shelf">), so the front page is never an empty case.
   const THIS_YEAR = new Date().getFullYear(), ASKED = Number((/(\d{4})\/?$/.exec(location.pathname) || /[?&]shelf=(\d{4})/.exec(location.search) || [])[1]);
   const YEARS = [...VAULT, ...Object.keys(SHELVES).filter((k) => !VAULT.includes(k)).map(Number).filter((y) => y <= THIS_YEAR || y === ASKED).sort((a, b) => a - b)];
-  const NEWEST = YEARS.filter((y) => VAULT.includes(y) || y <= THIS_YEAR).pop();
+  const FRONT = Number((document.querySelector('meta[name="front-shelf"]') || {}).content);
+  const NEWEST = YEARS.includes(FRONT) ? FRONT : YEARS.filter((y) => VAULT.includes(y) || y <= THIS_YEAR).pop();
   // The Whole Store (/viewings/all/): every tape from every shelf on one giant case, with divider cards between groups.
   // It has no data file of its own: it is built from all of them (so the VCR and Re-mark spine stay off there).
   const ALL = 'all';

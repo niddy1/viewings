@@ -18,7 +18,10 @@
       ],
       "imdb": "tt13640696",
       "poster": "posters/see-how-they-run-2022.jpg",
-      "handDated": true
+      "handDated": true,
+      "imdbRating": 6.5,
+      "imdbVotes": 76347,
+      "trailer": "Q00qh7Ab6Mk"
     },
     {
       "title": "The Bob's Burgers Movie",
@@ -38,7 +41,10 @@
       ],
       "imdb": "tt7466442",
       "poster": "posters/the-bob-s-burgers-movie-2022.jpg",
-      "handDated": true
+      "handDated": true,
+      "imdbRating": 7,
+      "imdbVotes": 24975,
+      "trailer": "hldGGWN9HcI"
     },
     {
       "title": "Amsterdam",
@@ -57,7 +63,10 @@
       ],
       "imdb": "tt10304142",
       "poster": "posters/amsterdam-2022.jpg",
-      "handDated": true
+      "handDated": true,
+      "imdbRating": 6.2,
+      "imdbVotes": 110331,
+      "trailer": "GLs2xxM0e78"
     },
     {
       "title": "Youth in Revolt",
@@ -76,7 +85,10 @@
       ],
       "imdb": "tt0403702",
       "poster": "posters/youth-in-revolt-2009.jpg",
-      "handDated": true
+      "handDated": true,
+      "imdbRating": 6.4,
+      "imdbVotes": 78550,
+      "trailer": "_6vVncYxUTI"
     },
     {
       "title": "Twilight",
@@ -94,7 +106,10 @@
       ],
       "imdb": "tt0119594",
       "poster": "posters/twilight-1998.jpg",
-      "handDated": true
+      "handDated": true,
+      "imdbRating": 6.2,
+      "imdbVotes": 14314,
+      "trailer": "yPt0jp1o9jU"
     },
     {
       "title": "Girl in the Picture",
@@ -112,7 +127,10 @@
       ],
       "imdb": "tt21059520",
       "poster": "posters/girl-in-the-picture-2022.jpg",
-      "handDated": true
+      "handDated": true,
+      "imdbRating": 7.3,
+      "imdbVotes": 27158,
+      "trailer": "jnJ4BGNpby8"
     },
     {
       "title": "Total Recall",
@@ -131,7 +149,10 @@
       ],
       "imdb": "tt0100802",
       "poster": "posters/total-recall-1990.jpg",
-      "handDated": true
+      "handDated": true,
+      "imdbRating": 7.5,
+      "imdbVotes": 388025,
+      "trailer": "2xbodk7S2KA"
     },
     {
       "title": "True Lies",
@@ -149,7 +170,10 @@
       ],
       "imdb": "tt0111503",
       "poster": "posters/true-lies-1994.jpg",
-      "handDated": true
+      "handDated": true,
+      "imdbRating": 7.3,
+      "imdbVotes": 306023,
+      "trailer": "3B7HG8_xbDw"
     },
     {
       "title": "Four Daughters",
