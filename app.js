@@ -1403,7 +1403,7 @@
   // Keyed by IMDb id, since the studio can't tell (EON also made Film Stars Don't Die in Liverpool).
   // Add a new film's id to its series when it reaches a shelf.
   const SERIES = [
-    ['james bond 007', ['tt0113189', 'tt0143145', 'tt0246460', 'tt0381061', 'tt1074638', 'tt2382320']],
+    ['james bond 007', ['tt0058150', 'tt0113189', 'tt0143145', 'tt0246460', 'tt0381061', 'tt1074638', 'tt2382320']],
     ['indiana jones indy', ['tt0082971', 'tt0097576']],
     ['mission impossible', ['tt1229238', 'tt2381249']],
   ].flatMap(([w, ids]) => ids.map((id) => [id, w]));

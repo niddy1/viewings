@@ -1165,6 +1165,49 @@
       "trailer": "ImbdfE4bxnE"
     },
     {
+      "title": "Goldfinger",
+      "year": 1964,
+      "rating": 4,
+      "rating10": 7.5,
+      "watched": "",
+      "tmdb": 658,
+      "tmdbKind": "movie",
+      "runtime": 110,
+      "director": "Guy Hamilton",
+      "genres": [
+        "Adventure",
+        "Action",
+        "Thriller"
+      ],
+      "imdb": "tt0058150",
+      "poster": "posters/goldfinger-1964.jpg",
+      "imdbRating": 7.6,
+      "imdbVotes": 222931,
+      "handDated": true,
+      "trailer": "MA65V-oLKa8"
+    },
+    {
+      "title": "A Hard Day's Night",
+      "year": 1964,
+      "rating": 3,
+      "rating10": 6,
+      "watched": "",
+      "tmdb": 704,
+      "tmdbKind": "movie",
+      "runtime": 88,
+      "director": "Richard Lester",
+      "genres": [
+        "Comedy",
+        "Music"
+      ],
+      "imdb": "tt0058182",
+      "poster": "posters/a-hard-day-s-night-1964.jpg",
+      "imdbRating": 7.5,
+      "imdbVotes": 50775,
+      "handDated": true,
+      "trailer": "TWbiVqlSMgc"
+    },
+    {
       "title": "Alphaville",
       "rating": 3,
       "rating10": 6,
@@ -1276,6 +1319,29 @@
       "imdbRating": 7.3,
       "imdbVotes": 1819,
       "trailer": "ehfqm4xuVjU"
+    },
+    {
+      "title": "The Sound of Music",
+      "year": 1965,
+      "rating": 3.5,
+      "rating10": 7,
+      "watched": "",
+      "tmdb": 15121,
+      "tmdbKind": "movie",
+      "runtime": 174,
+      "director": "Robert Wise",
+      "genres": [
+        "Drama",
+        "Family",
+        "Music",
+        "Romance"
+      ],
+      "imdb": "tt0059742",
+      "poster": "posters/the-sound-of-music-1965.jpg",
+      "imdbRating": 8.1,
+      "imdbVotes": 298753,
+      "handDated": true,
+      "trailer": "bZNcqtx83Io"
     },
     {
       "title": "Death of a Salesman",

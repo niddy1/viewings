@@ -5,7 +5,8 @@
  * drop in a PassThePopcorn ratings CSV, and it:
  *   - keeps only films rated in this shelf's year ("year" in the shelf's data file: films.json, or films-2025.json on ?shelf=2025),
  *   - matches them to the shelf by IMDb id (no fuzzy title matching),
- *   - looks up new films on TMDB (poster, runtime, director, genres),
+ *   - looks up new films on TMDB (poster, runtime, director, genres), with every poster TMDB has to choose from,
+ *   - lets you say when each was really watched (a date, a year, or the Vault), which decides its shelf,
  *   - lets you drag a box around the title lettering on each new poster,
  *   - commits films.json + the new posters to GitHub in one commit. Pages redeploys in about a minute.
  *
@@ -285,8 +286,10 @@
 
       state = { shelves, openFile, data, year, adds, updates, missing, remove: new Set() };
       renderPlan();
+      const st = state;
       if (adds.length) await lookUpNew();
-      goBtn.disabled = !(adds.length || updates.length);
+      if (state !== st) return;
+      state.looked = true; syncGo();
       if (!adds.length && !updates.length) status(`Nothing to record. Every shelf already matches your ratings${year ? `, and every ${year} film is on this one` : ''}.`, 'ok');
       for (const [y, n] of later) {
         const p = status(`${n} new film${n > 1 ? 's' : ''} from ${y} in this CSV. `, 'ok'), a = h('a', null, `Open the ${y} shelf to record ${n > 1 ? 'them' : 'it'}`);
@@ -321,7 +324,7 @@
       missing.forEach((m) => {
         const li = h('li'); const l = h('label');
         const c = h('input'); c.type = 'checkbox';
-        c.addEventListener('change', () => { c.checked ? state.remove.add(m.f) : state.remove.delete(m.f); goBtn.disabled = !(state.adds.length || state.updates.length || state.remove.size); });
+        c.addEventListener('change', () => { c.checked ? state.remove.add(m.f) : state.remove.delete(m.f); syncGo(); });
         l.append(c, document.createTextNode(` remove ${m.f.title} (${m.shelf})`));
         li.append(l); ul.append(li);
       });
@@ -353,8 +356,104 @@
     }
     return undefined;
   }
+  /* When it was watched, and so which shelf it goes on. The CSV only knows the day it was rated; each new tape's card can
+     say otherwise: another date, just a year, or "years ago" (the Vault, shelved by decade of release, no date). */
+  const today = () => { const d = new Date(); return new Date(d - d.getTimezoneOffset() * 60000).toISOString().slice(0, 10); };
+  function placeOf(e) { // -> { path, label, watched } or { problem }
+    const find = (test) => [...state.shelves].find(([, d]) => test(d));
+    if (e.when === 'vault') {
+      const y = e.film && e.film.year, hit = y && find((d) => d.vault && d.decade === Math.floor(y / 10) * 10);
+      return hit ? { path: hit[0], label: shelfName(hit[1]), watched: '' } : { problem: y ? `The Vault has no shelf for a film from ${y}.` : 'No release year on file, so the Vault can’t shelve it.' };
+    }
+    const v = e.when === 'year' ? e.seenYear : e.seenDate, y = String(v || '').slice(0, 4);
+    if (!(e.when === 'year' ? /^\d{4}$/ : /^\d{4}-\d\d-\d\d$/).test(v || '')) return { problem: e.when === 'year' ? 'Which year?' : 'Which day?' };
+    if (v > (e.when === 'year' ? today().slice(0, 4) : today())) return { problem: 'That hasn’t happened yet.' };
+    const hit = find((d) => !d.vault && String(d.year) === y);
+    return hit ? { path: hit[0], label: y, watched: v } : { problem: y < '2016' ? 'The year shelves start at 2016. Anything before goes in the Vault.' : `There’s no ${y} shelf.` };
+  }
+  const syncGo = () => {
+    const s = state;
+    goBtn.disabled = !s || !s.looked || !(s.adds.length || s.updates.length || s.remove.size) || s.adds.some((e) => e.film && placeOf(e).problem);
+  };
+  function whenPicker(e) {
+    const wrap = h('div', 'vcr-when'), chips = h('div', 'vcr-chips'), says = h('span', 'vcr-dim');
+    const date = h('input'), year = h('input');
+    date.type = 'date'; date.min = '2016-01-01'; date.max = today(); date.value = e.seenDate; date.setAttribute('aria-label', 'Date watched');
+    year.type = 'number'; year.min = 2016; year.max = today().slice(0, 4); year.value = e.seenYear; year.setAttribute('aria-label', 'Year watched');
+    const draw = () => {
+      [...chips.children].forEach((c) => { const on = c.dataset.when === e.when; c.classList.toggle('on', on); c.setAttribute('aria-pressed', on); });
+      date.hidden = e.when !== 'date'; year.hidden = e.when !== 'year';
+      const p = placeOf(e);
+      says.className = p.problem ? 'vcr-warn' : 'vcr-dim';
+      says.textContent = p.problem || `Goes on the ${p.label} shelf${e.when === 'date' && e.seenDate === e.watched ? ' (the day you rated it)' : ''}`;
+      syncGo();
+    };
+    [['date', 'On a date'], ['year', 'Just the year'], ['vault', 'Years ago: the Vault']].forEach(([k, label]) => {
+      const c = h('button', 'vcr-chip', label); c.type = 'button'; c.dataset.when = k;
+      c.addEventListener('click', () => { e.when = k; draw(); }); chips.append(c);
+    });
+    date.addEventListener('input', () => { e.seenDate = date.value; draw(); });
+    year.addEventListener('input', () => { e.seenYear = year.value; draw(); });
+    wrap.append(h('span', 'vcr-label', 'Watched'), chips, date, year, says);
+    draw();
+    return wrap;
+  }
+
+  /* Every poster TMDB has for a film: its own choice first, then English, the film's own language, the rest, and the ones
+     with no lettering last (nothing on them to make a spine title from). Picking one swaps it in on the card. */
+  const POSTERS_SHOWN = 12;
+  function postersOf(d) {
+    const own = d.original_language, seen = new Set();
+    const rank = (p) => (p.file_path === d.poster_path ? 0 : p.iso_639_1 === 'en' ? 1 : !p.iso_639_1 || p.iso_639_1 === 'xx' ? 4 : p.iso_639_1 === own ? 2 : 3);
+    return [...(d.poster_path ? [{ file_path: d.poster_path, first: true }] : []), ...((d.images || {}).posters || [])]
+      .filter((p) => p.file_path && !seen.has(p.file_path) && seen.add(p.file_path))
+      .map((p) => ({ ...p, r: rank(p) })).sort((a, b) => a.r - b.r || (b.vote_average || 0) - (a.vote_average || 0) || (b.vote_count || 0) - (a.vote_count || 0));
+  }
+  async function getPoster(path) {
+    const img = await fetch(`https://image.tmdb.org/t/p/w780${path}`);
+    if (!img.ok) throw new Error(img.status);
+    return img.blob();
+  }
+  // use(path, blob): what to do with the one picked. now: the path on the card already.
+  function posterPicker(list, now, use) {
+    const wrap = h('div', 'vcr-posters'), btn = h('button', 'vcr-link'), grid = h('div', 'vcr-poster-grid'), more = h('button', 'vcr-link'), says = h('span', 'vcr-warn');
+    const label = () => { btn.textContent = grid.hidden ? `Choose from ${list.length} posters` : 'Close the posters'; };
+    let shown = 0, asked = 0;
+    const names = (() => { try { return new Intl.DisplayNames(['en'], { type: 'language' }); } catch { return null; } })();
+    const lang = (c) => { if (!c || c === 'xx') return 'no lettering'; try { return names ? names.of(c) : c; } catch { return c; } };
+    const mark = () => grid.querySelectorAll('button').forEach((b) => { const on = b.dataset.path === now; b.classList.toggle('on', on); b.setAttribute('aria-pressed', on); });
+    const add = (n) => {
+      list.slice(shown, shown + n).forEach((p) => {
+        const b = h('button', 'vcr-poster-pick'), im = h('img'), what = p.first && !p.iso_639_1 ? 'TMDB’s pick' : lang(p.iso_639_1);
+        b.type = 'button'; b.dataset.path = p.file_path; im.loading = 'lazy'; im.alt = ''; im.src = `https://image.tmdb.org/t/p/w185${p.file_path}`;
+        b.append(im, h('span', null, what));
+        b.addEventListener('click', async () => {
+          const n = ++asked; says.textContent = ''; b.classList.add('busy');
+          try { const blob = await getPoster(p.file_path); if (n === asked) { now = p.file_path; use(p.file_path, blob); } }
+          catch { if (n === asked) says.textContent = 'Couldn’t download that one. Try again, or another.'; }
+          b.classList.remove('busy'); mark();
+        });
+        grid.append(b);
+      });
+      shown = Math.min(list.length, shown + n);
+      more.hidden = grid.hidden || shown >= list.length; more.textContent = `Show more (${list.length - shown} left)`;
+      mark();
+    };
+    btn.type = more.type = 'button'; grid.hidden = more.hidden = true; label();
+    btn.addEventListener('click', () => { grid.hidden = !grid.hidden; if (!shown) add(POSTERS_SHOWN); more.hidden = grid.hidden || shown >= list.length; label(); });
+    more.addEventListener('click', () => add(POSTERS_SHOWN * 2));
+    wrap.append(btn, grid, more, says);
+    return wrap;
+  }
+
   async function lookUpNew() {
-    for (const e of state.adds) {
+    // a film from the Rec List keeps the poster its spine was made from (see record()), so there is nothing to choose
+    const list = await loadShelf(ARRIVALS()).catch(() => null);
+    const spined = new Set(((list && list.films) || []).filter((f) => f.poster && !/^https:/.test(f.poster)).map((f) => f.imdb));
+    const st = state; // another CSV may go in while this one is being looked up
+    for (const e of st.adds) {
+      if (state !== st) return;
+      e.when = 'date'; e.seenDate = e.watched; e.seenYear = e.watched.slice(0, 4);
       const card = h('div', 'vcr-card');
       const info = h('div', 'vcr-info');
       info.append(h('strong', null, englishTitle(e.csvTitle)), h('span', null, `${e.r10} / 10 · ${fmt(e.watched)} · looking up…`));
@@ -365,7 +464,7 @@
         let kind = 'movie', hit = (found.movie_results || [])[0];
         if (!hit) { hit = (found.tv_results || [])[0]; kind = 'tv'; }
         if (!hit) throw new Error('not on TMDB');
-        const d = await tmdb(`/${kind}/${hit.id}`, { append_to_response: 'credits,videos' });
+        const d = await tmdb(`/${kind}/${hit.id}`, { append_to_response: 'credits,videos,images' });
         const title = d.title || d.name || englishTitle(e.csvTitle);
         const year = Number((d.release_date || d.first_air_date || '').slice(0, 4)) || undefined;
         const director = kind === 'tv' ? (d.created_by || [])[0] : (d.credits?.crew || []).find((c) => c.job === 'Director');
@@ -382,9 +481,7 @@
         };
         if (d.poster_path) {
           try {
-            const img = await fetch(`https://image.tmdb.org/t/p/w780${d.poster_path}`);
-            if (!img.ok) throw new Error(img.status);
-            e.posterBlob = await img.blob();
+            e.posterBlob = await getPoster(d.poster_path);
             e.film.poster = `posters/${slug(title)}-${year || 'x'}.jpg`;
           } catch { e.note = 'couldn’t download the poster'; }
         } else e.note = 'no poster on TMDB';
@@ -393,22 +490,40 @@
         info.append(
           h('strong', null, title),
           h('span', null, [year, e.film.director && `dir. ${e.film.director}`].filter(Boolean).join(' · ')),
-          h('span', null, `${e.r10} / 10 · watched ${fmt(e.watched)}`),
+          h('span', null, `${e.r10} / 10 · rated ${fmt(e.watched)}`),
         );
         if (title.toLowerCase() !== englishTitle(e.csvTitle).toLowerCase()) info.append(h('span', 'vcr-dim', `CSV calls it “${e.csvTitle}”`));
         if (e.note) info.append(h('span', 'vcr-warn', e.note));
-        if (e.posterBlob) { e.film.titleBox = []; card.prepend(boxEditor(e.film, URL.createObjectURL(e.posterBlob))); }
+        let shownPoster = null;
+        const showPoster = () => { // a new poster starts with no title boxes: the old ones were drawn on another picture
+          if (shownPoster) { URL.revokeObjectURL(shownPoster.url); shownPoster.el.remove(); }
+          const url = URL.createObjectURL(e.posterBlob); e.film.titleBox = [];
+          shownPoster = { url, el: boxEditor(e.film, url) }; card.prepend(shownPoster.el);
+        };
+        if (e.posterBlob) showPoster();
+        const choices = postersOf(d);
+        if (spined.has(e.imdb)) info.append(h('span', 'vcr-dim', 'Keeps the poster and spine it had on the Rec List'));
+        else if (choices.length > (e.posterBlob ? 1 : 0)) {
+          info.append(posterPicker(choices, e.posterBlob ? d.poster_path : null, (path, blob) => {
+            e.posterBlob = blob; e.film.poster = `posters/${slug(title)}-${year || 'x'}.jpg`;
+            const w = [...info.querySelectorAll(':scope > .vcr-warn')].find((n) => n.textContent === e.note); if (w) w.remove();
+            showPoster();
+          }));
+        }
       } catch (err) {
         // still shelve it, with a plain typeface spine
         e.film = { title: englishTitle(e.csvTitle), rating: starsOf(e.r10), rating10: e.r10, watched: e.watched, genres: [], imdb: e.imdb, poster: '' };
         info.querySelector('span').textContent = `${e.r10} / 10 · ${fmt(e.watched)}`;
         info.append(h('span', 'vcr-warn', `${err.message}. It’ll go on the shelf without a poster.`));
       }
+      if (state !== st) return;
+      info.append(whenPicker(e));
       if (e.watched >= NOTES_FROM) { // "Some things I remember", while it's fresh; blank is fine, and it can be added later from the tape
         const t = noteBox(''); t.addEventListener('input', () => { e.noteText = t.value; });
         info.append(t);
       }
     }
+    if (state === st) { state.looked = true; syncGo(); }
   }
 
   // Drag boxes over an image. Boxes are [x0,y0,x1,y1] fractions of the image, kept in target[key].
@@ -479,7 +594,7 @@
     goBtn.disabled = true;
     const busy = status('Recording…');
     try {
-      const { shelves, openFile, adds, updates, remove } = state;
+      const { shelves, adds, updates, remove } = state;
       const commit = await save(async (read) => {
       // the shelves as they are now, not as they were when the CSV went in: notes may have been saved since
       const fresh = new Map(await Promise.all([...shelves.keys()].map(async (p) => [p, await read(p)])));
@@ -488,8 +603,13 @@
       // A recommended film brings its tape along: the title, year, poster and designed spine it had on that list.
       const list = await read(ARRIVALS()).catch(() => null);
       const listed = new Map(((list && list.films) || []).map((f) => [f.imdb, f]));
+      const goesTo = new Map(); // new film -> its shelf's file
       const added = adds.filter((e) => e.film && !here.has(e.imdb)).map((e) => {
-        const f = { ...e.film }, was = listed.get(e.imdb);
+        const f = { ...e.film }, was = listed.get(e.imdb), at = placeOf(e);
+        if (at.problem) throw new Error(`${f.title}: ${at.problem}`);
+        f.watched = at.watched;
+        if (at.watched !== e.watched) f.handDated = true; // his word over PTP's: no CSV moves or re-dates it
+        goesTo.set(f, at.path);
         if (was && was.poster && !/^https:/.test(was.poster)) {
           Object.assign(f, { title: was.title, year: was.year, poster: was.poster });
           if (!f.runtime && was.runtime) f.runtime = was.runtime;
@@ -500,7 +620,7 @@
         if ((e.noteText || '').trim()) f.note = e.noteText.trim();
         return f;
       });
-      const files = [];
+      const files = [], taken = new Set([...fresh.values()].flatMap((d) => (d.films || []).map((f) => f.poster)));
       for (const [path, data] of fresh) {
         const old = data.films || [];
         // rating only: the watched date (so the tape's shelf and its place on it) never changes here
@@ -508,15 +628,14 @@
           const u = upd.get(filmKey(f));
           return u ? { ...f, rating: starsOf(u.r10), rating10: u.r10 } : f;
         });
-        const adding = path === openFile && added.length;
-        if (!adding && films.length === old.length && films.every((f, i) => f === old[i])) continue;
-        if (adding) {
-          const taken = new Set(films.map((f) => f.poster));
-          for (const f of added) {
+        const mine = added.filter((f) => goesTo.get(f) === path);
+        if (!mine.length && films.length === old.length && films.every((f, i) => f === old[i])) continue;
+        if (mine.length) {
+          for (const f of mine) {
             if (f.poster && !listed.has(f.imdb) && taken.has(f.poster)) f.poster = f.poster.replace(/\.jpg$/, `-${f.imdb}.jpg`);
             taken.add(f.poster);
           }
-          films = [...films, ...added].sort((a, b) => (a.watched || '').localeCompare(b.watched || ''));
+          films = [...films, ...mine].sort(data.vault ? (a, b) => (a.year || 0) - (b.year || 0) : (a, b) => (a.watched || '').localeCompare(b.watched || ''));
         }
         files.push({ path, content: JSON.stringify({ ...data, films }, null, 2) + '\n' });
       }

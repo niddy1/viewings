@@ -629,6 +629,20 @@ body.designed-spine .vcr-respine:not(.vcr-keep) { display: none; }
 }
 .vcr-go:hover:not(:disabled) { background: #d4342a; }
 .vcr-go:disabled { background: #333; color: #777; cursor: default; }
+.vcr-when { display: grid; gap: 6px; justify-items: start; margin-top: 10px; }
+.vcr-when .vcr-chips { margin: 0; }
+.vcr-label { opacity: .7; font-size: .78rem; }
+.vcr-when input { font: inherit; color: var(--paper); color-scheme: dark; background: #0a0a0b; border: 1px solid #333; border-radius: 3px; padding: 6px 9px; }
+.vcr-when input:focus { outline: 1px solid var(--gold); border-color: var(--gold); }
+.vcr-when input[hidden], .vcr-poster-grid[hidden] { display: none; }
+.vcr-posters { display: grid; gap: 8px; justify-items: start; margin-top: 8px; }
+.vcr-poster-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(74px, 1fr)); gap: 8px; width: 100%; max-height: 380px; overflow: auto; }
+.vcr-poster-pick { appearance: none; cursor: pointer; padding: 3px; background: none; border: 2px solid transparent; border-radius: 4px; color: var(--paper); font: inherit; font-size: .68rem; line-height: 1.2; align-self: start; }
+.vcr-poster-pick img { display: block; width: 100%; aspect-ratio: 2 / 3; object-fit: cover; background: #1c1c1e; border-radius: 2px; margin-bottom: 3px; }
+.vcr-poster-pick span { opacity: .65; }
+.vcr-poster-pick:hover { border-color: #6b5a34; }
+.vcr-poster-pick.on { border-color: var(--gold); }
+.vcr-poster-pick.busy { opacity: .4; }
 @media (max-width: 520px) {
   .vcr-card { flex-direction: column; }
   .vcr-edit { width: 100%; max-width: 260px; }

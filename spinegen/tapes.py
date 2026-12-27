@@ -5607,6 +5607,68 @@ std('my-100-000-lovers-2005', ('grad', [(0, (18, 16, 18)), (.6, (10, 9, 10)), (1
     L((.2, .59, .81, .66), 84, WHT, mode='key', key=(255, 255, 255), t=(90, 180), speck=0),
     photo=ph(.61, .405, .36, .98), photo2=ph(.37, .843, .46, .74), pb=(240, 110, 160), order='PTpF', ft='c', fin=SLIP, seed=2005)
 
+# =====================================================================================
+# Arrivals of 22-25 Dec 2026: nine films in one CSV. Five were seen long ago and sit in the Vault, Death in Apartment 603
+# on 2025, the rest on 2026. No logo files; director lines from the films' own TMDB data (Harlan County's is on its poster).
+# =====================================================================================
+# School for Scoundrels (1960): the poster's cyan, the red hand-cut lettering taken off as two words on one line
+_sr = lambda a: (a[..., 0] > .6) & (a[..., 1] < .3)
+std('school-for-scoundrels-1960', ('grad', [(0, (0, 168, 208)), (.7, (0, 156, 196)), (1, (0, 104, 140))]), (224, 12, 4),
+    LC([(.04, .03, .95, .335)] * 2, 118, gapf=.14, valign='base', cuts=[comp_cut(_sr, keep=lambda x, y: y < .57), comp_cut(_sr, keep=lambda x, y: y >= .57)]),
+    photo=ph(.5, .52, .3, 1.35), pb=WHT, order='PTCF', credit=['A ROBERT HAMER', 'COMEDY'], ccol=WHT, ft='b', fcol=WHT, fin=OLD, seed=1960)
+# Death in Apartment 603 (2025): the photograph's midnight blue, both lines lifted in their own colours
+std('death-in-apartment-603-what-happened-to-ellen-greenberg-2025', ('grad', [(0, (74, 74, 158)), (.4, (26, 24, 104)), (1, (6, 6, 44))]), WHT,
+    [L((.21, .15, .985, .197), 64, (240, 74, 72), mode='key', key=(236, 72, 72), t=(80, 150), speck=0), L((.385, .206, .985, .234), 36, WHT, mode='key', key=(255, 255, 255), t=(90, 190), speck=0)],
+    photo=ph(.33, .45, .62, 1.1), pb=(240, 74, 72), order='PTCF', credit=['THE COMPLETE', 'DOCUSERIES'], ft='e', fin=MINT, tgap=16)
+# Goldfinger (1964): the poster's brown-black, its cream slab lifted with the quotation marks, Bond and the golden arm
+std('goldfinger-1964', ('grad', [(0, (40, 20, 10)), (.5, (28, 13, 6)), (1, (12, 5, 2))]), (255, 236, 208),
+    L((.28, .81, .94, .866), 96, (255, 236, 208), mode='key', key=(255, 238, 214), t=(110, 210), speck=0),
+    photo=ph(.5, .41, .44, .66), pb=(212, 160, 70), order='TPSF', stick=PRC(['$1.99', '2 NIGHTS']), ft='d', fcol=(226, 178, 92), fin=RENTAL, seed=1964)
+# The Sound of Music (1965): white, the magenta lettering cut whole and kept in its steps, Maria mid-leap
+std('the-sound-of-music-1965', ('grad', [(0, (252, 252, 250)), (.75, (244, 246, 246)), (1, (150, 176, 120))]), (164, 0, 74),
+    LC([(.165, .152, .845, .325)], 168, cuts=[comp_cut(lambda a: (a[..., 0] - a[..., 1] > .2) & (a[..., 1] < .6), minf=.02, opn=1)]),
+    photo=ph(.36, .56, .56, 1.25), pb=(164, 0, 74), order='PTF', ft='a', fcol=(110, 0, 52), fin=OLD, seed=1965, side=6)
+# Invasion of the Body Snatchers (1956): orange into yellow, the brushed black lettering cut with its white edge, kept as set
+std('invasion-of-the-body-snatchers-1956', ('grad', [(0, (232, 78, 30)), (.5, (242, 112, 34)), (1, (250, 192, 50))]), (20, 14, 12),
+    LC([(.04, .415, .96, .572)], 160, cuts=[comp_cut(lambda a: (a.min(2) > .5) | (a.max(2) < .3), keep=lambda x, y: not (x > .3 and y > .72), minf=.004, opn=1)]),
+    photo=ph(.47, .735, .46, 1.12), pb=(20, 14, 12), order='PTF', ft='c', fin=RENTAL, seed=1956, side=6)
+# King Kong (1933): black, the yellow letters taken off their arch one by one and set level. A figure's arm hides the foot
+# of KONG's G on the poster, so that corner is filled in (gfix) before the cut
+_ky = lambda a: (a[..., 0] > .8) & (a[..., 1] > .7) & (a[..., 2] < .4)
+_k1, _k2 = (.005, .33, .5, .705), (.44, .55, .995, .765)
+def gfix(cut, box, pts, col, margin=6):
+    """an LC cut with a polygon (poster fractions) painted in first, where the artwork covers a corner of a letter"""
+    def fn(rgb):
+        cw, ch = Image.open(CUR['cover']).size; k = rgb.shape[1] / ((int(box[2] * cw) + margin) - max(0, int(box[0] * cw) - margin))
+        ox, oy = max(0, int(box[0] * cw) - margin), max(0, int(box[1] * ch) - margin); rgb = rgb.copy()
+        cv2.fillPoly(rgb, [np.int32([((x * cw - ox) * k, (y * ch - oy) * k) for x, y in pts])], col); return cut(rgb)
+    return fn
+_gp = [(.8005, .7165), (.8, .729), (.803, .74), (.81, .749), (.821, .7555), (.834, .758), (.848, .7565), (.862, .751), (.887, .727), (.8555, .7215), (.849, .7295), (.843, .7325), (.8385, .7305), (.837, .7255), (.838, .717)]
+std('king-kong-1933', ('grad', [(0, (196, 48, 16)), (.3, (70, 16, 10)), (.55, (14, 8, 10)), (1, (6, 6, 16))]), (255, 224, 0),
+    LC([_k1, _k2], 150, gapf=.3, cuts=[seq_cut(_ky, _k1, [(.101, .638), (.165, .571), (.26, .506), (.401, .463)]), gfix(seq_cut(_ky, _k2, [(.511, .638), (.642, .629), (.769, .645), (.874, .68)]), _k2, _gp, (255, 224, 0))]),
+    photo=ph(.38, .145, .62, .68), pb=(255, 224, 0), order='PTF', ft='a', fin=OLD, seed=1933)
+# A Hard Day's Night (1964): white, the fat black letters cut word by word onto one line, all four Beatles at the head
+_hb = lambda a: a.max(2) < .4
+_hn = (.015, .485, .985, .8)
+std('a-hard-day-s-night-1964', ('solid', (250, 250, 248)), (14, 14, 14),
+    LC([_hn] * 4, 122, gapf=.12, cuts=[comp_cut(_hb, keep=lambda x, y: x < .137, minf=.01), comp_cut(_hb, keep=lambda x, y: .137 < x < .53 and .05 < y < .4, minf=.05),
+        comp_cut(_hb, keep=lambda x, y: .137 < x < .53 and y > .5, minf=.05), comp_cut(_hb, keep=lambda x, y: x > .55 and y > .2, minf=.01)]),
+    photo=ph(.25, .41, .44, .5), photo2=ph(.745, .415, .46, .5), pb=(14, 14, 14), order='PpTF', ft='b', fin=OLD, seed=1964)
+# Harlan County U.S.A. (1976): newsprint grey-white, the black gothic lifted, the picket-line photograph run tall
+std('harlan-county-u-s-a-1976', ('grad', [(0, (232, 230, 224)), (.7, (222, 220, 214)), (1, (160, 158, 154))]), (18, 18, 18),
+    L((.02, .905, .985, .953), 62, (18, 18, 18), mode='key', key=(16, 16, 16), t=(80, 170), speck=0),
+    photo=ph(.55, .65, .62, 1.05), pb=(18, 18, 18), order='TPCF', credit=['DIRECTED BY', 'BARBARA KOPPLE'], ft='d', fin=OLD, seed=1976)
+# Fast Times at Ridgemont High (1982): the logo's yellow, FAST TIMES cut with its black shadow, the line under it lifted
+# white off the purple plate (Spicoli's hair crosses the plate itself)
+def _ft(a):
+    r = ((a[..., 0] > .55) & (a[..., 1] < .55) & (a[..., 2] < .5)).astype(np.uint8)
+    r = cv2.morphologyEx(r, cv2.MORPH_OPEN, np.ones((7, 7), np.uint8))
+    return (r > 0) | ((a.max(2) < .34) & (cv2.dilate(r, np.ones((45, 45), np.uint8)) > 0))  # the black only where it edges the red
+std('fast-times-at-ridgemont-high-1982', ('grad', [(0, (255, 226, 70)), (.7, (252, 212, 50)), (1, (226, 160, 30))]), (84, 62, 150),
+    [LC([(.13, .062, .92, .222)], 112, cuts=[comp_cut(_ft, minf=.05)]),
+     L((.2, .2, .785, .252), 44, WHT, mode='key', key=(255, 255, 255), t=(60, 130), speck=0, outline=((84, 62, 150), 4))],
+    photo=ph(.5, .5, .62, 1.15), pb=(84, 62, 150), order='PTSF', stick=RWD(), ft='e', fin=RENTAL, seed=1982, tgap=5)
+
 # The Recommendations shelf: its own file, run in this namespace
 exec(compile(open(os.path.join(os.path.dirname(os.path.abspath(__file__)), 'recs.py'), encoding='utf8').read(), 'recs.py', 'exec'))
 

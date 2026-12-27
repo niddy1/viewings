@@ -69,6 +69,28 @@
       "trailer": "DoHUfQKA_sc"
     },
     {
+      "title": "King Kong",
+      "year": 1933,
+      "rating": 3.5,
+      "rating10": 6.5,
+      "watched": "",
+      "tmdb": 244,
+      "tmdbKind": "movie",
+      "runtime": 100,
+      "director": "Merian C. Cooper",
+      "genres": [
+        "Adventure",
+        "Fantasy",
+        "Horror"
+      ],
+      "imdb": "tt0024216",
+      "poster": "posters/king-kong-1933.jpg",
+      "imdbRating": 7.9,
+      "imdbVotes": 97246,
+      "handDated": true,
+      "trailer": "H0WpKl2A_2k"
+    },
+    {
       "title": "Babes in Toyland",
       "rating": 4,
       "rating10": 8,
