@@ -30,7 +30,15 @@
       "poster": "posters/kwaidan-1964.jpg",
       "trailer": "YadApPG8W7Q",
       "aisle": 0,
-      "why": "Four ghost stories from Kobayashi, whose five films so far are all 9s."
+      "why": "Four ghost stories from Kobayashi, whose five films so far are all 9s.",
+      "like": [
+        "tt0056058",
+        "tt0061847",
+        "tt0053114",
+        "tt0046478",
+        "tt0058625",
+        "tt0050613"
+      ]
     },
     {
       "title": "Stalag 17",
@@ -48,7 +56,16 @@
       "poster": "posters/stalag-17-1953.jpg",
       "trailer": "nPT7bzA5Nis",
       "aisle": 0,
-      "why": "Wilder in a prison camp, with an informer in the hut."
+      "why": "Wilder in a prison camp, with an informer in the hut.",
+      "like": [
+        "tt0057115",
+        "tt0028950",
+        "tt0054407",
+        "tt0043014",
+        "tt0051201",
+        "tt0050212",
+        "tt0082096"
+      ]
     },
     {
       "title": "Once Upon a Time in the West",
@@ -65,7 +82,17 @@
       "poster": "posters/once-upon-a-time-in-the-west-1968.jpg",
       "trailer": "Yw-Av9BpC-w",
       "aisle": 0,
-      "why": "The missing Leone. The Dollars films scored 9, 9 and 10."
+      "why": "The missing Leone. The Dollars films scored 9, 9 and 10.",
+      "like": [
+        "tt0060196",
+        "tt0059578",
+        "tt0058461",
+        "tt0087843",
+        "tt0105695",
+        "tt3460252",
+        "tt1853728",
+        "tt0108358"
+      ]
     },
     {
       "title": "The Friends of Eddie Coyle",
@@ -83,7 +110,19 @@
       "poster": "posters/the-friends-of-eddie-coyle-1973.jpg",
       "trailer": "vWdqoPHW-F8",
       "aisle": 0,
-      "why": "Boston crooks, long before The Town and The Departed."
+      "why": "Boston crooks, long before The Town and The Departed.",
+      "like": [
+        "tt0840361",
+        "tt0407887",
+        "tt0452623",
+        "tt0327056",
+        "tt0077275",
+        "tt0074901",
+        "tt0077248",
+        "tt1600196",
+        "tt1764234",
+        "tt0119008"
+      ]
     },
     {
       "title": "Classe Tous Risques",
@@ -99,7 +138,15 @@
       "poster": "posters/classe-tous-risques-1960.jpg",
       "trailer": "6vzYX9zj2CQ",
       "aisle": 0,
-      "why": "From the novelist behind Le Trou. The poster calls it The Big Risk."
+      "why": "From the novelist behind Le Trou. The poster calls it The Big Risk.",
+      "like": [
+        "tt0054407",
+        "tt0046451",
+        "tt0048021",
+        "tt0065531",
+        "tt0047892",
+        "tt0053472"
+      ]
     },
     {
       "title": "The Executioner",
@@ -116,7 +163,16 @@
       "poster": "posters/the-executioner-1963.jpg",
       "trailer": "lUwO3YDulg0",
       "aisle": 0,
-      "why": "Spanish black comedy, for the Kind Hearts and Coronets shelf."
+      "why": "Spanish black comedy, for the Kind Hearts and Coronets shelf.",
+      "like": [
+        "tt0041546",
+        "tt0055601",
+        "tt0055913",
+        "tt0052216",
+        "tt1527793",
+        "tt0061781",
+        "tt3011894"
+      ]
     },
     {
       "title": "Sweet Smell of Success",
@@ -133,7 +189,16 @@
       "poster": "posters/sweet-smell-of-success-1957.jpg",
       "trailer": "gBbPlyHxj8c",
       "aisle": 0,
-      "why": "Newspapermen at their worst. A companion to Ace in the Hole."
+      "why": "Newspapermen at their worst. A companion to Ace in the Hole.",
+      "like": [
+        "tt0043338",
+        "tt0042192",
+        "tt0074958",
+        "tt2872718",
+        "tt0044829",
+        "tt0044876",
+        "tt0046187"
+      ]
     },
     {
       "title": "Le Doulos",
@@ -151,7 +216,16 @@
       "poster": "posters/le-doulos-1963.jpg",
       "trailer": "5-NbnHocnFk",
       "aisle": 0,
-      "why": "Melville, with informers."
+      "why": "Melville, with informers.",
+      "like": [
+        "tt0062229",
+        "tt0065531",
+        "tt0047892",
+        "tt0064040",
+        "tt0048021",
+        "tt0105236",
+        "tt0100150"
+      ]
     },
     {
       "title": "Mafioso",
@@ -169,7 +243,14 @@
       "poster": "posters/mafioso-1962.jpg",
       "trailer": "9SK_CyQazRk",
       "aisle": 0,
-      "why": "A family holiday in Sicily goes wrong."
+      "why": "A family holiday in Sicily goes wrong.",
+      "like": [
+        "tt0052216",
+        "tt0055913",
+        "tt0068646",
+        "tt0046521",
+        "tt0055320"
+      ]
     },
     {
       "title": "The Day of the Jackal",
@@ -186,7 +267,18 @@
       "poster": "posters/the-day-of-the-jackal-1973.jpg",
       "trailer": "2rY6hFgC0XI",
       "aisle": 0,
-      "why": "Pure procedure: one assassin, one detective."
+      "why": "Pure procedure: one assassin, one detective.",
+      "like": [
+        "tt0062229",
+        "tt1136617",
+        "tt0443706",
+        "tt0369339",
+        "tt0122690",
+        "tt0074860",
+        "tt0107206",
+        "tt0477348",
+        "tt0113277"
+      ]
     },
     {
       "title": "Red Beard",
@@ -202,7 +294,15 @@
       "poster": "posters/red-beard-1965.jpg",
       "trailer": "DM-0fWdlx1o",
       "aisle": 1,
-      "why": "The nearest Kurosawa to Ikiru."
+      "why": "The nearest Kurosawa to Ikiru.",
+      "like": [
+        "tt0044741",
+        "tt0057565",
+        "tt0050330",
+        "tt0041699",
+        "tt0047445",
+        "tt0054460"
+      ]
     },
     {
       "title": "Three Outlaw Samurai",
@@ -219,7 +319,15 @@
       "poster": "posters/three-outlaw-samurai-1964.jpg",
       "trailer": "i-yHW3drgs4",
       "aisle": 1,
-      "why": "A lean one, for anyone who likes Yojimbo and Sanjuro."
+      "why": "A lean one, for anyone who likes Yojimbo and Sanjuro.",
+      "like": [
+        "tt0055630",
+        "tt0056443",
+        "tt0047478",
+        "tt0060277",
+        "tt0056058",
+        "tt0051808"
+      ]
     },
     {
       "title": "Kill!",
@@ -235,7 +343,14 @@
       "tmdbKind": "movie",
       "poster": "posters/kill-1968.jpg",
       "aisle": 1,
-      "why": "The director of The Sword of Doom, in a comic mood."
+      "why": "The director of The Sword of Doom, in a comic mood.",
+      "like": [
+        "tt0060277",
+        "tt0056443",
+        "tt0055630",
+        "tt0266697",
+        "tt0058461"
+      ]
     },
     {
       "title": "The Twilight Samurai",
@@ -252,7 +367,14 @@
       "poster": "posters/the-twilight-samurai-2002.jpg",
       "trailer": "VAepcd9zwgg",
       "aisle": 1,
-      "why": "A poor clerk with a sword he would rather not draw."
+      "why": "A poor clerk with a sword he would rather not draw.",
+      "like": [
+        "tt0061847",
+        "tt0056058",
+        "tt0325710",
+        "tt0049710",
+        "tt0299977"
+      ]
     },
     {
       "title": "Dersu Uzala",
@@ -269,7 +391,17 @@
       "poster": "posters/dersu-uzala-1975.jpg",
       "trailer": "oXGB-dKchz8",
       "aisle": 1,
-      "why": "Kurosawa in the Siberian forest, for Alone in the Wilderness."
+      "why": "Kurosawa in the Siberian forest, for Alone in the Wilderness.",
+      "like": [
+        "tt0437806",
+        "tt2708794",
+        "tt0758758",
+        "tt0089881",
+        "tt0080979",
+        "tt1663202",
+        "tt0067959",
+        "tt0060107"
+      ]
     },
     {
       "title": "When a Woman Ascends the Stairs",
@@ -285,7 +417,15 @@
       "poster": "posters/when-a-woman-ascends-the-stairs-1960.jpg",
       "trailer": "ooW3aSKfsVA",
       "aisle": 1,
-      "why": "A Ginza bar hostess, running out of choices."
+      "why": "A Ginza bar hostess, running out of choices.",
+      "like": [
+        "tt0046438",
+        "tt0050783",
+        "tt0047445",
+        "tt0118694",
+        "tt0335266",
+        "tt0072417"
+      ]
     },
     {
       "title": "Onibaba",
@@ -301,7 +441,15 @@
       "poster": "posters/onibaba-1964.jpg",
       "trailer": "s2SkmwgU8qs",
       "aisle": 1,
-      "why": "Hunger and murder in the tall grass. For Woman in the Dunes."
+      "why": "Hunger and murder in the tall grass. For Woman in the Dunes.",
+      "like": [
+        "tt0058625",
+        "tt0046478",
+        "tt0060277",
+        "tt7984734",
+        "tt0055830",
+        "tt0050613"
+      ]
     },
     {
       "title": "Late Spring",
@@ -316,7 +464,16 @@
       "tmdbKind": "movie",
       "poster": "posters/late-spring-1949.jpg",
       "aisle": 1,
-      "why": "The Ozu to see after Tokyo Story."
+      "why": "The Ozu to see after Tokyo Story.",
+      "like": [
+        "tt0046438",
+        "tt27503384",
+        "tt8075192",
+        "tt0044741",
+        "tt0037558",
+        "tt13238346",
+        "tt5247022"
+      ]
     },
     {
       "title": "Le Deuxième Souffle",
@@ -334,7 +491,16 @@
       "poster": "posters/le-deuxieme-souffle-1966.jpg",
       "trailer": "SvmAdQr3iog",
       "aisle": 2,
-      "why": "An escaped gangster and one last job, just before Le Samouraï. The poster calls it Second Wind."
+      "why": "An escaped gangster and one last job, just before Le Samouraï. The poster calls it Second Wind.",
+      "like": [
+        "tt0062229",
+        "tt0065531",
+        "tt0047892",
+        "tt0046451",
+        "tt0048021",
+        "tt0064040",
+        "tt0083190"
+      ]
     },
     {
       "title": "Casque d'Or",
@@ -352,7 +518,15 @@
       "poster": "posters/casque-d-or-1952.jpg",
       "trailer": "d-f7-nnkQaI",
       "aisle": 2,
-      "why": "Becker again, after Le Trou and Touchez Pas au Grisbi."
+      "why": "Becker again, after Le Trou and Touchez Pas au Grisbi.",
+      "like": [
+        "tt0054407",
+        "tt0046451",
+        "tt0030643",
+        "tt0055032",
+        "tt0029957",
+        "tt0029453"
+      ]
     },
     {
       "title": "A Man Escaped",
@@ -369,7 +543,16 @@
       "poster": "posters/a-man-escaped-1956.jpg",
       "trailer": "o6nHFpKK6Lc",
       "aisle": 2,
-      "why": "The other great French prison break, beside Le Trou."
+      "why": "The other great French prison break, beside Le Trou.",
+      "like": [
+        "tt0054407",
+        "tt0057115",
+        "tt0111161",
+        "tt0028950",
+        "tt0039224",
+        "tt0064040",
+        "tt0070511"
+      ]
     },
     {
       "title": "Léon Morin, Priest",
@@ -386,7 +569,14 @@
       "poster": "posters/leon-morin-priest-1961.jpg",
       "trailer": "B7FveGpDq8s",
       "aisle": 2,
-      "why": "Belmondo in a cassock, in the occupied France of Army of Shadows."
+      "why": "Belmondo in a cassock, in the occupied France of Army of Shadows.",
+      "like": [
+        "tt0064040",
+        "tt0035753",
+        "tt0053472",
+        "tt0918927",
+        "tt0062229"
+      ]
     },
     {
       "title": "La Vérité",
@@ -403,7 +593,17 @@
       "poster": "posters/la-verite-1960.jpg",
       "trailer": "7SQc4dTGIOQ",
       "aisle": 2,
-      "why": "Clouzot in court, with Brigitte Bardot in the dock. The poster calls it The Truth."
+      "why": "Clouzot in court, with Brigitte Bardot in the dock. The poster calls it The Truth.",
+      "like": [
+        "tt0046911",
+        "tt0046268",
+        "tt0035753",
+        "tt0039739",
+        "tt0052561",
+        "tt17009710",
+        "tt0051201",
+        "tt0049189"
+      ]
     },
     {
       "title": "The Fire Within",
@@ -419,7 +619,15 @@
       "poster": "posters/the-fire-within-1963.jpg",
       "trailer": "DC0qrmIM0bw",
       "aisle": 2,
-      "why": "Malle at his bleakest, with the lead of Elevator to the Gallows."
+      "why": "Malle at his bleakest, with the lead of Elevator to the Gallows.",
+      "like": [
+        "tt0051378",
+        "tt0067778",
+        "tt0037884",
+        "tt0054189",
+        "tt4034228",
+        "tt0120265"
+      ]
     },
     {
       "title": "Lacombe, Lucien",
@@ -436,7 +644,14 @@
       "poster": "posters/lacombe-lucien-1974.jpg",
       "trailer": "ekSHBWYlJao",
       "aisle": 2,
-      "why": "A farm boy joins the wrong side. For Au Revoir les Enfants."
+      "why": "A farm boy joins the wrong side. For Au Revoir les Enfants.",
+      "like": [
+        "tt0092593",
+        "tt0067778",
+        "tt0064040",
+        "tt0035753",
+        "tt0091251"
+      ]
     },
     {
       "title": "Day for Night",
@@ -453,7 +668,17 @@
       "poster": "posters/day-for-night-1973.jpg",
       "trailer": "GmSpeM5Hj2A",
       "aisle": 2,
-      "why": "Truffaut on making a film. The four so far average 9.25."
+      "why": "Truffaut on making a film. The four so far average 9.25.",
+      "like": [
+        "tt0057345",
+        "tt0054389",
+        "tt0055032",
+        "tt0062695",
+        "tt0109707",
+        "tt0105151",
+        "tt2014338",
+        "tt0053198"
+      ]
     },
     {
       "title": "Small Change",
@@ -470,7 +695,15 @@
       "poster": "posters/small-change-1976.jpg",
       "trailer": "5cpxmlCJ118",
       "aisle": 2,
-      "why": "Truffaut and children again, sunnier than The 400 Blows."
+      "why": "Truffaut and children again, sunnier than The 400 Blows.",
+      "like": [
+        "tt0053198",
+        "tt0062695",
+        "tt0118849",
+        "tt1065073",
+        "tt0092593",
+        "tt5649144"
+      ]
     },
     {
       "title": "Children of Paradise",
@@ -487,7 +720,14 @@
       "poster": "posters/children-of-paradise-1945.jpg",
       "trailer": "GfqRRYDLKS8",
       "aisle": 2,
-      "why": "From the director of Port of Shadows, on a far larger stage."
+      "why": "From the director of Port of Shadows, on a far larger stage.",
+      "like": [
+        "tt0030643",
+        "tt0028950",
+        "tt0031885",
+        "tt0038348",
+        "tt0034583"
+      ]
     },
     {
       "title": "Eyes Without a Face",
@@ -505,7 +745,17 @@
       "poster": "posters/eyes-without-a-face-1960.jpg",
       "trailer": "CEjrg-L8lvs",
       "aisle": 2,
-      "why": "Elegant and horrible. The Skin I Live In owes it a great deal."
+      "why": "Elegant and horrible. The Skin I Live In owes it a great deal.",
+      "like": [
+        "tt1189073",
+        "tt0046911",
+        "tt0054167",
+        "tt0094964",
+        "tt0054215",
+        "tt0055830",
+        "tt14230458",
+        "tt1441395"
+      ]
     },
     {
       "title": "Coup de Torchon",
@@ -523,7 +773,15 @@
       "poster": "posters/coup-de-torchon-1981.jpg",
       "trailer": "mQq-htLBZ-k",
       "aisle": 2,
-      "why": "A Jim Thompson novel moved to colonial West Africa."
+      "why": "A Jim Thompson novel moved to colonial West Africa.",
+      "like": [
+        "tt0049406",
+        "tt0086979",
+        "tt0099703",
+        "tt0030643",
+        "tt0054460",
+        "tt1726669"
+      ]
     },
     {
       "title": "La Cérémonie",
@@ -540,7 +798,18 @@
       "poster": "posters/la-ceremonie-1995.jpg",
       "trailer": "2yTdbrL6MvM",
       "aisle": 2,
-      "why": "Servants and masters. For Parasite."
+      "why": "Servants and masters. For Parasite.",
+      "like": [
+        "tt6751668",
+        "tt0057490",
+        "tt3716530",
+        "tt0119167",
+        "tt0324133",
+        "tt17351924",
+        "tt4016934",
+        "tt0058249",
+        "tt0038787"
+      ]
     },
     {
       "title": "Out of the Past",
@@ -557,7 +826,18 @@
       "poster": "posters/out-of-the-past-1947.jpg",
       "trailer": "tLMHIPMQmsM",
       "aisle": 3,
-      "why": "Mitchum, a petrol station and a past. For The Killers."
+      "why": "Mitchum, a petrol station and a past. For The Killers.",
+      "like": [
+        "tt0038669",
+        "tt0036775",
+        "tt0033870",
+        "tt0038355",
+        "tt0041958",
+        "tt0048424",
+        "tt0034587",
+        "tt0780504",
+        "tt0399146"
+      ]
     },
     {
       "title": "In a Lonely Place",
@@ -576,7 +856,17 @@
       "poster": "posters/in-a-lonely-place-1950.jpg",
       "trailer": "68C2IFX60CU",
       "aisle": 3,
-      "why": "Bogart as a screenwriter who may have done it. The sour side of Sunset Boulevard."
+      "why": "Bogart as a screenwriter who may have done it. The sour side of Sunset Boulevard.",
+      "like": [
+        "tt0043014",
+        "tt0033870",
+        "tt0038355",
+        "tt0039302",
+        "tt0036855",
+        "tt0034248",
+        "tt0101410",
+        "tt0034583"
+      ]
     },
     {
       "title": "Kiss Me Deadly",
@@ -594,7 +884,16 @@
       "poster": "posters/kiss-me-deadly-1955.jpg",
       "trailer": "ss4AF91KOFw",
       "aisle": 3,
-      "why": "The private eye film gone feral. Pulp Fiction borrowed its glowing case."
+      "why": "The private eye film gone feral. Pulp Fiction borrowed its glowing case.",
+      "like": [
+        "tt0110912",
+        "tt0052311",
+        "tt0049406",
+        "tt0062138",
+        "tt0058390",
+        "tt0166924",
+        "tt0038355"
+      ]
     },
     {
       "title": "The Big Heat",
@@ -611,7 +910,16 @@
       "poster": "posters/the-big-heat-1953.jpg",
       "trailer": "ze6S3zZdSlA",
       "aisle": 3,
-      "why": "One honest cop, and Gloria Grahame with a pot of coffee nearby."
+      "why": "One honest cop, and Gloria Grahame with a pot of coffee nearby.",
+      "like": [
+        "tt0022100",
+        "tt0119488",
+        "tt0046187",
+        "tt0039224",
+        "tt0139654",
+        "tt0094226",
+        "tt0017136"
+      ]
     },
     {
       "title": "Nightmare Alley",
@@ -628,7 +936,15 @@
       "poster": "posters/nightmare-alley-1947.jpg",
       "trailer": "4G3SS4LZRoQ",
       "aisle": 3,
-      "why": "A carnival mind-reader on the way up, and then down."
+      "why": "A carnival mind-reader on the way up, and then down.",
+      "like": [
+        "tt0043338",
+        "tt0482571",
+        "tt0038669",
+        "tt0080678",
+        "tt0469494",
+        "tt0775489"
+      ]
     },
     {
       "title": "Odd Man Out",
@@ -646,7 +962,17 @@
       "poster": "posters/odd-man-out-1947.jpg",
       "trailer": "EsLLfuNOvws",
       "aisle": 3,
-      "why": "A wounded man and one long night, two years before The Third Man."
+      "why": "A wounded man and one long night, two years before The Third Man.",
+      "like": [
+        "tt0041959",
+        "tt0107207",
+        "tt0040662",
+        "tt0088680",
+        "tt4846232",
+        "tt0037558",
+        "tt0780536",
+        "tt0042788"
+      ]
     },
     {
       "title": "The Fallen Idol",
@@ -663,7 +989,15 @@
       "poster": "posters/the-fallen-idol-1948.jpg",
       "trailer": "ZU8nIwPEpus",
       "aisle": 3,
-      "why": "Reed and Graham Greene, just before The Third Man."
+      "why": "Reed and Graham Greene, just before The Third Man.",
+      "like": [
+        "tt0041959",
+        "tt0054152",
+        "tt0056592",
+        "tt0048424",
+        "tt0030341",
+        "tt0783233"
+      ]
     },
     {
       "title": "The Set-Up",
@@ -679,7 +1013,18 @@
       "tmdbKind": "movie",
       "poster": "posters/the-set-up-1949.jpg",
       "aisle": 3,
-      "why": "A boxer, a fixed fight and seventy-three minutes."
+      "why": "A boxer, a fixed fight and seventy-three minutes.",
+      "like": [
+        "tt0081398",
+        "tt0049291",
+        "tt0075148",
+        "tt0038669",
+        "tt1125849",
+        "tt0405159",
+        "tt0054997",
+        "tt0208092",
+        "tt0039224"
+      ]
     },
     {
       "title": "Criss Cross",
@@ -696,7 +1041,15 @@
       "poster": "posters/criss-cross-1949.jpg",
       "trailer": "iGP0fwE0ZFA",
       "aisle": 3,
-      "why": "The director and star of The Killers, three years on."
+      "why": "The director and star of The Killers, three years on.",
+      "like": [
+        "tt0038669",
+        "tt0036775",
+        "tt0049406",
+        "tt0039224",
+        "tt0048021",
+        "tt0042208"
+      ]
     },
     {
       "title": "Scarlet Street",
@@ -713,7 +1066,16 @@
       "poster": "posters/scarlet-street-1945.jpg",
       "trailer": "dGZj1mNo2vE",
       "aisle": 3,
-      "why": "Edward G. Robinson again, after Double Indemnity, and much worse off."
+      "why": "Edward G. Robinson again, after Double Indemnity, and much worse off.",
+      "like": [
+        "tt0036775",
+        "tt0022100",
+        "tt0029957",
+        "tt0040506",
+        "tt0037008",
+        "tt0110308",
+        "tt1924396"
+      ]
     },
     {
       "title": "Bad Day at Black Rock",
@@ -733,7 +1095,17 @@
       "poster": "posters/bad-day-at-black-rock-1955.jpg",
       "trailer": "17nCYAayWMQ",
       "aisle": 3,
-      "why": "A stranger, a silent town and 81 minutes. From the director of The Great Escape."
+      "why": "A stranger, a silent town and 81 minutes. From the director of The Great Escape.",
+      "like": [
+        "tt0057115",
+        "tt0057565",
+        "tt0105695",
+        "tt0056592",
+        "tt2582782",
+        "tt5362988",
+        "tt0477348",
+        "tt5027774"
+      ]
     },
     {
       "title": "The Thin Man",
@@ -751,7 +1123,17 @@
       "poster": "posters/the-thin-man-1934.jpg",
       "trailer": "KIpibljj-Ec",
       "aisle": 4,
-      "why": "A murder solved between cocktails."
+      "why": "A murder solved between cocktails.",
+      "like": [
+        "tt0056923",
+        "tt0033870",
+        "tt0074937",
+        "tt0028010",
+        "tt0027440",
+        "tt0373469",
+        "tt0107507",
+        "tt8946378"
+      ]
     },
     {
       "title": "Trouble in Paradise",
@@ -768,7 +1150,16 @@
       "tmdbKind": "movie",
       "poster": "posters/trouble-in-paradise-1932.jpg",
       "aisle": 4,
-      "why": "Two thieves in love. For Charade and The Lady Eve."
+      "why": "Two thieves in love. For Charade and The Lady Eve.",
+      "like": [
+        "tt0056923",
+        "tt0033804",
+        "tt0035446",
+        "tt0048728",
+        "tt0025316",
+        "tt0240772",
+        "tt0058672"
+      ]
     },
     {
       "title": "The Shop Around the Corner",
@@ -786,7 +1177,16 @@
       "poster": "posters/the-shop-around-the-corner-1940.jpg",
       "trailer": "1pJLZ6mhKp4",
       "aisle": 4,
-      "why": "James Stewart behind a counter. A Christmas film, should one be wanted."
+      "why": "James Stewart behind a counter. A Christmas film, should one be wanted.",
+      "like": [
+        "tt0035446",
+        "tt0038650",
+        "tt0032904",
+        "tt0053604",
+        "tt14849194",
+        "tt0031679",
+        "tt0125439"
+      ]
     },
     {
       "title": "Ball of Fire",
@@ -804,7 +1204,16 @@
       "poster": "posters/ball-of-fire-1941.jpg",
       "trailer": "74cN0TJdjPM",
       "aisle": 4,
-      "why": "Hawks directing a script co-written by Billy Wilder."
+      "why": "Hawks directing a script co-written by Billy Wilder.",
+      "like": [
+        "tt0032599",
+        "tt0029947",
+        "tt0033804",
+        "tt0053291",
+        "tt0037382",
+        "tt0036775",
+        "tt0029583"
+      ]
     },
     {
       "title": "It's a Gift",
@@ -820,7 +1229,14 @@
       "poster": "posters/it-s-a-gift-1934.jpg",
       "trailer": "tlWmHy1knOc",
       "aisle": 4,
-      "why": "W.C. Fields, after The Bank Dick."
+      "why": "W.C. Fields, after The Bank Dick.",
+      "like": [
+        "tt0032234",
+        "tt0028010",
+        "tt0046487",
+        "tt0015864",
+        "tt0021749"
+      ]
     },
     {
       "title": "Whisky Galore!",
@@ -837,7 +1253,15 @@
       "poster": "posters/whisky-galore-1949.jpg",
       "trailer": "THriYNnq7iQ",
       "aisle": 4,
-      "why": "Ealing again, from the director of The Ladykillers."
+      "why": "Ealing again, from the director of The Ladykillers.",
+      "like": [
+        "tt0048281",
+        "tt0044829",
+        "tt0044876",
+        "tt0041546",
+        "tt0166396",
+        "tt0050456"
+      ]
     },
     {
       "title": "A Shot in the Dark",
@@ -855,7 +1279,16 @@
       "poster": "posters/a-shot-in-the-dark-1964.jpg",
       "trailer": "y6elEZvYS7w",
       "aisle": 4,
-      "why": "Clouseau, in a better film than The Pink Panther."
+      "why": "Clouseau, in a better film than The Pink Panther.",
+      "like": [
+        "tt0057413",
+        "tt0063415",
+        "tt0074937",
+        "tt0057012",
+        "tt0088930",
+        "tt0058672",
+        "tt0027439"
+      ]
     },
     {
       "title": "What's Up, Doc?",
@@ -873,7 +1306,17 @@
       "poster": "posters/what-s-up-doc-1972.jpg",
       "trailer": "xpThOyG1EVI",
       "aisle": 4,
-      "why": "Screwball, from the director of Paper Moon."
+      "why": "Screwball, from the director of Paper Moon.",
+      "like": [
+        "tt0070510",
+        "tt0029947",
+        "tt0032599",
+        "tt0067328",
+        "tt0057193",
+        "tt0033804",
+        "tt0095159",
+        "tt0093822"
+      ]
     },
     {
       "title": "The Last of Sheila",
@@ -891,7 +1334,18 @@
       "poster": "posters/the-last-of-sheila-1973.jpg",
       "trailer": "NPHMoDpCHU8",
       "aisle": 4,
-      "why": "A murder game on a yacht. For Knives Out."
+      "why": "A murder game on a yacht. For Knives Out.",
+      "like": [
+        "tt8946378",
+        "tt0069281",
+        "tt0074937",
+        "tt0037515",
+        "tt0071877",
+        "tt0119174",
+        "tt0088930",
+        "tt0280707",
+        "tt0054215"
+      ]
     },
     {
       "title": "The Life and Death of Colonel Blimp",
@@ -908,7 +1362,17 @@
       "tmdbKind": "movie",
       "poster": "posters/the-life-and-death-of-colonel-blimp-1943.jpg",
       "aisle": 4,
-      "why": "Forty years of one English soldier. For Tunes of Glory."
+      "why": "Forty years of one English soldier. For Tunes of Glory.",
+      "like": [
+        "tt0054412",
+        "tt0056172",
+        "tt0072684",
+        "tt0054167",
+        "tt0028950",
+        "tt0050825",
+        "tt2278388",
+        "tt0033152"
+      ]
     },
     {
       "title": "8½",
@@ -924,7 +1388,20 @@
       "poster": "posters/8-1-2-1963.jpg",
       "trailer": "4CjMvGBY_lI",
       "aisle": 5,
-      "why": "The one large gap among the Fellinis."
+      "why": "The one large gap among the Fellinis.",
+      "like": [
+        "tt0053779",
+        "tt0071129",
+        "tt0046521",
+        "tt0047528",
+        "tt0059229",
+        "tt0383028",
+        "tt8291806",
+        "tt0057345",
+        "tt2358891",
+        "tt0268126",
+        "tt2562232"
+      ]
     },
     {
       "title": "Il Sorpasso",
@@ -942,7 +1419,16 @@
       "poster": "posters/il-sorpasso-1962.jpg",
       "trailer": "bFf2VID8-qg",
       "aisle": 5,
-      "why": "Two strangers, a fast car and an Italian holiday weekend."
+      "why": "Two strangers, a fast car and an Italian holiday weekend.",
+      "like": [
+        "tt0046521",
+        "tt0052216",
+        "tt0055320",
+        "tt0245574",
+        "tt0053779",
+        "tt0064115",
+        "tt0095953"
+      ]
     },
     {
       "title": "Seduced and Abandoned",
@@ -958,7 +1444,13 @@
       "tmdbKind": "movie",
       "poster": "posters/seduced-and-abandoned-1964.jpg",
       "aisle": 5,
-      "why": "Germi's follow-up to Divorce Italian Style."
+      "why": "Germi's follow-up to Divorce Italian Style.",
+      "like": [
+        "tt0055913",
+        "tt0052216",
+        "tt0071129",
+        "tt0041546"
+      ]
     },
     {
       "title": "Rocco and His Brothers",
@@ -976,7 +1468,16 @@
       "poster": "posters/rocco-and-his-brothers-1960.jpg",
       "trailer": "54IuJ8ivZl0",
       "aisle": 5,
-      "why": "A southern family comes apart in Milan, with Delon."
+      "why": "A southern family comes apart in Milan, with Delon.",
+      "like": [
+        "tt0054189",
+        "tt0081398",
+        "tt0040522",
+        "tt0047296",
+        "tt0062229",
+        "tt0068646",
+        "tt0071562"
+      ]
     },
     {
       "title": "Investigation of a Citizen Above Suspicion",
@@ -993,7 +1494,17 @@
       "poster": "posters/investigation-of-a-citizen-above-suspicion-1970.jpg",
       "trailer": "PfXZVqdLKcE",
       "aisle": 5,
-      "why": "A police chief commits murder and dares anyone to notice."
+      "why": "A police chief commits murder and dares anyone to notice.",
+      "like": [
+        "tt0071360",
+        "tt0057427",
+        "tt0066921",
+        "tt0057565",
+        "tt0058946",
+        "tt0054460",
+        "tt0052311",
+        "tt0022100"
+      ]
     },
     {
       "title": "Il Bidone",
@@ -1010,7 +1521,15 @@
       "poster": "posters/il-bidone-1955.jpg",
       "trailer": "ctmQQQhg1VQ",
       "aisle": 5,
-      "why": "Fellini's con men, between La Strada and Nights of Cabiria. The poster calls it The Swindle."
+      "why": "Fellini's con men, between La Strada and Nights of Cabiria. The poster calls it The Swindle.",
+      "like": [
+        "tt0047528",
+        "tt0050783",
+        "tt0046521",
+        "tt0070735",
+        "tt0247586",
+        "tt0045274"
+      ]
     },
     {
       "title": "The Shop on Main Street",
@@ -1027,7 +1546,15 @@
       "poster": "posters/the-shop-on-main-street-1965.jpg",
       "trailer": "gvZE9Yuxkyg",
       "aisle": 5,
-      "why": "A mild man offered a shop that is not his to take."
+      "why": "A mild man offered a shop that is not his to take.",
+      "like": [
+        "tt0092593",
+        "tt0118799",
+        "tt0108052",
+        "tt0253474",
+        "tt0045274",
+        "tt0061781"
+      ]
     },
     {
       "title": "Closely Watched Trains",
@@ -1045,7 +1572,15 @@
       "poster": "posters/closely-watched-trains-1966.jpg",
       "trailer": "Igc0Jp62kEg",
       "aisle": 5,
-      "why": "A Czech railway station, for those who liked Il Posto. The poster calls it Closely Observed Trains."
+      "why": "A Czech railway station, for those who liked Il Posto. The poster calls it Closely Observed Trains.",
+      "like": [
+        "tt0055320",
+        "tt0061781",
+        "tt0055981",
+        "tt0056868",
+        "tt2584384",
+        "tt0062695"
+      ]
     },
     {
       "title": "Dekalog",
@@ -1060,7 +1595,16 @@
       "tmdbKind": "tv",
       "poster": "posters/dekalog-1989.jpg",
       "aisle": 5,
-      "why": "Ten parts, about an hour each, from the director of Three Colors."
+      "why": "Ten parts, about an hour each, from the director of Three Colors.",
+      "like": [
+        "tt0108394",
+        "tt0111507",
+        "tt0111495",
+        "tt0175880",
+        "tt1832382",
+        "tt0108122",
+        "tt0055320"
+      ]
     },
     {
       "title": "The Double Life of Véronique",
@@ -1077,7 +1621,16 @@
       "poster": "posters/the-double-life-of-veronique-1991.jpg",
       "trailer": "_baGBH7_G4U",
       "aisle": 5,
-      "why": "Irène Jacob, three years before Three Colors: Red."
+      "why": "Irène Jacob, three years before Three Colors: Red.",
+      "like": [
+        "tt0111495",
+        "tt0108394",
+        "tt0060827",
+        "tt0211915",
+        "tt0166924",
+        "tt13238346",
+        "tt0052357"
+      ]
     },
     {
       "title": "Death of a Cyclist",
@@ -1094,7 +1647,16 @@
       "tmdbKind": "movie",
       "poster": "posters/death-of-a-cyclist-1955.jpg",
       "aisle": 5,
-      "why": "Two lovers, one accident, and Franco's Spain."
+      "why": "Two lovers, one accident, and Franco's Spain.",
+      "like": [
+        "tt0051378",
+        "tt0046911",
+        "tt0055601",
+        "tt0416320",
+        "tt0044079",
+        "tt4857264",
+        "tt0057345"
+      ]
     },
     {
       "title": "The Long Goodbye",
@@ -1113,7 +1675,19 @@
       "poster": "posters/the-long-goodbye-1973.jpg",
       "trailer": "XqLUx8RF0EQ",
       "aisle": 6,
-      "why": "Philip Marlowe and his cat. An ancestor of The Big Lebowski."
+      "why": "Philip Marlowe and his cat. An ancestor of The Big Lebowski.",
+      "like": [
+        "tt0118715",
+        "tt0071315",
+        "tt0038355",
+        "tt0108122",
+        "tt0105151",
+        "tt0393109",
+        "tt0067411",
+        "tt3799694",
+        "tt0280707",
+        "tt0373469"
+      ]
     },
     {
       "title": "The Last Detail",
@@ -1130,7 +1704,15 @@
       "poster": "posters/the-last-detail-1973.jpg",
       "trailer": "6ZUfuN2DNJ0",
       "aisle": 6,
-      "why": "Nicholson escorts a prisoner. Written by Robert Towne, a year before Chinatown."
+      "why": "Nicholson escorts a prisoner. Written by Robert Towne, a year before Chinatown.",
+      "like": [
+        "tt0071315",
+        "tt0073486",
+        "tt14849194",
+        "tt0095631",
+        "tt0061512",
+        "tt0066892"
+      ]
     },
     {
       "title": "Five Easy Pieces",
@@ -1146,7 +1728,17 @@
       "poster": "posters/five-easy-pieces-1970.jpg",
       "trailer": "VkcXtLz-BaM",
       "aisle": 6,
-      "why": "Nicholson, a piano and an argument over toast."
+      "why": "Nicholson, a piano and an argument over toast.",
+      "like": [
+        "tt0073486",
+        "tt0061722",
+        "tt0066892",
+        "tt0067328",
+        "tt2042568",
+        "tt4034228",
+        "tt0064665",
+        "tt0072417"
+      ]
     },
     {
       "title": "The Taking of Pelham One Two Three",
@@ -1165,7 +1757,19 @@
       "poster": "posters/the-taking-of-pelham-one-two-three-1974.jpg",
       "trailer": "lFl_XI3H1Z0",
       "aisle": 6,
-      "why": "A hijacked subway train and a very New York sense of humour."
+      "why": "A hijacked subway train and a very New York sense of humour.",
+      "like": [
+        "tt0072890",
+        "tt0454848",
+        "tt0105236",
+        "tt0095016",
+        "tt0113277",
+        "tt0080120",
+        "tt4846232",
+        "tt5727208",
+        "tt0057565",
+        "tt0112864"
+      ]
     },
     {
       "title": "Charley Varrick",
@@ -1182,7 +1786,18 @@
       "poster": "posters/charley-varrick-1973.jpg",
       "trailer": "TxaqjQWQVAk",
       "aisle": 6,
-      "why": "Walter Matthau robs the wrong bank."
+      "why": "Walter Matthau robs the wrong bank.",
+      "like": [
+        "tt0068638",
+        "tt0070735",
+        "tt0477348",
+        "tt0072890",
+        "tt0083190",
+        "tt0058262",
+        "tt0062138",
+        "tt0067800",
+        "tt0200465"
+      ]
     },
     {
       "title": "Sorcerer",
@@ -1200,7 +1815,17 @@
       "poster": "posters/sorcerer-1977.jpg",
       "trailer": "3BDbIzovuos",
       "aisle": 6,
-      "why": "The Wages of Fear, retold."
+      "why": "The Wages of Fear, retold.",
+      "like": [
+        "tt0046268",
+        "tt0068182",
+        "tt0068473",
+        "tt0078788",
+        "tt0090180",
+        "tt0071249",
+        "tt0040897",
+        "tt5727208"
+      ]
     },
     {
       "title": "Being There",
@@ -1217,7 +1842,18 @@
       "poster": "posters/being-there-1979.jpg",
       "trailer": "oOOghKacg40",
       "aisle": 6,
-      "why": "Peter Sellers at his quietest."
+      "why": "Peter Sellers at his quietest.",
+      "like": [
+        "tt0057012",
+        "tt0063415",
+        "tt0074958",
+        "tt0109830",
+        "tt0120885",
+        "tt4686844",
+        "tt0031679",
+        "tt0074851",
+        "tt0069198"
+      ]
     },
     {
       "title": "Scarecrow",
@@ -1233,7 +1869,16 @@
       "poster": "posters/scarecrow-1973.jpg",
       "trailer": "qWwZbb-tl_4",
       "aisle": 6,
-      "why": "Hackman and Pacino, hitchhiking."
+      "why": "Hackman and Pacino, hitchhiking.",
+      "like": [
+        "tt0064665",
+        "tt0072890",
+        "tt0047528",
+        "tt0071360",
+        "tt0070379",
+        "tt0074901",
+        "tt0070511"
+      ]
     },
     {
       "title": "The King of Comedy",
@@ -1250,7 +1895,18 @@
       "poster": "posters/the-king-of-comedy-1982.jpg",
       "trailer": "0wVhCCo02P4",
       "aisle": 6,
-      "why": "Scorsese just before After Hours, and quite as uncomfortable."
+      "why": "Scorsese just before After Hours, and quite as uncomfortable.",
+      "like": [
+        "tt0088680",
+        "tt0075314",
+        "tt7286456",
+        "tt0074958",
+        "tt2872718",
+        "tt0081398",
+        "tt0125664",
+        "tt32916440",
+        "tt7214762"
+      ]
     },
     {
       "title": "Cutter's Way",
@@ -1269,7 +1925,16 @@
       "poster": "posters/cutter-s-way-1981.jpg",
       "trailer": "q1qmICHfW1I",
       "aisle": 6,
-      "why": "Jeff Bridges in a California mystery, for Chinatown."
+      "why": "Jeff Bridges in a California mystery, for Chinatown.",
+      "like": [
+        "tt0071315",
+        "tt0118715",
+        "tt0071360",
+        "tt0082085",
+        "tt0393109",
+        "tt0443706",
+        "tt2582782"
+      ]
     },
     {
       "title": "The French Connection",
@@ -1287,7 +1952,19 @@
       "poster": "posters/the-french-connection-1971.jpg",
       "trailer": "T76K3RxJY0A",
       "aisle": 6,
-      "why": "New York, a car and an elevated train."
+      "why": "New York, a car and an elevated train.",
+      "like": [
+        "tt0113277",
+        "tt0072890",
+        "tt0090180",
+        "tt0407887",
+        "tt0765429",
+        "tt0071360",
+        "tt0074860",
+        "tt4136056",
+        "tt3397884",
+        "tt1726669"
+      ]
     },
     {
       "title": "A New Leaf",
@@ -1304,7 +1981,16 @@
       "poster": "posters/a-new-leaf-1971.jpg",
       "trailer": "fDmlWbT7pYQ",
       "aisle": 6,
-      "why": "A ruined playboy marries for money, intending murder. Matthau, with a valet."
+      "why": "A ruined playboy marries for money, intending murder. Matthau, with a valet.",
+      "like": [
+        "tt0074901",
+        "tt0033804",
+        "tt0041546",
+        "tt0056923",
+        "tt0061722",
+        "tt0272338",
+        "tt0075686"
+      ]
     },
     {
       "title": "The Official Story",
@@ -1321,7 +2007,16 @@
       "poster": "posters/the-official-story-1985.jpg",
       "trailer": "4IbHh9ixyxQ",
       "aisle": 7,
-      "why": "A teacher begins to wonder where her daughter came from."
+      "why": "A teacher begins to wonder where her daughter came from.",
+      "like": [
+        "tt1305806",
+        "tt14961016",
+        "tt0084335",
+        "tt6155172",
+        "tt0405094",
+        "tt1255953",
+        "tt1832382"
+      ]
     },
     {
       "title": "Son of the Bride",
@@ -1339,7 +2034,15 @@
       "poster": "posters/son-of-the-bride-2001.jpg",
       "trailer": "W-bp_E0Xq7w",
       "aisle": 7,
-      "why": "The director and star of The Secret in Their Eyes, eight years earlier."
+      "why": "The director and star of The Secret in Their Eyes, eight years earlier.",
+      "like": [
+        "tt1305806",
+        "tt0247586",
+        "tt0476735",
+        "tt3011894",
+        "tt0055320",
+        "tt0095765"
+      ]
     },
     {
       "title": "The Aura",
@@ -1356,7 +2059,15 @@
       "poster": "posters/the-aura-2005.jpg",
       "trailer": "Rw3lZzTy5QE",
       "aisle": 7,
-      "why": "The only other feature by the director of Nine Queens."
+      "why": "The only other feature by the director of Nine Queens.",
+      "like": [
+        "tt0247586",
+        "tt1305806",
+        "tt0278504",
+        "tt0209144",
+        "tt0049406",
+        "tt1235841"
+      ]
     },
     {
       "title": "Waiting for the Hearse",
@@ -1371,7 +2082,14 @@
       "tmdbKind": "movie",
       "poster": "posters/waiting-for-the-hearse-1985.jpg",
       "aisle": 7,
-      "why": "Esperando la carroza. Much of Buenos Aires can quote it."
+      "why": "Esperando la carroza. Much of Buenos Aires can quote it.",
+      "like": [
+        "tt3011894",
+        "tt0449059",
+        "tt8946378",
+        "tt0441909",
+        "tt0048750"
+      ]
     },
     {
       "title": "The Clan",
@@ -1388,7 +2106,16 @@
       "tmdbKind": "movie",
       "poster": "posters/the-clan-2015.jpg",
       "aisle": 7,
-      "why": "A respectable family in San Isidro, with kidnapping victims in the house."
+      "why": "A respectable family in San Isidro, with kidnapping victims in the house.",
+      "like": [
+        "tt1305806",
+        "tt3011894",
+        "tt0099685",
+        "tt0861739",
+        "tt7297954",
+        "tt2106476",
+        "tt14961016"
+      ]
     },
     {
       "title": "Time for Revenge",
@@ -1406,7 +2133,14 @@
       "poster": "posters/time-for-revenge-1981.jpg",
       "trailer": "C-6ExvULsC0",
       "aisle": 7,
-      "why": "One man's swindle against his employer, made under the dictatorship."
+      "why": "One man's swindle against his employer, made under the dictatorship.",
+      "like": [
+        "tt0247586",
+        "tt0071360",
+        "tt0077248",
+        "tt1305806",
+        "tt0465538"
+      ]
     },
     {
       "title": "Argentina, 1985",
@@ -1424,7 +2158,16 @@
       "poster": "posters/argentina-1985-2022.jpg",
       "trailer": "a4iiyPOM6rA",
       "aisle": 7,
-      "why": "Darín prosecutes the juntas."
+      "why": "Darín prosecutes the juntas.",
+      "like": [
+        "tt1305806",
+        "tt14961016",
+        "tt0055031",
+        "tt1895587",
+        "tt0104257",
+        "tt0050083",
+        "tt27847051"
+      ]
     },
     {
       "title": "Mother",
@@ -1442,7 +2185,16 @@
       "poster": "posters/mother-2009.jpg",
       "trailer": "0oBwQHWeYxo",
       "aisle": 8,
-      "why": "Bong, after Memories of Murder."
+      "why": "Bong, after Memories of Murder.",
+      "like": [
+        "tt0353969",
+        "tt6751668",
+        "tt1706620",
+        "tt1190539",
+        "tt1255953",
+        "tt1392214",
+        "tt0096163"
+      ]
     },
     {
       "title": "Joint Security Area",
@@ -1460,7 +2212,16 @@
       "poster": "posters/joint-security-area-2000.jpg",
       "trailer": "k-pH4q72_e4",
       "aisle": 8,
-      "why": "A shooting on the border, and four soldiers' versions of it."
+      "why": "A shooting on the border, and four soldiers' versions of it.",
+      "like": [
+        "tt0364569",
+        "tt4016934",
+        "tt1527793",
+        "tt0042876",
+        "tt0104257",
+        "tt0353969",
+        "tt1588170"
+      ]
     },
     {
       "title": "Decision to Leave",
@@ -1478,7 +2239,18 @@
       "poster": "posters/decision-to-leave-2022.jpg",
       "trailer": "97YCtcT470g",
       "aisle": 8,
-      "why": "A detective and his suspect. The Park before No Other Choice."
+      "why": "A detective and his suspect. The Park before No Other Choice.",
+      "like": [
+        "tt1527793",
+        "tt4016934",
+        "tt0364569",
+        "tt0052357",
+        "tt0118694",
+        "tt5776858",
+        "tt0038787",
+        "tt0037008",
+        "tt0103772"
+      ]
     },
     {
       "title": "Burning",
@@ -1496,7 +2268,18 @@
       "poster": "posters/burning-2018.jpg",
       "trailer": "oihHs2Errwk",
       "aisle": 8,
-      "why": "A disappearance that declines to explain itself."
+      "why": "A disappearance that declines to explain itself.",
+      "like": [
+        "tt6751668",
+        "tt0353969",
+        "tt0096163",
+        "tt0443706",
+        "tt0134119",
+        "tt2267998",
+        "tt17351924",
+        "tt8075192",
+        "tt1360860"
+      ]
     },
     {
       "title": "Brother's Keeper",
@@ -1512,7 +2295,17 @@
       "poster": "posters/brother-s-keeper-1992.jpg",
       "trailer": "shWoWvaaTm4",
       "aisle": 9,
-      "why": "By the makers of Paradise Lost, four years earlier."
+      "why": "By the makers of Paradise Lost, four years earlier.",
+      "like": [
+        "tt0117293",
+        "tt0096257",
+        "tt0342172",
+        "tt0388644",
+        "tt0109508",
+        "tt0239894",
+        "tt6792200",
+        "tt0181288"
+      ]
     },
     {
       "title": "The Look of Silence",
@@ -1529,7 +2322,15 @@
       "poster": "posters/the-look-of-silence-2014.jpg",
       "trailer": "iUnMbG0FzdQ",
       "aisle": 9,
-      "why": "The companion to The Act of Killing."
+      "why": "The companion to The Act of Killing.",
+      "like": [
+        "tt2375605",
+        "tt0048434",
+        "tt0071604",
+        "tt0342172",
+        "tt8267604",
+        "tt0058946"
+      ]
     },
     {
       "title": "Man on Wire",
@@ -1545,7 +2346,17 @@
       "poster": "posters/man-on-wire-2008.jpg",
       "trailer": "YW1b3G2MN3Q",
       "aisle": 9,
-      "why": "A tightrope walk between the Twin Towers, told as a heist."
+      "why": "A tightrope walk between the Twin Towers, told as a heist.",
+      "like": [
+        "tt7775622",
+        "tt11790780",
+        "tt1966604",
+        "tt1587707",
+        "tt2499076",
+        "tt2125608",
+        "tt2400291",
+        "tt0150230"
+      ]
     },
     {
       "title": "Grizzly Man",
@@ -1561,7 +2372,17 @@
       "poster": "posters/grizzly-man-2005.jpg",
       "trailer": "uWA7GtDmNFU",
       "aisle": 9,
-      "why": "Into the Wild, with bears and Herzog."
+      "why": "Into the Wild, with bears and Herzog.",
+      "like": [
+        "tt0758758",
+        "tt0437806",
+        "tt0068182",
+        "tt1972663",
+        "tt2305051",
+        "tt0109508",
+        "tt0181288",
+        "tt1152758"
+      ]
     },
     {
       "title": "Hearts of Darkness: A Filmmaker's Apocalypse",
@@ -1577,7 +2398,16 @@
       "poster": "posters/hearts-of-darkness-a-filmmaker-s-apocalypse-1991.jpg",
       "trailer": "hlyx_lPtcgQ",
       "aisle": 9,
-      "why": "How Apocalypse Now nearly finished everyone involved."
+      "why": "How Apocalypse Now nearly finished everyone involved.",
+      "like": [
+        "tt0078788",
+        "tt0181288",
+        "tt0068182",
+        "tt0072962",
+        "tt2014338",
+        "tt0093058",
+        "tt0091763"
+      ]
     },
     {
       "title": "The Fog of War",
@@ -1593,7 +2423,16 @@
       "poster": "posters/the-fog-of-war-2003.jpg",
       "trailer": "VgA98V1Ubk8",
       "aisle": 9,
-      "why": "From the director of The Thin Blue Line."
+      "why": "From the director of The Thin Blue Line.",
+      "like": [
+        "tt0096257",
+        "tt0071604",
+        "tt0310793",
+        "tt5275892",
+        "tt15398776",
+        "tt0057012",
+        "tt2375605"
+      ]
     },
     {
       "title": "A Simple Plan",
@@ -1611,7 +2450,17 @@
       "poster": "posters/a-simple-plan-1998.jpg",
       "trailer": "Li8aZUd6O9A",
       "aisle": 10,
-      "why": "Snow, a bag of money and poor decisions. For Fargo."
+      "why": "Snow, a bag of money and poor decisions. For Fargo.",
+      "like": [
+        "tt0116282",
+        "tt0477348",
+        "tt0086979",
+        "tt0040897",
+        "tt0292963",
+        "tt2359024",
+        "tt1821549",
+        "tt1392214"
+      ]
     },
     {
       "title": "Lone Star",
@@ -1629,7 +2478,17 @@
       "poster": "posters/lone-star-1996.jpg",
       "trailer": "plMNsde4_-M",
       "aisle": 10,
-      "why": "A skeleton turns up on the Texas border."
+      "why": "A skeleton turns up on the Texas border.",
+      "like": [
+        "tt0116282",
+        "tt0105695",
+        "tt0477348",
+        "tt2582782",
+        "tt0108122",
+        "tt0353969",
+        "tt0102592",
+        "tt5362988"
+      ]
     },
     {
       "title": "Glengarry Glen Ross",
@@ -1647,7 +2506,19 @@
       "poster": "posters/glengarry-glen-ross-1992.jpg",
       "trailer": "QgAU2RJHfvE",
       "aisle": 10,
-      "why": "Salesmen in the rain. For Death of a Salesman."
+      "why": "Salesmen in the rain. For Death of a Salesman.",
+      "like": [
+        "tt0187806",
+        "tt0064921",
+        "tt0181984",
+        "tt1596363",
+        "tt0050083",
+        "tt0993846",
+        "tt0151804",
+        "tt0105236",
+        "tt28498129",
+        "tt0918927"
+      ]
     },
     {
       "title": "House of Games",
@@ -1665,7 +2536,17 @@
       "poster": "posters/house-of-games-1987.jpg",
       "trailer": "iihr5J6Oky4",
       "aisle": 10,
-      "why": "A psychiatrist among con men. For The Sting and Nine Queens."
+      "why": "A psychiatrist among con men. For The Sting and Nine Queens.",
+      "like": [
+        "tt0070735",
+        "tt0247586",
+        "tt0099703",
+        "tt0114814",
+        "tt0119174",
+        "tt0070510",
+        "tt0240772",
+        "tt1966604"
+      ]
     },
     {
       "title": "The Age of Innocence",
@@ -1682,7 +2563,18 @@
       "poster": "posters/the-age-of-innocence-1993.jpg",
       "trailer": "I3Mx8OSlNYM",
       "aisle": 10,
-      "why": "Scorsese films the Edith Wharton novel."
+      "why": "Scorsese films the Edith Wharton novel.",
+      "like": [
+        "tt0072684",
+        "tt0119349",
+        "tt0118694",
+        "tt0112641",
+        "tt5776858",
+        "tt3281548",
+        "tt8613070",
+        "tt0037558",
+        "tt0783233"
+      ]
     },
     {
       "title": "Metropolitan",
@@ -1700,7 +2592,17 @@
       "poster": "posters/metropolitan-1990.jpg",
       "trailer": "_spYUaPcRp4",
       "aisle": 10,
-      "why": "Debutante season on the Upper East Side, before Barcelona."
+      "why": "Debutante season on the Upper East Side, before Barcelona.",
+      "like": [
+        "tt0109219",
+        "tt0265666",
+        "tt0128445",
+        "tt0032904",
+        "tt0079522",
+        "tt0112471",
+        "tt0031885",
+        "tt0064612"
+      ]
     },
     {
       "title": "Secrets & Lies",
@@ -1716,7 +2618,17 @@
       "poster": "posters/secrets-lies-1996.jpg",
       "trailer": "Xj5OOyIZz4U",
       "aisle": 10,
-      "why": "Mike Leigh, kinder than Naked."
+      "why": "Mike Leigh, kinder than Naked.",
+      "like": [
+        "tt0107653",
+        "tt11891850",
+        "tt0108122",
+        "tt0154420",
+        "tt1232776",
+        "tt0185125",
+        "tt7653254",
+        "tt1832382"
+      ]
     }
   ]
 }

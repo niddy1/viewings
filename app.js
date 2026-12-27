@@ -1094,6 +1094,7 @@
     $('v-note-h').textContent = IN_NEW ? 'Why it\u2019s here' : 'Some things I remember';
     noteText($('v-note-t'), note || '');
     $('v-play').hidden = !f.trailer;
+    resetLikes(f);
   }
 
   /* ---------- sound: the trailer deck's clunks and clicks, synthesised with Web Audio (no sound files) ---------- */
@@ -1230,6 +1231,94 @@
   tv.querySelectorAll('[data-close]').forEach((b) => b.addEventListener('click', closeTrailer));
   $('v-play').addEventListener('click', () => openTrailer(films[current]));
   document.addEventListener('keydown', (e) => { if (!tv.hidden && e.key === 'Escape') { e.stopPropagation(); closeTrailer(); } }, true);
+
+  /* ---------- "Something like this": from the tape that's out to a film not yet watched ----------
+     Two sources. For everyone: the Rec List, where each pick names the tapes it goes with ("like", IMDb ids, closest first);
+     a pick by the same director counts too. In a browser with a TMDB key saved, vcr.js adds films from the wider world
+     through viewings.likeFrom(), already checked against every shelf. Nothing close enough: no button. */
+  const el = (tag, cls, text) => { const n = document.createElement(tag); if (cls) n.className = cls; if (text != null) n.textContent = text; return n; };
+  // Made here, not in index.html, so an older cached page still works with this file.
+  const likeBtn = el('button', 'like', 'Something like this'), likeBox = el('div', 'likes'), PER = 3;
+  likeBtn.type = 'button'; likeBtn.id = 'v-like'; likeBox.id = 'v-likes'; likeBtn.hidden = likeBox.hidden = true;
+  likeBtn.setAttribute('aria-controls', 'v-likes'); likeBtn.setAttribute('aria-expanded', 'false'); likeBox.setAttribute('aria-live', 'polite');
+  $('close').after(likeBtn, likeBox);
+  let recsP = null, recs = null, likeSource = null, likeAsk = 0;
+  const loadRecs = () => recsP || (recsP = fetch(NEW_FILE).then((r) => r.json()).then((d) => (recs = d.films || []), () => (recs = [])));
+  const directors = (f) => String(f.director || '').split(/,\s*/).filter(Boolean);
+  function recsLike(f) {
+    const mine = new Set(directors(f));
+    return (recs || []).map((r) => {
+      if (r.imdb === f.imdb) return null;
+      const at = (r.like || []).indexOf(f.imdb);
+      let s = at < 0 ? 0 : 10 - at;
+      if (directors(r).some((d) => mine.has(d))) s += 8;
+      if (IN_NEW) { // the tape out is itself a pick: the ones that go with the same films
+        const both = (r.like || []).filter((id) => (f.like || []).includes(id)).length;
+        if (both > 1) s += both * 2;
+      }
+      return s ? { s, r } : null;
+    }).filter(Boolean).sort((a, b) => b.s - a.s).map(({ r }) => ({
+      title: r.title, year: r.year, director: r.director, poster: r.poster, why: r.why, listed: true,
+      href: `${shelfPath(NEW)}?tape=${encodeURIComponent(tapeId(r))}`,
+    }));
+  }
+  function resetLikes(f) {
+    likeAsk++; likeBox.hidden = true; likeBox.textContent = '';
+    likeBtn.setAttribute('aria-expanded', 'false');
+    const ready = () => { likeBtn.hidden = !((likeSource && f.tmdb) || recsLike(f).length); };
+    if (recs) return ready();
+    likeBtn.hidden = true;
+    loadRecs().then(() => { if (films[current] === f) ready(); });
+  }
+  function likeCard(p) {
+    const row = el('div', 'like-row'), a = el('a', 'like-pick'), t = el('span', 'like-text');
+    a.href = p.href; if (!p.listed) { a.target = '_blank'; a.rel = 'noopener'; }
+    const im = el('span', 'like-cover'); if (p.poster) im.style.backgroundImage = `url("${p.poster}")`;
+    t.append(el('b', '', p.title), el('small', '', [p.year, p.director && `dir. ${p.director}`].filter(Boolean).join(' \u00b7 ')), el('i', '', p.why || ''));
+    a.append(im, t); row.append(a);
+    if (p.listed || p.added) row.append(el('span', 'like-tag', 'On the Rec List'));
+    else if (p.add) {
+      const b = el('button', 'like-add', '+ Rec List'); b.type = 'button';
+      b.addEventListener('click', async () => {
+        b.disabled = true; b.textContent = 'Adding\u2026';
+        try { await p.add(); p.added = true; b.replaceWith(el('span', 'like-tag', 'On the Rec List')); }
+        catch (e) { b.disabled = false; b.textContent = '+ Rec List'; row.querySelector('i').textContent = e.message; }
+      });
+      row.append(b);
+    }
+    return row;
+  }
+  async function showLikes() {
+    const f = films[current]; if (!f) return;
+    if (!likeBox.hidden) { likeBox.hidden = true; likeBtn.setAttribute('aria-expanded', 'false'); return; }
+    const ask = ++likeAsk;
+    likeBox.hidden = false; likeBtn.setAttribute('aria-expanded', 'true');
+    likeBox.replaceChildren(el('p', 'like-say', 'Looking along the shelves\u2026'));
+    await loadRecs();
+    const listed = recsLike(f); let fresh = [], trouble = '';
+    if (likeSource && f.tmdb) {
+      const all = (await loadStore()).flat().map((e) => e.f);
+      try { fresh = await likeSource(f, all, recs); } catch (e) { trouble = e.message; }
+    }
+    if (ask !== likeAsk) return; // another tape was pulled out meanwhile
+    // One from the list, then two from outside it, and so on until both run dry.
+    const out = [];
+    while (listed.length || fresh.length) { if (listed.length) out.push(listed.shift()); out.push(...fresh.splice(0, 2)); }
+    let from = 0;
+    const page = () => {
+      likeBox.replaceChildren(...out.slice(from, from + PER).map(likeCard));
+      if (!out.length) likeBox.append(el('p', 'like-say', trouble || 'Nothing close enough to that one.'));
+      else if (trouble) likeBox.append(el('p', 'like-say', trouble));
+      if (out.length > PER) {
+        const more = el('button', 'like-more', from + PER < out.length ? 'Show me others' : 'Back to the first'); more.type = 'button';
+        more.addEventListener('click', () => { from = from + PER < out.length ? from + PER : 0; page(); likeBox.querySelector('.like-more').focus({ preventScroll: true }); });
+        likeBox.append(more);
+      }
+      likeBox.scrollIntoView({ block: 'nearest', behavior: 'smooth' });
+    };
+    page();
+  }
+  likeBtn.addEventListener('click', showLikes);
 
   function openViewer(i) {
     const el = spineEls[i];
@@ -1634,6 +1723,7 @@
       if (saved) keepNote(f);
       if (current >= 0 && films[current] === f) fill(current);
     },
+    likeFrom(fn) { likeSource = fn; if (current >= 0) resetLikes(films[current]); }, // "Something like this": where else to look
     async refresh(f) { await prepare(f); computeOrder(); updateTally(); renderControls(); layout(); },
   };
 

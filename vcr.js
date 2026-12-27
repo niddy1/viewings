@@ -581,6 +581,126 @@
 
   /* ---------- Recommendations: add a film to the list, or take one off ---------- */
   const ARRIVALS = () => (window.viewings && window.viewings.arrivalsFile) || 'recommendations.json';
+  // Look a film up on TMDB and commit it to the Rec List, unless it already has a tape. Used by the adder below and by
+  // "Something like this". "like" is the IMDb id of the tape it was found from, so it's offered with that tape afterwards.
+  async function putOnList(id, kind, { imdb: known, why, like } = {}) {
+    const d = await tmdb(`/${kind}/${id}`, { append_to_response: 'credits,external_ids,videos' });
+    const imdb = known || d.imdb_id || (d.external_ids || {}).imdb_id || undefined;
+    const file = ARRIVALS(), V = window.viewings || {};
+    const [data, ...rest] = await Promise.all([file, ...(V.shelfFiles || [])].map((p) => loadShelf(p)));
+    if (imdb && rest.some((s) => (s.films || []).some((f) => f.imdb === imdb))) throw new Error('You’ve already rated that one. It has a tape on a shelf.');
+    const listed = (l) => (l || []).some((f) => f.tmdb === d.id && f.tmdbKind === kind);
+    if (listed(data.films)) throw new Error('It’s already on this list.');
+    const dir = kind === 'tv' ? (d.created_by || [])[0] : ((d.credits || {}).crew || []).find((c) => c.job === 'Director');
+    const tr = ((d.videos || {}).results || []).find((v) => v.site === 'YouTube' && v.type === 'Trailer');
+    const film = {
+      title: d.title || d.name, year: Number((d.release_date || d.first_air_date || '').slice(0, 4)) || undefined,
+      runtime: (kind === 'tv' ? (d.episode_run_time || [])[0] : d.runtime) || undefined, director: dir ? dir.name : undefined,
+      genres: (d.genres || []).map((g) => g.name), imdb, tmdb: d.id, tmdbKind: kind,
+      poster: d.poster_path ? `https://image.tmdb.org/t/p/w780${d.poster_path}` : '', trailer: tr ? tr.key : undefined,
+      aisle: 0, why: why || undefined, like: like ? [like] : undefined,
+    };
+    await save(async (read) => {
+      const now = await read(file);
+      if (listed(now.films)) throw new Error('It’s already on this list.');
+      now.aisles = now.aisles || [];
+      film.aisle = now.aisles.indexOf('My own picks'); if (film.aisle < 0) film.aisle = now.aisles.push('My own picks') - 1;
+      now.films = [...(now.films || []), film];
+      return { message: `Rec list: +${film.title}`, files: [{ path: file, content: JSON.stringify(now, null, 2) + '\n' }] };
+    });
+    return film;
+  }
+
+  /* ---------- "Something like this": films from outside the shelves, for the tape that's out ----------
+     app.js draws the button and the cards; this finds the films. TMDB's own suggestions are uneven, so they're only one
+     source: the director's other films, TMDB's suggestions for the director's tapes he liked best, and well-regarded films of the same kind, language and period are thrown in, everything
+     already on a shelf or on the Rec List is taken out, and the rest is ranked by kinship with the tape, by how well it's
+     thought of, and by how Ian has rated its director before. */
+  const DULL = /^(based on|woman director|black and white|aftercreditsstinger|duringcreditsstinger|sequel|remake|independent film)/i;
+  const likeCache = new Map();
+  async function filmsLike(f, all, recs) {
+    const kind = f.tmdbKind || 'movie', tv = kind === 'tv', key = kind + f.tmdb;
+    if (likeCache.has(key)) return likeCache.get(key).filter((p) => !recs.some((r) => r.tmdb === p.tmdb && r.tmdbKind === p.kind));
+    const have = new Set([...all, ...recs].flatMap((x) => [`${x.tmdbKind || 'movie'}${x.tmdb}`, x.imdb])), today = new Date().toISOString().slice(0, 10);
+    const me = await tmdb(`/${kind}/${f.tmdb}`, { append_to_response: 'credits,keywords,recommendations' });
+    const words = (d) => new Set((((d.keywords || {}).keywords || (d.keywords || {}).results) || []).filter((k) => !DULL.test(k.name)).map((k) => k.id));
+    const directing = (d) => (tv ? d.created_by || [] : ((d.credits || {}).crew || []).filter((c) => c.job === 'Director'));
+    const cast = (d) => ((d.credits || {}).cast || []).slice(0, 6);
+    const genres = new Set((me.genres || []).map((g) => g.id)), lang = me.original_language, foreign = lang !== 'en';
+    const date = (d) => d.release_date || d.first_air_date || '', year = f.year || Number(date(me).slice(0, 4));
+    const myWords = words(me), myDirs = new Map(directing(me).map((p) => [p.id, p.name])), myCast = new Map(cast(me).map((p) => [p.id, p.name]));
+    const by = tv ? 'first_air_date' : 'primary_release_date', quiet = (p) => p.catch(() => ({}));
+    const kin = { with_original_language: lang, 'vote_count.gte': foreign ? 60 : 300, sort_by: 'vote_average.desc', [`${by}.gte`]: `${year - 9}-01-01`, [`${by}.lte`]: `${year + 9}-12-31` };
+    const main = [...genres].slice(0, 2).join(','), strong = [...myWords].slice(0, 8);
+    // The same director's other tapes, best liked first: TMDB's suggestions for those count too.
+    const names = new Set(myDirs.values()), kinTapes = [...new Map(all.filter((x) => x.tmdb && x.tmdb !== f.tmdb && (x.tmdbKind || 'movie') === kind
+      && String(x.director || '').split(/,\s*/).some((d) => names.has(d))).map((x) => [x.tmdb, x])).values()].sort((a, b) => r10Of(b) - r10Of(a)).slice(0, 4);
+    const [more, same, themed, kinLists, ...lives] = await Promise.all([
+      quiet(tmdb(`/${kind}/${f.tmdb}/recommendations`, { page: 2 })),
+      main ? quiet(tmdb(`/discover/${kind}`, { ...kin, with_genres: main })) : {},
+      strong.length ? quiet(tmdb(`/discover/${kind}`, { with_keywords: strong.join('|'), with_genres: main || null, 'vote_count.gte': 150, sort_by: 'vote_average.desc' })) : {},
+      Promise.all(kinTapes.map((x) => quiet(tmdb(`/${kind}/${x.tmdb}/recommendations`)))),
+      ...(tv ? [] : [...myDirs.keys()].slice(0, 2)).map((id) => quiet(tmdb(`/person/${id}/movie_credits`))),
+    ]);
+    const pool = new Map();
+    const put = (list, pts, again = .6) => (list || []).forEach((m, i) => {
+      if (have.has(kind + m.id) || !date(m) || date(m) > today || m.adult) return;
+      const g = new Set(m.genre_ids || []);
+      if (genres.has(99) !== g.has(99) || genres.has(16) !== g.has(16)) return; // documentaries go with documentaries, animation with animation
+      const n = m.vote_count || 0, good = (m.vote_average * n + 6.3 * 200) / (n + 200); // a high mark from few voters counts for less
+      if (n < 25) return;
+      const was = pool.get(m.id);
+      if (was) { was.s += pts(i) * again; was.hits++; return; }
+      const shared = [...g].filter((x) => genres.has(x)).length / (new Set([...g, ...genres]).size || 1);
+      pool.set(m.id, { m, good, hits: 1, s: pts(i) + (good - 6.5) * 2 + shared * 2 + (foreign && m.original_language === lang ? 1 : 0) + Math.max(0, 1 - Math.abs(Number(date(m).slice(0, 4)) - year) / 25) });
+    });
+    const theirs = lives.flatMap((l) => (l.crew || []).filter((c) => c.job === 'Director'));
+    put(theirs, () => 3);
+    put([...((me.recommendations || {}).results || []), ...(more.results || [])], (i) => 2 * (1 - i / 40));
+    kinLists.forEach((l) => put(l.results, (i) => 1.8 * (1 - i / 40), 1));
+    put(same.results, () => .5); put(themed.results, () => .5);
+    // The likeliest get a closer look: who made them, who's in them, and what they're about.
+    const taste = new Map(); // director -> [films rated, sum of ratings]
+    const once = new Set();
+    all.forEach((x) => { if (once.has(x.imdb)) return; once.add(x.imdb); String(x.director || '').split(/,\s*/).filter(Boolean).forEach((d) => { const t = taste.get(d) || [0, 0]; t[0]++; t[1] += r10Of(x); taste.set(d, t); }); });
+    const ranked = [...pool.values()].sort((a, b) => b.s - a.s), byThem = new Set(theirs.map((m) => m.id));
+    const short = [...new Set([...ranked.slice(0, 30), ...ranked.filter((c) => byThem.has(c.m.id)).slice(0, 8)])];
+    const looked = (await Promise.all(short.map(async (c) => {
+      const d = await tmdb(`/${kind}/${c.m.id}`, { append_to_response: 'credits,keywords,external_ids' }).catch(() => null);
+      if (!d) return null;
+      const imdb = d.imdb_id || (d.external_ids || {}).imdb_id;
+      if (!imdb || have.has(imdb) || (!tv && (d.runtime || 0) < 45 && (f.runtime || 90) > 45)) return null;
+      const w = words(d), common = [...w].filter((k) => myWords.has(k)).length;
+      const dirs = directing(d), own = dirs.find((p) => myDirs.has(p.id)), star = cast(d).find((p) => myCast.has(p.id));
+      const known = dirs.map((p) => ({ name: p.name, t: taste.get(p.name) })).filter((x) => x.t).sort((a, b) => b.t[0] - a.t[0])[0];
+      const avg = known ? known.t[1] / known.t[0] : 0;
+      let s = c.s + Math.min(3, common ? 8 * common / Math.sqrt(w.size * myWords.size) : 0) + (star ? .7 : 0);
+      if (known) s += (avg - 7.2) * 1.2 * known.t[0] / (known.t[0] + 1.5);
+      if (!own && !star && !common && c.hits < 2) s -= 2.5; // no visible kinship
+      if (c.good < 6.3 && !own) s -= 2;
+      const tally = known && (known.t[0] > 1 ? `${known.t[0]} on your shelves, averaging ${Math.round(avg * 10) / 10}` : `the one on your shelves got ${avg}`);
+      const why = own ? `Also by ${own.name}${tally ? `: ${tally}` : ''}.`
+        : known && avg >= 7.5 ? `From ${known.name}: ${tally}.`
+        : star ? `${star.name} again.`
+        : `${(d.genres || []).slice(0, 2).map((g) => g.name).join(' and ') || 'Close kin'}. ${d.vote_average.toFixed(1)} on TMDB.`;
+      const title = d.title || d.name, y = Number(date(d).slice(0, 4));
+      return {
+        s, own: own ? own.id : (dirs[0] || {}).id, tmdb: d.id, kind, title, year: y, director: dirs.map((p) => p.name).slice(0, 2).join(', '), why,
+        poster: d.poster_path ? `https://image.tmdb.org/t/p/w185${d.poster_path}` : '', href: `https://www.imdb.com/title/${imdb}/`,
+        add: store.get(KEYS.gh) ? async () => { recs.push(await putOnList(d.id, kind, { imdb, why: `For ${f.title}.`, like: f.imdb })); } : null,
+      };
+    }))).filter(Boolean).sort((a, b) => b.s - a.s);
+    // Each further one by the same director waits its turn.
+    const times = new Map();
+    looked.forEach((p) => { const n = times.get(p.own) || 0; times.set(p.own, n + 1); p.s -= n * .8; });
+    looked.sort((a, b) => b.s - a.s);
+    // Two good ones beat a dozen indifferent ones.
+    const good = looked.filter((p) => p.s >= 3), picks = (good.length ? good : looked.filter((p) => p.s >= 1.5).slice(0, 2)).slice(0, 12);
+    likeCache.set(key, picks);
+    return picks.slice();
+  }
+  if (store.get(KEYS.tmdb) && window.viewings) window.viewings.likeFrom(filmsLike);
+
   function arrivalAdder() {
     const wrap = h('div', 'vcr-arrive'), l = h('label', 'vcr-field'), q = h('input'), why = h('input'), l2 = h('label', 'vcr-field');
     q.type = 'search'; q.placeholder = 'Title (add the year to narrow it), or an IMDb link'; q.autocomplete = 'off';
@@ -609,29 +729,7 @@
     const add = async (m, tt) => {
       say('Adding…');
       try {
-        const kind = m.tv ? 'tv' : 'movie';
-        const d = await tmdb(`/${kind}/${m.id}`, { append_to_response: 'credits,external_ids,videos' });
-        const imdb = tt || d.imdb_id || (d.external_ids || {}).imdb_id || undefined;
-        const file = ARRIVALS(), V = window.viewings || {};
-        const [data, ...rest] = await Promise.all([file, ...(V.shelfFiles || [])].map((p) => loadShelf(p)));
-        if (imdb && rest.some((s) => (s.films || []).some((f) => f.imdb === imdb))) return say('You’ve already rated that one. It has a tape on a shelf.', 'err');
-        if ((data.films || []).some((f) => f.tmdb === d.id && f.tmdbKind === kind)) return say('It’s already on this list.', 'err');
-        const dir = kind === 'tv' ? (d.created_by || [])[0] : ((d.credits || {}).crew || []).find((c) => c.job === 'Director');
-        const tr = ((d.videos || {}).results || []).find((v) => v.site === 'YouTube' && v.type === 'Trailer');
-        const film = {
-          title: d.title || d.name, year: Number((d.release_date || d.first_air_date || '').slice(0, 4)) || undefined,
-          runtime: (kind === 'tv' ? (d.episode_run_time || [])[0] : d.runtime) || undefined, director: dir ? dir.name : undefined,
-          genres: (d.genres || []).map((g) => g.name), imdb, tmdb: d.id, tmdbKind: kind,
-          poster: d.poster_path ? `https://image.tmdb.org/t/p/w780${d.poster_path}` : '', trailer: tr ? tr.key : undefined,
-          aisle: 0, why: why.value.trim() || undefined,
-        };
-        await save(async (read) => {
-          const now = await read(file);
-          now.aisles = now.aisles || [];
-          film.aisle = now.aisles.indexOf('My own picks'); if (film.aisle < 0) film.aisle = now.aisles.push('My own picks') - 1;
-          now.films = [...(now.films || []), film];
-          return { message: `Rec list: +${film.title}`, files: [{ path: file, content: JSON.stringify(now, null, 2) + '\n' }] };
-        });
+        const film = await putOnList(m.id, m.tv ? 'tv' : 'movie', { imdb: tt, why: why.value.trim() });
         q.value = why.value = ''; say(`${film.title} is on the list. Live in about a minute.`, 'ok');
       } catch (e) { say(e.message, 'err'); }
     };

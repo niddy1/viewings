@@ -487,6 +487,36 @@ body.designed-spine .vcr-respine:not(.vcr-keep) { display: none; }
 }
 .close:hover { background: rgba(239,230,210,.12); }
 
+/* "Something like this": films not yet watched, chosen from the tape that's out */
+.like {
+  appearance: none; display: block; margin: 16px auto 0; padding: 4px 0; background: none; border: 0; cursor: pointer;
+  color: var(--gold); font: inherit; font-size: .92rem; letter-spacing: .04em; text-decoration: underline; text-underline-offset: 3px;
+}
+.like[hidden], .likes[hidden] { display: none; }
+.like:hover { color: #ffd23a; }
+.likes { margin: 10px auto 0; max-width: 460px; text-align: left; }
+.like-row { display: flex; align-items: center; gap: 12px; padding: 9px 0; border-top: 1px solid rgba(239,230,210,.16); }
+.like-pick { display: flex; flex: 1; min-width: 0; gap: 12px; align-items: center; color: inherit; text-decoration: none; }
+.like-cover { flex: none; width: 46px; aspect-ratio: 4.125 / 7.375; border-radius: 2px; background: #111 center / 100% 100% no-repeat; box-shadow: 0 0 0 1px rgba(255,255,255,.1), 0 4px 10px rgba(0,0,0,.5); }
+.like-text { min-width: 0; }
+.like-text b { display: block; font-weight: 600; line-height: 1.2; }
+.like-text small { display: block; margin: 2px 0 3px; font-size: .78rem; opacity: .65; }
+.like-text i { display: block; font-size: .86rem; line-height: 1.3; opacity: .9; }
+.like-pick:hover b { color: var(--gold); }
+.like-tag, .like-add { flex: none; font: inherit; font-size: .74rem; letter-spacing: .04em; white-space: nowrap; }
+.like-tag { opacity: .6; }
+.like-add { appearance: none; background: none; color: var(--gold); border: 1px solid currentColor; border-radius: 2px; padding: 6px 9px; cursor: pointer; }
+.like-add:hover { color: #1c1408; background: var(--gold); }
+.like-add:disabled { opacity: .5; cursor: default; }
+.like-more { appearance: none; background: none; border: 0; border-top: 1px solid rgba(239,230,210,.16); width: 100%; padding: 10px 0 4px; color: inherit; font: inherit; font-size: .84rem; cursor: pointer; opacity: .75; }
+.like-more:hover { opacity: 1; color: var(--gold); }
+.like-say { margin: 8px 0; font-size: .88rem; opacity: .75; text-align: center; }
+@media (max-width: 899px), (orientation: portrait) {
+  .info { width: 100%; min-width: 0; } /* or a long row makes the panel wider than the phone */
+  .info .play { margin-left: auto; margin-right: auto; }
+}
+@media (max-width: 640px) { .like-row, .like-pick { gap: 10px; } .like-tag { white-space: normal; width: 52px; text-align: right; } }
+
 @media (max-width: 640px) {
   #shelves { --side: 14px; --end-gap: 8px; margin-top: 56px; }
   #shelves::before { top: -26px; height: 26px; }
@@ -517,6 +547,7 @@ body.designed-spine .vcr-respine:not(.vcr-keep) { display: none; }
   .cover { width: calc(var(--ch) * .5593); }
   .info { text-align: left; margin: 0 0 0 44px; max-width: 440px; }
   .genres { justify-content: flex-start; }
+  .like, .likes { margin-left: 0; }
   .nav.next { justify-self: start; }
 }
 @media (prefers-reduced-motion: reduce) {

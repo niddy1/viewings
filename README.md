@@ -77,6 +77,10 @@ Every shelf has its own address: `/viewings/2025/`, `/viewings/1990s/`, `/viewin
 
 `/viewings/rec-list/` is a shelf of films waiting to be watched, in shrink-wrap, from `recommendations.json`. Type `vcr` there to add one by title or IMDb link. Rate a film and record it from its year shelf, and it leaves this one.
 
+### Something like this
+
+A pulled-out tape can offer films not yet watched. Everyone gets the Rec List picks that go with it: each pick has `like`, the IMDb ids of the tapes it suits, closest first, and picks by the same director count too. No match, no button. In a browser with the TMDB key saved, it also looks further afield (one from the list, then two from outside), leaves out everything already on a shelf, and offers **+ Rec List** to keep one.
+
 ## Link previews
 
 Message apps don't run JavaScript, so each shelf folder holds a copy of `index.html` with that shelf's title, description and preview card (`share/<shelf>.jpg`). `make-pages.py` writes them; a GitHub Action (`.github/workflows/pages.yml`) runs it on every push to `main`, so edit `index.html` only. A new year gets its folder automatically and previews with its `watched-<year>.png` until you run `python3 make-pages.py --cards` (needs Pillow and Playwright) for a proper card. Search links preview as a generic "Search the store" card: per-search previews would need something like a Cloudflare Worker in front of the site.
