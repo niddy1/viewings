@@ -2974,6 +2974,26 @@
       "imdbVotes": 127311,
       "trailer": "i8Klo7Ezuy0",
       "note": "Watched on Xmas day without even knowing it takes place around Xmas time. Would you look at that, a real life xmas miracle."
+    },
+    {
+      "title": "The Taking of Pelham One Two Three",
+      "year": 1974,
+      "rating": 4,
+      "rating10": 7.5,
+      "watched": "2026-12-27",
+      "tmdb": 8333,
+      "tmdbKind": "movie",
+      "runtime": 105,
+      "director": "Joseph Sargent",
+      "genres": [
+        "Crime",
+        "Thriller",
+        "Action",
+        "Comedy"
+      ],
+      "imdb": "tt0072251",
+      "poster": "posters/the-taking-of-pelham-one-two-three-1974.jpg",
+      "trailer": "lFl_XI3H1Z0"
     }
   ]
 }

@@ -1741,37 +1741,6 @@
       ]
     },
     {
-      "title": "The Taking of Pelham One Two Three",
-      "year": 1974,
-      "runtime": 105,
-      "director": "Joseph Sargent",
-      "genres": [
-        "Crime",
-        "Thriller",
-        "Action",
-        "Comedy"
-      ],
-      "imdb": "tt0072251",
-      "tmdb": 8333,
-      "tmdbKind": "movie",
-      "poster": "posters/the-taking-of-pelham-one-two-three-1974.jpg",
-      "trailer": "lFl_XI3H1Z0",
-      "aisle": 6,
-      "why": "A hijacked subway train and a very New York sense of humour.",
-      "like": [
-        "tt0072890",
-        "tt0454848",
-        "tt0105236",
-        "tt0095016",
-        "tt0113277",
-        "tt0080120",
-        "tt4846232",
-        "tt5727208",
-        "tt0057565",
-        "tt0112864"
-      ]
-    },
-    {
       "title": "Charley Varrick",
       "year": 1973,
       "runtime": 111,
