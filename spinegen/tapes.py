@@ -5685,6 +5685,46 @@ std('the-taking-of-pelham-1-2-3-2009', ('grad', [(0, (16, 16, 20)), (.6, (6, 6, 
     [LC([(.19, .412, .838, .4455)], 42, cuts=[key_cut(_pw)], margin=3), LC([(.085, .4505, .845, .511), (.516, .5155, .914, .586)], 84, gapf=.5, cuts=[key_cut(_pw)] * 2, margin=2)],
     photo=ph(.25, .19, .5, 1.1), photo2=ph(.745, .765, .5, .8), pb=(240, 130, 30), order='PTpF', ft='b', fin=SLIP, seed=2009, tgap=12)
 
+# =====================================================================================
+# Arrivals of 31 Dec 2026: the last two tapes of 2026. No logo files, so no studio mark.
+# =====================================================================================
+# The Further Mis-Adventures of Cliff Booth (2026): the poster's amber into burnt brown, both lines lifted in their cream
+# with the black drop shadow, the sunglasses kept as the two Os
+_cb = dict(mode='key', key=(243, 204, 82), t=(60, 125), speck=0, shadow=((18, 10, 4), 3, 3))
+std('the-further-mis-adventures-of-cliff-booth-2026', ('grad', [(0, (226, 140, 20)), (.4, (164, 84, 14)), (.75, (96, 44, 10)), (1, (34, 16, 6))]), (250, 212, 92),
+    [L((.21, .864, .79, .8835), 44, (250, 212, 92), **_cb), L((.177, .8855, .82, .929), 116, (250, 212, 92), **_cb)],
+    photo=ph(.5, .31, .56, 1.3), pb=(250, 176, 40), order='PTF', ft='b', fin=MINT, tgap=16)
+# Boomerang! (1947): the poster's blue, its yellow script cut free of the tagline ribbon. The word climbs the poster with
+# its stems upright, so it is slid level, not turned. The ribbon crosses the g's tail, so the tail is brought to the stem's
+# own thickness, moved up and joined on; the B is brought down in size so the other letters can be bigger
+def boom_cut(box, slope, bf, by, tf=.75):
+    """slope: the climb taken out; bf: the B's scale; by: its top against the other letters' (poster px); tf: the tail's scale"""
+    def fn(rgb):
+        cw, ch = Image.open(CUR['cover']).size; k = 4; ox, oy = int(box[0] * cw), int(box[1] * ch)
+        P = lambda pts: [np.int32([((x - ox) * k, (y - oy) * k) for x, y in pts])]
+        a = rgb.astype(np.float32) / 255
+        m = ((a[..., 0] > .6) & (a[..., 1] > .55) & (a[..., 2] < .5)).astype(np.uint8)
+        cv2.fillPoly(m, P([(640, 642), (696.5, 629), (722, 625.5), (760, 618), (760, 696), (716.5, 693), (682, 698), (640, 708)]), 0)
+        lab = cv2.connectedComponents(m)[1]
+        at = lambda x, y: (lab == lab[int((y - oy) * k), int((x - ox) * k)]).astype(np.uint8)
+        b, word, tail = at(90, 900), at(715, 600), at(700, 760)
+        (tx, ty), (sx, sy) = [((x - ox) * k, (y - oy) * k) for x, y in [(699.5, 699), (713.5, 600)]]  # the tail's top, and where on the stem it goes
+        word |= cv2.warpAffine(tail, np.float32([[tf, 0, sx - tf * tx], [0, tf, sy - tf * ty]]), tail.shape[::-1])
+        def level(q, f):
+            h, w = q.shape; al = cv2.warpAffine(_soft(q.astype(np.float32), 1.4), np.float32([[1, 0, 0], [slope, 1, 0]]), (w, int(h + slope * w))); ys, xs = np.where(al > .3)
+            al = al[ys.min():ys.max() + 1, xs.min():xs.max() + 1]
+            return cv2.resize(al, None, fx=f, fy=f, interpolation=cv2.INTER_AREA)
+        b, word = level(b, bf), level(word, 1)
+        gap = int(-14 * k); y = int(by * k); top = max(0, -y)
+        out = np.zeros((max(b.shape[0] + y, word.shape[0]) + top, b.shape[1] + gap + word.shape[1]), np.float32)
+        out[top + y:top + y + b.shape[0], :b.shape[1]] = b; part = out[top:top + word.shape[0], b.shape[1] + gap:]; np.maximum(part, word, out=part)
+        return np.full(out.shape + (3,), (255, 226, 8), np.uint8), out
+    return fn
+_bm = (.027, .345, .97, .9)
+std('boomerang-1947', ('grad', [(0, (0, 74, 136)), (.6, (0, 56, 112)), (1, (4, 24, 58))]), (255, 226, 8),
+    LC([_bm], 168, margin=0, outline=((8, 14, 26), 1.6), cuts=[boom_cut(_bm, .57, .56, -22)]),
+    photo=ph(.705, .19, .42, 1.08), pb=(238, 236, 214), order='PTSF', stick=PRC(['$0.99', '1 NIGHT']), ft='d', fcol=(238, 236, 214), fin=OLD, seed=1947, side=8)
+
 # The Recommendations shelf: its own file, run in this namespace
 exec(compile(open(os.path.join(os.path.dirname(os.path.abspath(__file__)), 'recs.py'), encoding='utf8').read(), 'recs.py', 'exec'))
 
