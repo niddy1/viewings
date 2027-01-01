@@ -3015,6 +3015,42 @@
       "handDated": true,
       "imdbRating": 8,
       "imdbVotes": 8692
+    },
+    {
+      "title": "THE FURTHER MIS-ADVENTURES OF CLIFF BOOTH",
+      "year": 2026,
+      "rating": 4.5,
+      "rating10": 9,
+      "watched": "2026-12-31",
+      "tmdb": 1457866,
+      "tmdbKind": "movie",
+      "runtime": 143,
+      "director": "David Fincher",
+      "genres": [
+        "Comedy",
+        "Crime"
+      ],
+      "imdb": "tt36408401",
+      "poster": "posters/the-further-mis-adventures-of-cliff-booth-2026.jpg",
+      "trailer": "fJH-wfSXnWg"
+    },
+    {
+      "title": "Boomerang!",
+      "year": 1947,
+      "rating": 3.5,
+      "rating10": 7,
+      "watched": "2026-12-31",
+      "tmdb": 18926,
+      "tmdbKind": "movie",
+      "runtime": 88,
+      "director": "Elia Kazan",
+      "genres": [
+        "Drama",
+        "Mystery"
+      ],
+      "imdb": "tt0039208",
+      "poster": "posters/boomerang-1947.jpg",
+      "trailer": "x0a_-1ICDNo"
     }
   ]
 }
