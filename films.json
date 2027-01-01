@@ -2996,6 +2996,23 @@
       "trailer": "lFl_XI3H1Z0",
       "imdbRating": 7.6,
       "imdbVotes": 42628
+    },
+    {
+      "title": "Waiting for the Hearse",
+      "year": 1985,
+      "rating": 4,
+      "rating10": 7.5,
+      "watched": "2026-12-31",
+      "tmdb": 13651,
+      "tmdbKind": "movie",
+      "runtime": 87,
+      "director": "Alejandro Doria",
+      "genres": [
+        "Comedy"
+      ],
+      "imdb": "tt0089108",
+      "poster": "posters/waiting-for-the-hearse-1985.jpg",
+      "handDated": true
     }
   ]
 }
