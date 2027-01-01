@@ -3032,7 +3032,9 @@
       ],
       "imdb": "tt36408401",
       "poster": "posters/the-further-mis-adventures-of-cliff-booth-2026.jpg",
-      "trailer": "fJH-wfSXnWg"
+      "trailer": "fJH-wfSXnWg",
+      "imdbRating": 7.3,
+      "imdbVotes": 59385
     },
     {
       "title": "Boomerang!",
@@ -3050,7 +3052,9 @@
       ],
       "imdb": "tt0039208",
       "poster": "posters/boomerang-1947.jpg",
-      "trailer": "x0a_-1ICDNo"
+      "trailer": "x0a_-1ICDNo",
+      "imdbRating": 7.2,
+      "imdbVotes": 5573
     }
   ]
 }
