@@ -3012,7 +3012,9 @@
       ],
       "imdb": "tt0089108",
       "poster": "posters/waiting-for-the-hearse-1985.jpg",
-      "handDated": true
+      "handDated": true,
+      "imdbRating": 8,
+      "imdbVotes": 8692
     }
   ]
 }
